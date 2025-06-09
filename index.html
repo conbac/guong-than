@@ -1,0 +1,186 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gương Thần</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&family=Roboto:wght@300;400;500&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Roboto', sans-serif;
+            background-color: #111827; /* Dark background */
+            transition: background-image 0.5s ease-in-out;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+        .mirror-frame {
+            border: 10px solid;
+            border-image-slice: 1;
+            border-width: 15px;
+            border-image-source: linear-gradient(to bottom, #ca8a04, #fde047, #ca8a04);
+            box-shadow: 0 0 25px rgba(253, 224, 71, 0.5), inset 0 0 15px rgba(253, 224, 71, 0.3);
+            background: #000;
+        }
+        .video-feed {
+            transform: scaleX(-1); /* Mirror effect */
+            transition: filter 0.5s ease-in-out, opacity 0.5s ease-in-out;
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+        .title-font {
+            font-family: 'Playfair Display', serif;
+        }
+        .control-button {
+            transition: all 0.3s ease;
+        }
+        .control-button.active {
+            background-color: #fde047;
+            color: #111827;
+            box-shadow: 0 0 15px rgba(253, 224, 71, 0.7);
+            transform: translateY(-2px);
+        }
+        .message-box {
+            transition: opacity 0.5s ease-in-out, transform 0.5s ease-in-out;
+        }
+    </style>
+</head>
+<body class="flex flex-col items-center justify-center min-h-screen p-4">
+
+    <div id="app-container" class="w-full max-w-3xl mx-auto flex flex-col items-center">
+        <!-- Title -->
+        <h1 class="text-4xl md:text-6xl font-bold text-yellow-300 title-font mb-2 text-center shadow-lg">Gương Thần</h1>
+        <p class="text-gray-300 mb-6 text-center">"Gương kia ngự ở trên tường, thế gian ai đẹp được dường như ta?"</p>
+        
+        <!-- Mirror -->
+        <div id="mirror" class="mirror-frame w-full aspect-[4/3] rounded-2xl overflow-hidden mb-6 relative">
+            <video id="video" class="video-feed" autoplay playsinline muted></video>
+            <div id="loading" class="absolute inset-0 bg-black bg-opacity-70 flex flex-col items-center justify-center text-white">
+                <svg class="animate-spin h-10 w-10 text-yellow-300 mb-4" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                    <circle class="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+                    <path class="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                </svg>
+                <p>Đang khởi động Gương Thần...</p>
+                <p class="text-sm mt-2">Vui lòng cho phép truy cập camera</p>
+            </div>
+        </div>
+
+        <!-- Controls -->
+        <div id="controls" class="flex flex-wrap items-center justify-center gap-3">
+            <button data-effect="normal" class="control-button active bg-gray-700 text-white px-5 py-2 rounded-lg font-semibold border-2 border-gray-600 hover:bg-yellow-400 hover:text-black">Nguyên Bản</button>
+            <button data-effect="beauty" class="control-button bg-gray-700 text-white px-5 py-2 rounded-lg font-semibold border-2 border-gray-600 hover:bg-yellow-400 hover:text-black">Làm Đẹp</button>
+            <button data-effect="fantasy" class="control-button bg-gray-700 text-white px-5 py-2 rounded-lg font-semibold border-2 border-gray-600 hover:bg-yellow-400 hover:text-black">Kỳ Ảo</button>
+            <button data-effect="travel" class="control-button bg-gray-700 text-white px-5 py-2 rounded-lg font-semibold border-2 border-gray-600 hover:bg-yellow-400 hover:text-black">Du Lịch</button>
+        </div>
+    </div>
+    
+    <!-- Error/Message Box -->
+    <div id="message-box" class="message-box fixed top-5 bg-red-500 text-white py-3 px-6 rounded-lg shadow-lg opacity-0 transform -translate-y-10">
+        <p id="message-text"></p>
+    </div>
+
+    <script>
+        const video = document.getElementById('video');
+        const loading = document.getElementById('loading');
+        const controls = document.getElementById('controls');
+        const buttons = controls.querySelectorAll('.control-button');
+        const messageBox = document.getElementById('message-box');
+        const messageText = document.getElementById('message-text');
+
+        let currentEffect = 'normal';
+        const travelBackgrounds = [
+            'https://images.unsplash.com/photo-1502602898657-3e91760c0337?q=80&w=2070&auto=format&fit=crop', // Paris
+            'https://images.unsplash.com/photo-1563248103-dcfb155990ee?q=80&w=1974&auto=format&fit=crop', // Ha Long Bay
+            'https://images.unsplash.com/photo-1542051841857-5f90071e7989?q=80&w=2070&auto=format&fit=crop', // Tokyo
+            'https://images.unsplash.com/photo-1512453979798-5ea266f8880c?q=80&w=2070&auto=format&fit=crop' // Dubai
+        ];
+        let currentTravelIndex = 0;
+
+        // Function to show messages
+        function showMessage(text, isError = false) {
+            messageText.textContent = text;
+            messageBox.className = `message-box fixed top-5 text-white py-3 px-6 rounded-lg shadow-lg opacity-100 transform translate-y-0 ${isError ? 'bg-red-500' : 'bg-blue-500'}`;
+            setTimeout(() => {
+                messageBox.className = messageBox.className.replace('opacity-100 translate-y-0', 'opacity-0 -translate-y-10');
+            }, 3000);
+        }
+
+        // Access webcam
+        async function setupCamera() {
+            try {
+                const stream = await navigator.mediaDevices.getUserMedia({ 
+                    video: { facingMode: 'user' },
+                    audio: false 
+                });
+                video.srcObject = stream;
+                video.addEventListener('loadedmetadata', () => {
+                    loading.style.display = 'none';
+                    video.play();
+                });
+            } catch (err) {
+                console.error("Lỗi truy cập camera: ", err);
+                loading.innerHTML = `<p class="text-red-400">Không thể truy cập camera. Vui lòng kiểm tra quyền truy cập trong trình duyệt của bạn.</p>`;
+                showMessage("Không thể truy cập camera!", true);
+            }
+        }
+
+        // Apply effects
+        function applyEffect(effect) {
+            // Reset previous state
+            document.body.style.backgroundImage = 'none';
+            video.style.opacity = 1;
+            video.style.mixBlendMode = 'normal';
+            
+            switch(effect) {
+                case 'normal':
+                    video.style.filter = 'none';
+                    break;
+                case 'beauty':
+                    video.style.filter = 'brightness(1.1) contrast(1.1) saturate(1.2) sepia(0.1)';
+                    break;
+                case 'fantasy':
+                    video.style.filter = 'hue-rotate(180deg) saturate(2) contrast(1.2)';
+                    break;
+                case 'travel':
+                    // Cycle through backgrounds
+                    document.body.style.backgroundImage = `url('${travelBackgrounds[currentTravelIndex]}')`;
+                    currentTravelIndex = (currentTravelIndex + 1) % travelBackgrounds.length;
+                    
+                    video.style.filter = 'brightness(1.1)';
+                    // Make video slightly transparent to blend with background
+                    video.style.opacity = 0.85; 
+                    video.style.mixBlendMode = 'screen';
+                    showMessage("Bạn đang ở một nơi khác!", false);
+                    break;
+            }
+        }
+
+        // Handle button clicks
+        controls.addEventListener('click', (e) => {
+            if (e.target.tagName === 'BUTTON') {
+                const effect = e.target.dataset.effect;
+                
+                // If clicking travel again, just change background
+                if (effect === 'travel' && currentEffect === 'travel') {
+                     applyEffect('travel');
+                } else {
+                     currentEffect = effect;
+                     applyEffect(effect);
+                }
+
+                // Update active button
+                buttons.forEach(button => button.classList.remove('active'));
+                e.target.classList.add('active');
+            }
+        });
+        
+        // Initialize
+        setupCamera();
+
+    </script>
+</body>
+</html>
