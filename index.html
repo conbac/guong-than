@@ -199,9 +199,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
   // Sau splash logo Android, giữ ảnh gương đồng toàn màn hình rồi mới vào giao diện.
   let dismissed=false;
   const dismiss=()=>{if(dismissed)return;dismissed=true;hide();};
-  window.addEventListener('load',()=>setTimeout(dismiss,2800),{once:true});
-  // Dự phòng trên máy tải chậm; không để lớp phủ che ứng dụng vô hạn.
-  setTimeout(dismiss,6500);
+  // Giữ hình gương đồng đủ lâu để tạo cảm giác mở màn trang trọng.
+  // Thời gian tính từ khi trang đã tải xong; lớp phủ tự mờ dần sau 4,8 giây.
+  window.addEventListener('load',()=>setTimeout(dismiss,4800),{once:true});
+  // Dự phòng trên máy tải chậm; vẫn bảo đảm ứng dụng không bị che vô hạn.
+  setTimeout(dismiss,8000);
 })();
 </script>
 <script type="module">
