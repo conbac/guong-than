@@ -680,10 +680,10 @@ const FEATURE_QUESTIONS = [
 
 function detectFeatureQuestion(question) {
   const text = norm(question || '');
-  for (const item of FEATURE_QUESTIONS) {
-    if (item.words.some(word => has(text, word))) return item;
-  }
-  return null;
+  const matches = FEATURE_QUESTIONS.flatMap(item =>
+    item.words.filter(word => has(text, word)).map(word => ({ item, length: word.length }))
+  ).sort((a, b) => b.length - a.length);
+  return matches.length ? matches[0].item : null;
 }
 
 function buildFeatureReading(L, feature, f, confidence) {
@@ -707,10 +707,13 @@ function buildFeatureReading(L, feature, f, confidence) {
     const splitAt = line.indexOf(': ');
     let obs = splitAt >= 0 ? line.slice(0, splitAt) : line;
     let meaning = splitAt >= 0 ? line.slice(splitAt + 2) : '';
-    const term = obs.match(/\\(([^)]*)\\)/);
-    obs = obs.replace(/\\s*\\([^)]*\\)\\s*/g, ' ').trim().replace(/\\.$/, '');
-    observations.push(obs + (term ? ' (' + term[1] + ')' : ''));
-    if (meaning) interpretations.push(meaning.replace(/\\.$/, ''));
+    const termStart = obs.indexOf('(');
+    const termEnd = termStart >= 0 ? obs.indexOf(')', termStart) : -1;
+    const term = termStart >= 0 && termEnd > termStart ? obs.slice(termStart + 1, termEnd) : '';
+    if (termStart >= 0 && termEnd > termStart) obs = (obs.slice(0, termStart) + ' ' + obs.slice(termEnd + 1)).trim();
+    if (obs.endsWith('.')) obs = obs.slice(0, -1);
+    observations.push(obs + (term ? ' (' + term + ')' : ''));
+    if (meaning) interpretations.push(meaning.endsWith('.') ? meaning.slice(0, -1) : meaning);
     labels.push(value);
   }
 
