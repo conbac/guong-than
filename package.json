@@ -4,7 +4,7 @@
   "private": true,
   "description": "Than Guong Android application",
   "scripts": {
-    "build:web": "rm -rf www && mkdir -p www && cp index.html www/index.html"
+    "build:web": "rm -rf www && mkdir -p www && cp index.html www/index.html && cp branding/than-guong-splash-1080x1920.png www/splash-screen.png"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.1",
