@@ -1,0 +1,16 @@
+{
+  "name": "than-guong",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Than Guong Android application",
+  "scripts": {
+    "build:web": "rm -rf www && mkdir -p www && cp index.html www/index.html"
+  },
+  "dependencies": {
+    "@capacitor/android": "^6.2.1",
+    "@capacitor/core": "^6.2.1"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.1"
+  }
+}
