@@ -8,6 +8,9 @@
 <meta name="mobile-web-app-capable" content="yes">
 <title>Thần Gương</title>
 <style>
+#brandSplash{position:fixed;inset:0;z-index:9999;display:flex;align-items:center;justify-content:center;background:#140c2b;opacity:1;visibility:visible;transition:opacity .35s ease,visibility .35s ease}
+#brandSplash img{width:100%;height:100%;object-fit:contain}
+#brandSplash.hide{opacity:0;visibility:hidden;pointer-events:none}
 :root{--gold:#f0cf7a;--gold2:#b8862b;--ink:#f6efe0;--muted:#b9acd6}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
 html,body{margin:0;min-height:100%;background:radial-gradient(120% 90% at 50% 0%,#2a2a8f 0%,#1a1050 35%,#070a1f 70%) fixed;color:var(--ink);
@@ -122,6 +125,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <meta property="og:url" content="https://conbac.github.io/guong-than/">
 </head>
 <body>
+<div id="brandSplash" aria-hidden="true"><img src="splash-screen.png" alt=""></div>
 <pre id="dbg"></pre>
 
 <!-- ============ MÀN GIỚI THIỆU ============ -->
@@ -188,6 +192,14 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 
 <noscript>Thần Gương cần bật JavaScript.</noscript>
 
+<script>
+(function(){
+  const splash=document.getElementById('brandSplash');
+  const hide=()=>{ if(splash) splash.classList.add('hide'); };
+  window.addEventListener('load',()=>setTimeout(hide,1900),{once:true});
+  setTimeout(hide,4500);
+})();
+</script>
 <script type="module">
 
 /*PURE:BEGIN*/
