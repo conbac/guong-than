@@ -4,11 +4,11 @@ on:
   workflow_dispatch:
   push:
     branches:
+      - main
       - android-apk
     paths:
       - 'index.html'
       - 'package.json'
-      - 'package-lock.json'
       - 'capacitor.config.json'
       - '.github/workflows/android-apk.yml'
 
@@ -26,7 +26,6 @@ jobs:
         uses: actions/setup-node@v4
         with:
           node-version: '20'
-          cache: npm
 
       - name: Set up Java
         uses: actions/setup-java@v4
@@ -35,13 +34,17 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies
-        run: npm install
+        run: npm install --no-audit --no-fund
 
       - name: Prepare web assets
         run: npm run build:web
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Add Android camera permission
+        run: |
+          sed -i '/<manifest/a\    <uses-permission android:name="android.permission.CAMERA" />' android/app/src/main/AndroidManifest.xml
 
       - name: Sync Capacitor
         run: npx cap sync android
