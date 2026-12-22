@@ -1,0 +1,11 @@
+{
+  "appId": "com.conbac.thanguong",
+  "appName": "Thần Gương",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "android": {
+    "allowMixedContent": true
+  }
+}
