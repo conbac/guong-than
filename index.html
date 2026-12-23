@@ -769,7 +769,7 @@ function detectFeatureQuestion(question) {
   return null;
 }
 
-function buildFeatureReading(L, feature, f, confidence, topic) {
+function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
   // Chỉ dùng các chỉ dấu landmark đã qua kiểm tra độ ổn định; không bù bằng đặc điểm của vùng khác.
   const keys = feature.keys.filter(key => key === 'shape'
     ? (confidence.shape ?? 0) >= 0.68
@@ -795,6 +795,18 @@ function buildFeatureReading(L, feature, f, confidence, topic) {
       meaning:splitAt >= 0 ? line.slice(splitAt+2).trim() : line
     });
   }
+  // AI-assisted evidence ranking: prefer the clearest measured signs within the feature asked about.
+  const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
+    question, featureId: feature.id, topic,
+    locale: i18n?.getLocale?.() || 'vi'
+  }) || null;
+  if (aiAnalysis && window.MIRRORA_AI?.rankEvidence) {
+    const ranked = window.MIRRORA_AI.rankEvidence(
+      readings.map(item => ({ ...item, confidence: confidence[item.key] ?? 0, featureId: feature.id, topic })),
+      aiAnalysis
+    );
+    readings.splice(0, readings.length, ...ranked);
+  }
   if (!readings.length) {
     const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu.';
     return {paras:[{text:msg,focus:'face'}],topic,name:feature.title,closing:msg,cardText:msg,lowQuality:true};
@@ -812,14 +824,18 @@ function buildFeatureReading(L, feature, f, confidence, topic) {
     {text:lead,cls:'trait',focus:readings[0].focus || 'face'},
     {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
   ];
-  return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
+  const answerText = paras.map(p => p.text).join(' ');
+  const aiReview = window.MIRRORA_AI?.reviewAnswer({
+    analysis: aiAnalysis, answer: answerText, featureName: feature.title, evidence: readings
+  }) || null;
+  return {paras,topic,name:feature.title,closing:topicText,cardText:answerText.slice(0,330),speech:answerText,focused:true,aiAnalysis,aiReview};
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const name = TOPIC_NAME[topic] || TOPIC_NAME.chung;
   const confidence = confidenceFor(L, window.__gtSamples || []);
   const detectedFeature = question ? detectFeatureQuestion(question) : null;
   const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
-  if (feature) return buildFeatureReading(L, feature, f, confidence, topic);
+  if (feature) return buildFeatureReading(L, feature, f, confidence, topic, question);
   const labels = {
     thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
     browGap:'khoảng mày mắt',browShape:'dáng lông mày',browLen:'chiều dài lông mày',
@@ -865,7 +881,12 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   paras.push({text:topicText,cls:'close',focus:'face'});
   const challenge = activeReadingContent ? (activeReadingContent.phrases.challenge[L.shape] || activeReadingContent.phrases.challenge.mix) : 'Stay grounded, choose a clear direction, and keep going.';
   paras.push({text:activeReadingContent ? activeReadingContent.phrases.closing.replace('{challenge}',challenge) : challenge,cls:'close',focus:'face'});
-  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:paras.map(p=>p.text).join(' ').slice(0,330)};
+  const answerText = paras.map(p => p.text).join(' ');
+  const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
+    question, topic, locale: i18n?.getLocale?.() || 'vi'
+  }) || null;
+  const aiReview = window.MIRRORA_AI?.reviewAnswer({analysis:aiAnalysis,answer:answerText}) || null;
+  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:answerText.slice(0,330),aiAnalysis,aiReview};
 }
 
 /*PURE:END*/
