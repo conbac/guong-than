@@ -802,39 +802,13 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacterNoTraits.replace('{shape}',shapeText) : 'Dáng mặt '+shapeText+' Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.',cls:'trait',focus:'face'});
   ;
   }
-  const fortune={
-    moc:'Đường vận hình Mộc thiên về học hỏi và tầm nhìn. Thành quả thường đến qua đường dài; nóng lòng đổi hướng giữa chừng dễ làm công sức phân tán.',
-    kim:'Đường vận hình Kim thiên về kỷ luật, nguyên tắc và chữ tín. Khi biết mềm đúng lúc, ngươi dễ tạo nền vững; quá cứng có thể làm cơ hội hợp tác trôi qua.',
-    tho:'Đường vận hình Thổ thiên về tích lũy và bền bỉ. Càng biết giữ nền tảng, vun đắp quan hệ và tránh hấp tấp, đường dài càng có chỗ dựa.',
-    thuy:'Đường vận hình Thủy thiên về linh hoạt và giao kết. Cơ hội có thể đến từ người và hoàn cảnh mới; điều cần giữ là mục tiêu rõ ràng để không bị cuốn theo quá nhiều ngả.',
-    hoa:'Đường vận hình Hỏa thiên về hành động và dám mở lối. Khí thế giúp ngươi tiến nhanh, nhưng biết tiết chế nóng vội mới giữ được thành quả.',
-    heart:'Dáng trán rộng, cằm thon thường được lối luận dân gian gắn với sự nhạy bén. Hãy biến ý tưởng thành việc làm cụ thể, đừng để suy nghĩ lấn át hành động.',
-    mix:'Đường vận của dáng mặt hài hòa thiên về thích nghi và dung hòa. Cơ hội sáng hơn khi ngươi chọn đúng người, đúng việc và kiên trì.'
-  }[L.shape]||'Vận trình của ngươi được luận theo thế cân bằng: giữ nền tảng, chọn đúng thời và bền chí.';
-  let period=L.thirds==='U'?'Thượng đình nổi bật gợi quãng đầu đời thiên về học hỏi, mở mang và tìm đường.':
-    L.thirds==='M'?'Trung đình nổi bật gợi giai đoạn giữa đời là lúc dồn sức gây dựng vị thế và thành tựu.':
-    L.thirds==='L'?'Hạ đình vững gợi hậu vận đặt trên nền tích lũy, trách nhiệm và những mối gắn bó lâu dài.':
-    'Tam đình tương đối cân gợi đường đời nên đi từng chặng, lấy sự ổn định làm gốc hơn là trông chờ một bước đổi đời.';
-  paras.push({text:'Về vận trình, '+fortune+' '+period,cls:'trait',focus:'face'});
-  const topicText={
-    tinh:'Trong chuyện tình cảm, nét tướng chỉ gợi cách ngươi thường bước vào một mối quan hệ. Duyên bền đến từ việc biết mở lòng, giữ lòng tự trọng và chọn người đối đãi tử tế.',
-    nghiep:'Trong đường công danh, vận mở khi sở trường gặp đúng việc. Đừng chỉ chờ quý nhân; hãy làm năng lực của mình đủ rõ để người khác nhận ra, đồng thời học cách hợp tác.',
-    tai:'Trong đường tài lộc, lối luận xưa xem đây là biểu tượng của cách giữ và dùng của. Muốn tài vận bền, hãy tích lũy, tránh ham lợi nhanh và đừng đặt tương lai vào một quyết định thiếu cân nhắc.',
-    binh:'Trong đường bình an, điều cần giữ là tâm thế vững trước đổi thay. Biết nghỉ, biết nhờ cậy và biết buông điều ngoài tầm tay cũng là một dạng phúc khí.',
-    nay:'Vận hôm nay không cần một lời sấm lớn: chọn đúng việc quan trọng, tránh quyết định lúc nóng lòng và để một hành động nhỏ mở đường cho bước kế tiếp.',
-    chung:'Điều gương muốn nhắn là tướng có thể gợi một câu chuyện, nhưng chính cách ngươi sống mới viết tiếp câu chuyện ấy.'
-  }[topic]||'Chính cách ngươi sống sẽ viết tiếp câu chuyện vận mệnh.';
+  const fortune = activeReadingContent ? (activeReadingContent.phrases.fortune[L.shape] || activeReadingContent.phrases.fortune.mix) : ({moc:'Wood favors learning and long-range vision; steady effort matters more than changing direction too quickly.',kim:'Metal favors discipline and trust; flexibility keeps cooperation possible.',tho:'Earth favors patience and accumulation; build solid foundations and avoid rushing.',thuy:'Water favors adaptability and connection; keep a clear goal amid changing opportunities.',hoa:'Fire favors initiative and bold action; restraint protects what you build.',heart:'This face shape is traditionally linked with sensitivity and insight; turn ideas into action.',mix:'A balanced face shape is associated with adaptability and steady progress.'}[L.shape] || 'A balanced path favors strong foundations, good timing, and persistence.');
+  let period = activeReadingContent ? (activeReadingContent.phrases.period[L.thirds] || activeReadingContent.phrases.period.B) : (L.thirds==='U'?'The upper third is traditionally linked with early learning and exploration.':L.thirds==='M'?'The middle third is traditionally linked with building skills and achievement.':L.thirds==='L'?'The lower third is traditionally linked with lasting foundations and responsibility.':'Balanced facial thirds suggest a steady, step-by-step path.');
+  paras.push({text:'On your path: '+fortune+' '+period,cls:'trait',focus:'face'});
+  const topicText = activeReadingContent ? (activeReadingContent.phrases.topic[topic] || activeReadingContent.phrases.topic.chung) : 'The way you live is what writes the next chapter.';
   paras.push({text:topicText,cls:'close',focus:'face'});
-  const challenge={
-    moc:'Kiên định với mục tiêu; đừng thấy đường người khác sáng mà bỏ dở con đường mình đã chọn.',
-    kim:'Bớt khắt khe với bản thân và người khác; mềm mỏng không làm ngươi yếu đi.',
-    tho:'Dám bước khỏi vùng an toàn khi thời cơ đến; đừng vì muốn chắc chắn mà để cơ hội qua tay.',
-    thuy:'Giữ ranh giới và một hướng đi rõ ràng; đừng phân tán sức lực vì quá nhiều lời mời gọi.',
-    hoa:'Làm chủ sự nóng vội; thắng một phút bốc đồng có khi giữ được thành quả nhiều năm.',
-    heart:'Đừng để nhạy cảm biến thành do dự; chọn một việc quan trọng rồi kiên trì thực hiện.',
-    mix:'Đừng cố làm vừa lòng tất cả; chọn điều thật sự quan trọng và dành sức cho nó.'
-  }[L.shape]||'Giữ lòng vững, chọn một hướng rõ ràng và kiên trì.';
-  paras.push({text:'Muốn vượt qua điều cản vận, hãy nhớ: '+challenge+' Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành.',cls:'close',focus:'face'});
+  const challenge = activeReadingContent ? (activeReadingContent.phrases.challenge[L.shape] || activeReadingContent.phrases.challenge.mix) : 'Stay grounded, choose a clear direction, and keep going.';
+  paras.push({text:activeReadingContent ? activeReadingContent.phrases.closing.replace('{challenge}',challenge) : challenge,cls:'close',focus:'face'});
   return {paras,topic,name,closing:paras[paras.length-1].text,cardText:paras.map(p=>p.text).join(' ').slice(0,330)};
 }
 
@@ -1339,7 +1313,7 @@ async function ask(raw) {
 
 $('#send').onclick = () => ask(qIn.value);
 qIn.addEventListener('keydown', e => { if (e.key === 'Enter') ask(qIn.value); });
-document.querySelectorAll('.chip').forEach(c => c.onclick = () => ask(c.dataset.q));
+document.querySelectorAll('.chip').forEach(c => c.onclick = () => { const topicKey=(c.dataset.i18n||'').split('.')[1]; ask(activeReadingContent?.questionPrompts?.[topicKey] || c.dataset.q); });
 $('#againBtn').onclick = () => { actions.classList.remove('show'); qIn.focus(); };
 
 /* ---------- mic ---------- */
