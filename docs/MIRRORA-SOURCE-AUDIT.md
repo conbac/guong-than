@@ -84,21 +84,39 @@ The language layer should initially be additive and isolated from these function
 - Decide whether the MIRRORA test APK needs a separate application ID and launcher label before enabling its Android build workflow.
 - Build only from `mirrora-international`; do not merge into the stable branch automatically.
 
-## 7. Localization scaffold added
+## 7. Localization scaffold and first UI integration
 
-The following additive files have now been committed on `mirrora-international`:
+The following files are committed on `mirrora-international`:
 
-- `locales/vi.json` — 52 initial Vietnamese interface strings captured from the current experience.
-- `locales/en.json` — 52 corresponding English interface strings, independently worded.
+- `locales/vi.json` — 52 initial Vietnamese interface strings.
+- `locales/en.json` — 52 corresponding independently authored English strings.
 - `locales/i18n.js` — dependency-free locale loader, Vietnamese fallback, saved-locale helper and safe `textContent` / attribute bindings.
 
-Initial validation performed against the committed files:
+First UI integration is now committed:
 
-- Both JSON dictionaries parse successfully.
-- Both dictionaries contain exactly the same 52 keys; no missing or extra translation keys were found.
-- The localization helper passes a JavaScript syntax compilation check.
-- The helper is not yet loaded by `index.html`; therefore the current app runtime and Vietnamese experience are unchanged.
+- `index.html` loads the localization helper and provides VI / EN selectors on both the intro and mirror screens.
+- The saved locale is restored on startup; Vietnamese remains the default.
+- Intro copy, primary controls, topic-chip labels, question placeholder, tooltips and share-modal controls use translation keys.
+- Switching language updates the visible static interface and document language without calling camera startup or resetting the current camera stream / reading state.
+- Topic chips retain their original Vietnamese `data-q` payloads so the existing topic classifier is not changed.
+- `package.json` now copies the `locales/` directory into `www/locales/` during `build:web`, alongside the existing splash image.
 
-## 8. Audit decision and next implementation step
+Validation completed from the committed source:
 
-The safest next code change is to wire the localization helper into the page and add a small VI / EN selector, while preserving Vietnamese as the default and leaving all camera / detection / reading algorithms untouched. Before the first APK build, update the web asset copy step and decide the separate MIRRORA Android application ID. Do not rename the existing Android package or alter the current Vietnamese splash until that separate app identity and splash design are approved.
+- Both locale JSON files parse and retain matching 52-key dictionaries.
+- Integration checks confirm the helper is loaded, both selectors exist, saved-locale initialization is present, topic question payloads are preserved, and the build script copies locale assets.
+- No face-detection, camera lifecycle, landmark, reading-generation or face-reacquisition code was intentionally changed.
+- A live browser / GitHub Pages / Android runtime test has **not** yet been performed.
+
+## 8. Remaining localization work and release gate
+
+This is the first **interface** localization pass, not a complete English experience. Still Vietnamese-only:
+
+- Camera status hints and error messages generated dynamically by JavaScript.
+- Face-reading content and the generated spoken reading.
+- Speech recognition language (`vi-VN`) and voice selection / TTS behavior.
+- Share-card canvas text and some page metadata.
+
+Next work should localize dynamic camera messages, then create a separate English reading-content bank and locale-aware voice handling without changing the shared face geometry / detection pipeline. Test both locales in a real browser before enabling Android builds.
+
+The current Capacitor application ID remains `com.conbac.thanguong`; do not use it for a separately installable MIRRORA APK. Decide a distinct MIRRORA package ID and launcher identity first. Keep all work on `mirrora-international`; do not merge to the stable Vietnamese branch without explicit approval.
