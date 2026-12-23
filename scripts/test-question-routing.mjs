@@ -10,7 +10,7 @@ const html = readFileSync(resolve(here, '../index.html'), 'utf8');
 const normStart = html.indexOf('const norm =');
 const normEnd = html.indexOf('const KW =', normStart);
 const featureStart = html.indexOf('const FEATURE_QUESTIONS =');
-const featureEnd = html.indexOf('/* ---------- luận đúng bộ phận được hỏi', featureStart);
+const featureEnd = html.indexOf('function buildFeatureReading', featureStart);
 assert.ok(normStart >= 0 && normEnd > normStart, 'Question normalizer must exist');
 assert.ok(featureStart >= 0 && featureEnd > featureStart, 'Feature routing block must exist');
 
