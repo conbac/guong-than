@@ -243,13 +243,13 @@
     },
     "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành.",
     "featureTopics": {
-      "tinh": "Về tình duyên, {feature} trong lối luận truyền thống chỉ gợi cách ngươi biểu đạt cảm xúc và tạo sự gần gũi: {meaning}. Nó không thể xác định ai sẽ yêu ngươi hay một mối quan hệ có bền lâu.",
-      "nghiep": "Về sự nghiệp, {feature} được xem như biểu tượng cho một khuynh hướng làm việc: {meaning}. Thành quả thực tế vẫn phụ thuộc năng lực, lựa chọn, cơ hội và sự bền bỉ.",
-      "tai": "Về tài lộc, {feature} được luận như một biểu tượng liên quan đến cách tạo lập hoặc quản lý nguồn lực: {meaning}. Không thể từ một bộ phận mà kết luận giàu nghèo hay khả năng phát tài.",
-      "binh": "Xét về sự bình an, {feature} chỉ có thể gợi một nét biểu cảm hoặc khuynh hướng theo quan niệm dân gian: {meaning}. Nó không đo được sức khỏe tinh thần hay mức độ hạnh phúc của ngươi.",
-      "nay": "Riêng câu hỏi về hôm nay, {feature} không dự báo được may rủi trong ngày. Theo lối luận biểu tượng, nét đang thấy là {meaning}; hãy xem đây như lời nhắc chọn một việc thiết thực và giữ đầu óc tỉnh táo.",
-      "hau": "Xét về hậu vận, {feature} thường được đặt trong mối liên hệ với nền tảng và sự ổn định về sau: {meaning}. Muốn luận hậu vận phải xem tổng thể, không thể lấy riêng một nét để phán tuổi già sung túc hay cô quạnh.",
-      "chung": "Theo lối luận tướng truyền thống, {feature} được diễn giải qua nét {meaning}. Đây là biểu tượng văn hóa, không phải căn cứ khoa học để kết luận tính cách hay số phận."
+      "tinh": "Về tình duyên, {feature} được luận như biểu tượng của cách bộc lộ cảm xúc và kết nối với người khác: {meaning}. Nét thuận là dễ tạo thiện cảm; điều cần cân bằng là không suy đoán chuyện tình cảm chỉ từ một đặc điểm.",
+      "nghiep": "Về sự nghiệp, {feature} thường được gắn với phong cách ứng xử và làm việc: {meaning}. Đây là nét có thể hỗ trợ khi phát huy đúng cách, không phải dấu hiệu bảo đảm thành công.",
+      "tai": "Về tài lộc, {feature} được luận như biểu tượng của cách tạo lập và quản lý nguồn lực: {meaning}. Nét thuận có thể gợi khả năng tích lũy; không thể dùng riêng đặc điểm này để kết luận giàu nghèo.",
+      "binh": "Xét về bình an, {feature} chỉ gợi một sắc thái biểu cảm theo quan niệm truyền thống: {meaning}. Không thể dùng nét mặt để đo sức khỏe tinh thần hay dự báo biến cố.",
+      "nay": "Về vận khí hôm nay, {feature} không thể dự báo may rủi trong ngày. Nét đang thấy được luận theo biểu tượng truyền thống là {meaning}; hãy xem đây là gợi ý giữ sự tỉnh táo trong việc quan trọng.",
+      "hau": "Xét về hậu vận, {feature} chỉ là một dấu hiệu tham khảo trong phép luận tổng thể: {meaning}. Không thể dựa vào một bộ phận để phán tuổi già sung túc hay cô quạnh.",
+      "chung": "Theo nhân tướng học truyền thống, {feature} được diễn giải qua nét {meaning}. Đây là biểu tượng văn hóa, không phải căn cứ khoa học để kết luận tính cách hay số phận."
     }
   }
 }
