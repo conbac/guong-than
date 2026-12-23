@@ -78,5 +78,8 @@
   "camera.speechFinished": "✨ MIRRORA has finished speaking.",
   "app.metaDescription": "MIRRORA: explore your facial features through playful interpretations inspired by traditional Eastern face reading.",
   "app.ogTitle": "MIRRORA – The Mystic Mirror",
-  "app.ogDescription": "Look into the mirror, ask what you wish to discover, and explore a traditional face-reading perspective."
+  "app.ogDescription": "Look into the mirror, ask what you wish to discover, and explore a traditional face-reading perspective.",
+  "camera.openFailed": "Could not open the camera: ",
+  "camera.noFace": "I cannot see your face clearly yet.",
+  "camera.faceNotCentered": "Keep your face straight and fully within the frame."
 }
