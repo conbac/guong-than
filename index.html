@@ -892,6 +892,7 @@ function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
   if (id === 'main') sizeSparkles();
 }
+const tr = (key, fallback) => i18n ? i18n.t(key, fallback) : fallback;
 function setHint(t) { if (t !== lastHint) { hintEl.textContent = t; lastHint = t; } }
 
 /* ---------- gõ chữ từng nét ---------- */
@@ -965,14 +966,14 @@ function speak(text) {
     speechSynthesis.resume();
     const v = pickVoice();
     if (!v) {
-      setHint('🔈 Thiết bị chưa hỗ trợ giọng đọc tiếng Việt. Gương vẫn hiển thị lời phán bằng chữ.');
+      setHint(tr('camera.speechUnavailable','🔈 Thiết bị chưa hỗ trợ giọng đọc tiếng Việt. Gương vẫn hiển thị lời phán bằng chữ.'));
       return false;
     }
     const u = new SpeechSynthesisUtterance(text);
     u.voice = v;
     u.lang = v.lang || 'vi-VN'; u.rate = 0.88; u.pitch = 0.78; u.volume = 1;
-    u.onerror = e => { console.warn('Lỗi giọng đọc:', e.error); setHint('🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.'); };
-    u.onend = () => { if (state !== 'error') setHint('✨ Gương đã đọc xong'); };
+    u.onerror = e => { console.warn('Lỗi giọng đọc:', e.error); setHint(tr('camera.speechError','🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.')); };
+    u.onend = () => { if (state !== 'error') setHint(tr('camera.speechFinished','✨ Gương đã đọc xong')); };
     speechSynthesis.speak(u);
     return true;
   } catch (e) {
@@ -1010,7 +1011,7 @@ async function openCamera() {
     e.name = 'CameraAPIUnavailable'; throw e;
   }
 
-  setHint('📷 Đang xin quyền truy cập camera…');
+  setHint(tr('camera.permission','📷 Đang xin quyền truy cập camera…'));
   // Ưu tiên camera trước; nếu thiết bị không nhận constraints thì thử cấu hình tối giản.
   let cameraStream;
   try {
@@ -1034,10 +1035,10 @@ async function openCamera() {
       if (state !== 'error') fail('Kết nối camera đã ngắt. Hãy kiểm tra camera rồi nhấn Thử lại.');
     };
     videoTrack.onmute = () => {
-      if (state !== 'error') setHint('⏸️ Camera tạm ngừng hình. Hãy giữ trang đang mở và kiểm tra quyền camera.');
+      if (state !== 'error') setHint(tr('camera.cameraPaused','⏸️ Camera tạm ngừng hình. Hãy giữ trang đang mở và kiểm tra quyền camera.'));
     };
     videoTrack.onunmute = () => {
-      if (state !== 'error' && running) setHint('✨ Camera đã tiếp tục truyền hình ảnh.');
+      if (state !== 'error' && running) setHint(tr('camera.cameraResumed','✨ Camera đã tiếp tục truyền hình ảnh.'));
     };
   }
   video.muted = true;
@@ -1078,7 +1079,7 @@ async function openCamera() {
       await waitForVideo(['loadeddata', 'canplay'], 8000,
         () => video.readyState >= HTMLMediaElement.HAVE_CURRENT_DATA && video.videoWidth > 0);
     }
-    setHint('✨ Camera đã kết nối. Đang khởi động nhận diện…');
+    setHint(tr('camera.connected','✨ Camera đã kết nối. Đang khởi động nhận diện…'));
   } catch (e) {
     cameraStream.getTracks().forEach(track => track.stop());
     stream = null;
@@ -1113,18 +1114,18 @@ async function start() {
   retryBtn.disabled = true;
   try {
     showScreen('main');
-    setHint('⏳ Đã nhận thao tác. Đang khởi động camera…');
+    setHint(tr('camera.starting','⏳ Đã nhận thao tác. Đang khởi động camera…'));
     // Âm thanh chỉ được bật khi người dùng chủ động nhấn nút loa.
     retryBtn.classList.remove('show');
     state = 'boot';
     errCount = 0; goodFrames = 0; missingFrames = 0; buf = [];
-    say('Gương đang thức tỉnh…');
+    say(tr('camera.greeting','Gương đang thức tỉnh…'));
     try {
-      setHint('📷 Đang yêu cầu trình duyệt mở camera…');
+      setHint(tr('camera.requesting','📷 Đang yêu cầu trình duyệt mở camera…'));
       await openCamera();
     } catch (e) { camError(e); return; }
     try {
-      setHint('✨ Camera đã có hình. Đang tải bộ nhận diện…');
+      setHint(tr('camera.modelLoading','✨ Camera đã có hình. Đang tải bộ nhận diện…'));
       await loadModel();
     } catch (e) {
       console.error(e);
@@ -1132,8 +1133,8 @@ async function start() {
       return;
     }
     state = 'scan'; running = true; buf = []; goodFrames = 0;
-    setHint('👀 Hãy nhìn thẳng vào gương để bắt đầu soi.');
-    say('Hãy nhìn thẳng vào gương, đừng cử động nhiều…');
+    setHint(tr('camera.ready','👀 Hãy nhìn thẳng vào gương để bắt đầu soi.'));
+    say(tr('camera.lookAtMirror','Hãy nhìn thẳng vào gương, đừng cử động nhiều…'));
     if (!loopActive && !document.hidden) { loopActive = true; requestAnimationFrame(loop); }
   } finally {
     starting = false;
@@ -1209,7 +1210,7 @@ function handleLandmarks(lm) {
         setSpot('off');
         if ('speechSynthesis' in window) speechSynthesis.cancel();
         say('Ta tạm mất dấu khuôn mặt. Hãy nhìn lại vào gương.');
-        setHint('👀 Đưa mặt vào giữa gương nhé — đang chờ nhận diện lại.');
+        setHint(tr('camera.waiting','👀 Đưa mặt vào giữa gương nhé — đang chờ nhận diện lại.'));
       }
     } else if (missingFrames > 10) {
       buf = [];
@@ -1220,7 +1221,7 @@ function handleLandmarks(lm) {
     goodFrames = 0;
     missingFrames++;
     resetStaleSamples();
-    if (state === 'scan' || state === 'ready') softHint('👀 Đưa mặt vào giữa gương nhé');
+    if (state === 'scan' || state === 'ready') softHint(tr('camera.center','👀 Đưa mặt vào giữa gương nhé'));
     return;
   }
 
@@ -1230,12 +1231,12 @@ function handleLandmarks(lm) {
     goodFrames++;
     buf.push(r.f);
     if (buf.length > 45) buf.shift();
-    softHint('✨ Gương đã thấy ngươi');
+    softHint(tr('camera.faceFound','✨ Gương đã thấy ngươi'));
   } else {
     goodFrames = 0;
     missingFrames++;
     resetStaleSamples();
-    if (r.mouthOpen && r.ok) softHint('🙂 Giữ nét mặt tự nhiên, khép miệng nhẹ nhé');
+    if (r.mouthOpen && r.ok) softHint(tr('camera.natural','🙂 Giữ nét mặt tự nhiên, khép miệng nhẹ nhé'));
     else softHint('👀 ' + (r.hint || 'Giữ mặt thẳng và nằm trọn trong khung hình nhé'));
   }
 
@@ -1251,7 +1252,7 @@ function handleLandmarks(lm) {
       const previousState = stateBeforeLost;
       stateBeforeLost = null;
       state = previousState;
-      setHint('✨ Ta đã nhận lại khuôn mặt. Ta sẽ tiếp tục từ đoạn đang dở.');
+      setHint(tr('camera.faceReturned','✨ Ta đã nhận lại khuôn mặt. Ta sẽ tiếp tục từ đoạn đang dở.'));
       if (activeReadingParas && readingProgress < activeReadingParas.length) {
         const resumeParts = activeReadingParas.slice(readingProgress).map((p, i) => {
           if (p.cls === 'note') return '';
@@ -1273,7 +1274,7 @@ function handleLandmarks(lm) {
       state = 'ready';
       const g = 'Ta đã nhận diện khuôn mặt. Ngươi muốn hỏi điều gì?';
       say(g); speak(g);
-      setHint('✨ Đã nhận diện. Ngươi có thể hỏi Thần Gương.');
+      setHint(tr('camera.faceDetected','✨ Đã nhận diện. Ngươi có thể hỏi Thần Gương.'));
     }
   }
 }
@@ -1296,7 +1297,7 @@ async function ask(raw) {
   const q = (raw || '').trim();
   if (state === 'boot' || state === 'thinking' || state === 'error') return;
   if (buf.length < 12 || goodFrames < 8) {
-    const m = 'Gương chưa có đủ khung hình ổn định… Hãy nhìn thẳng, giữ mặt trong khung và chờ một chút rồi hỏi lại nhé.';
+    const m = tr('camera.faceUnstable','Gương chưa có đủ khung hình ổn định… Hãy nhìn thẳng, giữ mặt trong khung và chờ một chút rồi hỏi lại nhé.');
     say(m); return;
   }
   qIn.value = ''; qIn.blur();
@@ -1316,7 +1317,7 @@ async function ask(raw) {
   snapshot = takeSnapshot();
   state = 'thinking';
   mirrorEl.classList.add('thinking', 'ripple');
-  typeParas([{ text: 'Gương đang suy ngẫm', dots: true }]);
+  typeParas([{ text: tr('camera.thinking','Gương đang suy ngẫm'), dots: true }]);
   setSpot('scan');
   await sleep(3800 + Math.random() * 800);
   mirrorEl.classList.remove('thinking', 'ripple');
@@ -1496,8 +1497,8 @@ const REGION = { // Mỗi vùng có bộ landmark riêng.
 function setSpot(mode, key) {
   spot.mode = mode;
   if (key) spot.key = key;
-  if (mode === 'focus') setHint('🔦 Gương đang xem: ' + (REGION[spot.key] || REGION.face).label);
-  else if (mode === 'scan') setHint('🔦 Gương đang soi toàn bộ khuôn mặt ngươi…');
+  if (mode === 'focus') setHint(tr('camera.regionScan','🔦 Gương đang xem: ') + (REGION[spot.key] || REGION.face).label);
+  else if (mode === 'scan') setHint(tr('camera.faceScan','🔦 Gương đang soi toàn bộ khuôn mặt ngươi…'));
   else lastHint = '';
 }
 function lmToCanvas(p, w, h) {
