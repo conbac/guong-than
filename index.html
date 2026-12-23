@@ -874,7 +874,7 @@ if (DEBUG) dbg.style.display = 'block';
 let faceMesh = null, busy = false, errCount = 0, stream = null, running = false, lastTs = 0, loopActive = false;
 let starting = false; // Khóa chống nhấn khởi động nhiều lần khi camera/model còn đang tải.
 let buf = [], goodFrames = 0, missingFrames = 0, state = 'boot', soundOn = false;
-let typingToken = 0, skipTyping = false, lastReading = null, snapshot = null, lastHint = '', lastSpokenText = '';
+let typingToken = 0, skipTyping = false, lastReading = null, snapshot = null, lastHint = '', lastSpokenText = '', activeRecognition = null;
 let activeReadingParas = null, readingProgress = 0, readingCharProgress = 0, stateBeforeLost = null;
 let manualSpotOn = false; // Khai báo sớm để luồng khởi động và lời thoại luôn đọc được trạng thái nút soi.
 
@@ -1009,6 +1009,11 @@ if ('speechSynthesis' in window) {
 // kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
 window.addEventListener('mirrora:localechange', () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (activeRecognition) {
+    try { activeRecognition.abort(); } catch (_) {}
+    activeRecognition = null;
+    $('#mic').classList.remove('on');
+  }
   lastSpokenText = '';
 });
 $('#sound').onclick = () => {
@@ -1385,6 +1390,7 @@ if (!SR) $('#mic').style.display = 'none';
 else $('#mic').onclick = () => {
   try {
     const rec = new SR();
+    activeRecognition = rec;
     rec.lang = currentSpeechLocale();
     rec.interimResults = true;
     rec.maxAlternatives = 1;
@@ -1392,9 +1398,10 @@ else $('#mic').onclick = () => {
       qIn.value = Array.from(event.results).map(result => result[0].transcript).join('');
       if (event.results[event.results.length - 1].isFinal) ask(qIn.value);
     };
-    rec.onend = () => $('#mic').classList.remove('on');
+    rec.onend = () => { $('#mic').classList.remove('on'); if (activeRecognition === rec) activeRecognition = null; };
     rec.onerror = event => {
       $('#mic').classList.remove('on');
+      if (activeRecognition === rec) activeRecognition = null;
       console.warn('Speech recognition error:', event.error);
       if (event.error !== 'no-speech' && event.error !== 'aborted') {
         setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
