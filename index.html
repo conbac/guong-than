@@ -500,23 +500,6 @@ let CLOSE = {
 
 let NOTE_TAI = 'Chuyện tiền bạc thật, ngươi hãy tự cân nhắc kỹ — gương chỉ gửi lời vui.';
 let NOTE_ALL = 'Lời gương theo nhân tướng học truyền thống, chỉ mang tính giải trí ✨';
-const BASE_READING_DATA = { TOPIC_NAME, INTROS, OPEN, TRAITS, COMBOS, CLOSE, LESSONS, NOTE_TAI, NOTE_ALL };
-let activeReadingContent = null;
-function applyReadingLocale(locale, bank) {
-  if (locale !== 'en' || !bank) {
-    Object.assign(window, {});
-    TOPIC_NAME=BASE_READING_DATA.TOPIC_NAME; INTROS=BASE_READING_DATA.INTROS; OPEN=BASE_READING_DATA.OPEN;
-    TRAITS=BASE_READING_DATA.TRAITS; COMBOS=BASE_READING_DATA.COMBOS; CLOSE=BASE_READING_DATA.CLOSE;
-    LESSONS=BASE_READING_DATA.LESSONS; NOTE_TAI=BASE_READING_DATA.NOTE_TAI; NOTE_ALL=BASE_READING_DATA.NOTE_ALL;
-    activeReadingContent=null; return;
-  }
-  TOPIC_NAME=bank.topics; INTROS=bank.intros; OPEN=bank.open; CLOSE=bank.close; LESSONS=bank.lessons;
-  NOTE_TAI=bank.notes.tai; NOTE_ALL=bank.notes.all;
-  TRAITS=BASE_READING_DATA.TRAITS.map(t=>({...t,lines:bank.traits[t.key]||t.lines}));
-  COMBOS=BASE_READING_DATA.COMBOS.map((c,i)=>({...c,text:bank.combos[i]||c.text}));
-  activeReadingContent=bank;
-}
-
 function focusOf(key, label) {
   if (key === 'thirds') return label === 'U' ? 'thirdsU' : label === 'M' ? 'thirdsM' : label === 'L' ? 'thirdsL' : 'face';
   const t = TRAITS.find(x => x.key === key);
@@ -568,6 +551,23 @@ let LESSONS = [
   'Bài học nhỏ: điều ngươi lặp lại mỗi ngày mới là điều làm nên con người ngươi.',
   'Bài học nhỏ: đừng đợi sẵn sàng hoàn hảo, hãy sẵn sàng bắt đầu rồi sửa dần.'
 ];
+const BASE_READING_DATA = { TOPIC_NAME, INTROS, OPEN, TRAITS, COMBOS, CLOSE, LESSONS, NOTE_TAI, NOTE_ALL };
+let activeReadingContent = null;
+function applyReadingLocale(locale, bank) {
+  if (locale !== 'en' || !bank) {
+    Object.assign(window, {});
+    TOPIC_NAME=BASE_READING_DATA.TOPIC_NAME; INTROS=BASE_READING_DATA.INTROS; OPEN=BASE_READING_DATA.OPEN;
+    TRAITS=BASE_READING_DATA.TRAITS; COMBOS=BASE_READING_DATA.COMBOS; CLOSE=BASE_READING_DATA.CLOSE;
+    LESSONS=BASE_READING_DATA.LESSONS; NOTE_TAI=BASE_READING_DATA.NOTE_TAI; NOTE_ALL=BASE_READING_DATA.NOTE_ALL;
+    activeReadingContent=null; return;
+  }
+  TOPIC_NAME=bank.topics; INTROS=bank.intros; OPEN=bank.open; CLOSE=bank.close; LESSONS=bank.lessons;
+  NOTE_TAI=bank.notes.tai; NOTE_ALL=bank.notes.all;
+  TRAITS=BASE_READING_DATA.TRAITS.map(t=>({...t,lines:bank.traits[t.key]||t.lines}));
+  COMBOS=BASE_READING_DATA.COMBOS.map((c,i)=>({...c,text:bank.combos[i]||c.text}));
+  activeReadingContent=bank;
+}
+
 const SHAPE_OBS = {
   moc: 'Tỷ lệ chiều cao/rộng được xếp gần nhóm mặt dài trong bộ phân loại hình học của ứng dụng.',
   kim: 'Đường hàm và tỷ lệ mặt được xếp gần nhóm mặt vuông trong bộ phân loại hình học của ứng dụng.',
