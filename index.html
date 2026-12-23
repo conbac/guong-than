@@ -127,6 +127,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <meta property="og:title" content="Thần Gương – Gương biết xem tướng" data-i18n-content="app.ogTitle">
 <meta property="og:description" content="Soi gương, hỏi điều ngươi muốn biết, nhận lời luận giải theo từng bộ phận." data-i18n-content="app.ogDescription">
 <meta property="og:url" content="https://conbac.github.io/guong-than/">
+<script src="./ai/reading-intelligence.js"></script>
 </head>
 <body>
 <div id="brandSplash" aria-hidden="true"><img src="splash-screen.png" alt=""></div>
@@ -195,6 +196,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 
 <noscript>Thần Gương cần bật JavaScript.</noscript>
 <script src="./locales/i18n.js"></script>
+<script src="./startup-guard.js"></script>
 
 <script>
 (function(){
@@ -768,7 +770,7 @@ function detectFeatureQuestion(question) {
   return null;
 }
 
-function buildFeatureReading(L, feature, f, confidence, topic) {
+function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
   // Chỉ dùng các chỉ dấu landmark đã qua kiểm tra độ ổn định; không bù bằng đặc điểm của vùng khác.
   const keys = feature.keys.filter(key => key === 'shape'
     ? (confidence.shape ?? 0) >= 0.68
@@ -794,15 +796,33 @@ function buildFeatureReading(L, feature, f, confidence, topic) {
       meaning:splitAt >= 0 ? line.slice(splitAt+2).trim() : line
     });
   }
+  // AI-assisted evidence ranking: prefer the clearest measured signs within the feature asked about.
+  const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
+    question, featureId: feature.id, topic,
+    locale: i18n?.getLocale?.() || 'vi'
+  }) || null;
+  if (aiAnalysis && window.MIRRORA_AI?.rankEvidence) {
+    const ranked = window.MIRRORA_AI.rankEvidence(
+      readings.map(item => ({ ...item, confidence: confidence[item.key] ?? 0, featureId: feature.id, topic })),
+      aiAnalysis
+    );
+    readings.splice(0, readings.length, ...ranked);
+  }
   if (!readings.length) {
     const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu.';
     return {paras:[{text:msg,focus:'face'}],topic,name:feature.title,closing:msg,cardText:msg,lowQuality:true};
   }
   const observations = readings.map(r=>r.observation.toLowerCase()).join('; ');
   const meanings = readings.map(r=>r.meaning.replace(/\\.$/,'')).join('; ');
-  const lead = activeReadingContent
-    ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',observations)
+  const leadTemplate = activeReadingContent?.phrases?.aiIntentLead?.[aiAnalysis?.intent]
+    || activeReadingContent?.phrases?.featureLead;
+  const leadCore = leadTemplate
+    ? leadTemplate.replace('{feature}',feature.title).replace('{observations}',observations)
     : 'Ngươi hỏi về ' + feature.title + '. Ta đã quan sát được: ' + observations + '.';
+  const gentleLead = aiAnalysis?.tone === 'gentle_reassuring'
+    ? (activeReadingContent?.phrases?.aiToneGentle || '')
+    : '';
+  const lead = [gentleLead, leadCore].filter(Boolean).join(' ');
   const topicTemplate = activeReadingContent?.phrases?.featureTopics?.[topic]
     || activeReadingContent?.phrases?.featureTopics?.chung
     || 'Theo lối luận tướng truyền thống, {meaning}. Đây là cách diễn giải biểu tượng, không phải kết luận chắc chắn về cuộc đời.';
@@ -811,14 +831,33 @@ function buildFeatureReading(L, feature, f, confidence, topic) {
     {text:lead,cls:'trait',focus:readings[0].focus || 'face'},
     {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
   ];
-  return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
+  const answerText = paras.map(p => p.text).join(' ');
+  const aiReview = window.MIRRORA_AI?.reviewAnswer({
+    analysis: aiAnalysis, answer: answerText, featureName: feature.title, evidence: readings
+  }) || null;
+  return {paras,topic,name:feature.title,closing:topicText,cardText:answerText.slice(0,330),speech:answerText,focused:true,aiAnalysis,aiReview};
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const name = TOPIC_NAME[topic] || TOPIC_NAME.chung;
   const confidence = confidenceFor(L, window.__gtSamples || []);
   const detectedFeature = question ? detectFeatureQuestion(question) : null;
   const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
-  if (feature) return buildFeatureReading(L, feature, f, confidence, topic);
+  const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
+    question, featureId: feature?.id || null, topic, locale: i18n?.getLocale?.() || 'vi'
+  }) || null;
+  const safeText = window.MIRRORA_AI?.getSafeResponse(aiAnalysis, activeReadingContent?.phrases) || null;
+  if (safeText) {
+    return {
+      paras:[{text:safeText,cls:'close',focus:'face'}],
+      topic,
+      name:feature?.title || name,
+      closing:safeText,
+      cardText:safeText.slice(0,330),
+      aiAnalysis,
+      safeRouted:true
+    };
+  }
+  if (feature) return buildFeatureReading(L, feature, f, confidence, topic, question);
   const labels = {
     thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
     browGap:'khoảng mày mắt',browShape:'dáng lông mày',browLen:'chiều dài lông mày',
@@ -864,7 +903,16 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   paras.push({text:topicText,cls:'close',focus:'face'});
   const challenge = activeReadingContent ? (activeReadingContent.phrases.challenge[L.shape] || activeReadingContent.phrases.challenge.mix) : 'Stay grounded, choose a clear direction, and keep going.';
   paras.push({text:activeReadingContent ? activeReadingContent.phrases.closing.replace('{challenge}',challenge) : challenge,cls:'close',focus:'face'});
-  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:paras.map(p=>p.text).join(' ').slice(0,330)};
+  const answerText = paras.map(p => p.text).join(' ');
+  const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
+    question, topic, locale: i18n?.getLocale?.() || 'vi'
+  }) || null;
+  if (aiAnalysis?.tone === 'gentle_reassuring' && activeReadingContent?.phrases?.aiToneGentle) {
+    paras.unshift({text:activeReadingContent.phrases.aiToneGentle,cls:'close',focus:'face'});
+  }
+  const reviewedText = paras.map(p => p.text).join(' ');
+  const aiReview = window.MIRRORA_AI?.reviewAnswer({analysis:aiAnalysis,answer:reviewedText}) || null;
+  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:reviewedText.slice(0,330),aiAnalysis,aiReview};
 }
 
 /*PURE:END*/
@@ -911,15 +959,27 @@ async function applyAppLocale(locale, persist = true) {
     }
   }
 }
+// Gắn nút khởi động TRƯỚC mọi thao tác bất đồng bộ (đặc biệt là tải gói ngôn ngữ).
+// Như vậy lỗi hoặc độ trễ của i18n không thể khiến nút "Soi gương" bị vô hiệu.
+const startBtn = $('#start');
+if (startBtn) {
+  startBtn.addEventListener('click', () => {
+    void start().catch(error => {
+      console.error('MIRRORA start failed:', error);
+      setHint('Gương chưa thể khởi động. Hãy tải lại ứng dụng rồi thử lại.');
+      retryBtn?.classList.add('show');
+    });
+  }, { passive: true });
+}
 if (i18n) {
   document.querySelectorAll('[data-locale]').forEach(button => {
-    button.addEventListener('click', () => applyAppLocale(button.dataset.locale));
+    button.addEventListener('click', () => { void applyAppLocale(button.dataset.locale); });
   });
-  await applyAppLocale(i18n.getSavedLocale(), false);
+  // Nạp ngôn ngữ nền, không chặn việc người dùng mở camera.
+  void applyAppLocale(i18n.getSavedLocale(), false).catch(error => {
+    console.warn('Initial language setup failed; keeping default Vietnamese UI.', error);
+  });
 }
-// Gắn nút khởi động sớm: không để lỗi khởi tạo ở các phần giao diện phía sau làm nút mất tác dụng.
-const startBtn = $('#start');
-if (startBtn) startBtn.addEventListener('click', start);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const DEBUG = new URLSearchParams(location.search).has('debug');
 
@@ -936,7 +996,9 @@ let manualSpotOn = false; // Khai báo sớm để luồng khởi động và l�
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  if (id === 'main') sizeSparkles();
+  if (id === 'main') {
+    try { sizeSparkles(); } catch (error) { console.warn('Sparkle sizing skipped:', error); }
+  }
 }
 const tr = (key, fallback) => i18n ? i18n.t(key, fallback) : fallback;
 function setHint(t) { if (t !== lastHint) { hintEl.textContent = t; lastHint = t; } }
@@ -1220,16 +1282,17 @@ async function loadModel() {
 }
 
 async function start() {
-  // Chặn nhấn liên tiếp hoặc gọi khởi động chồng khi camera/model còn đang tải.
+  // Chuyển màn hình ngay khi nhận lệnh; không để một nút phụ làm chặn luồng khởi động.
   if (starting || running) return;
   starting = true;
   if (startBtn) startBtn.disabled = true;
-  retryBtn.disabled = true;
   try {
     showScreen('main');
     setHint(tr('camera.starting','⏳ Đã nhận thao tác. Đang khởi động camera…'));
-    // Âm thanh chỉ được bật khi người dùng chủ động nhấn nút loa.
-    retryBtn.classList.remove('show');
+    if (retryBtn) {
+      retryBtn.disabled = true;
+      retryBtn.classList.remove('show');
+    }
     state = 'boot';
     errCount = 0; goodFrames = 0; missingFrames = 0; buf = [];
     say(tr('camera.greeting','Gương đang thức tỉnh…'));
@@ -1249,17 +1312,22 @@ async function start() {
     setHint(tr('camera.ready','👀 Hãy nhìn thẳng vào gương để bắt đầu soi.'));
     say(tr('camera.lookAtMirror','Hãy nhìn thẳng vào gương, đừng cử động nhiều…'));
     if (!loopActive && !document.hidden) { loopActive = true; requestAnimationFrame(loop); }
+  } catch (error) {
+    console.error('MIRRORA startup pipeline error:', error);
+    try { setHint('Lỗi khởi động: ' + (error?.message || String(error))); } catch (_) {}
+    try { if (retryBtn) retryBtn.classList.add('show'); } catch (_) {}
+    throw error;
   } finally {
     starting = false;
     if (startBtn) startBtn.disabled = false;
-    retryBtn.disabled = false;
+    if (retryBtn) retryBtn.disabled = false;
   }
 }
 function fail(msg) {
   stopCamera();
   state = 'error';
   say(msg);
-  retryBtn.classList.add('show');
+  if (retryBtn) retryBtn.classList.add('show');
 }
 function camError(e) {
   console.error('Camera error:', e);

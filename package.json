@@ -4,9 +4,11 @@
   "private": true,
   "description": "Than Guong Android application",
   "scripts": {
-    "build:web": "rm -rf www && mkdir -p www/locales www/content && cp index.html www/index.html && cp -R locales/. www/locales/ && cp -R content/. www/content/ && cp branding/than-guong-splash-1080x1920.png www/splash-screen.png",
-    "test": "npm run test:routing",
-    "test:routing": "node scripts/test-question-routing.mjs"
+    "build:web": "rm -rf www && mkdir -p www/locales www/content www/ai && cp index.html www/index.html && cp startup-guard.js www/startup-guard.js && cp -R locales/. www/locales/ && cp -R content/. www/content/ && cp -R ai/. www/ai/ && cp branding/than-guong-splash-1080x1920.png www/splash-screen.png",
+    "test": "npm run test:routing && npm run test:ai && npm run test:content",
+    "test:routing": "node scripts/test-question-routing.mjs",
+    "test:ai": "node scripts/test-ai-intelligence.mjs",
+    "test:content": "node scripts/test-content-bank.mjs"
   },
   "dependencies": {
     "@capacitor/android": "^6.2.1",

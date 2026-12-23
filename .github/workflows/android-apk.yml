@@ -2,6 +2,20 @@ name: Build Android APK
 
 on:
   workflow_dispatch:
+  pull_request:
+    branches:
+      - mirrora-native-tts-test
+    paths:
+      - 'index.html'
+      - 'startup-guard.js'
+      - 'package.json'
+      - 'capacitor.config.json'
+      - 'branding/**'
+      - 'content/**'
+      - 'ai/**'
+      - 'scripts/**'
+      - 'locales/**'
+      - '.github/workflows/android-apk.yml'
   push:
     branches:
       - main
@@ -9,12 +23,16 @@ on:
       - android-branding
       - mirrora-international
       - mirrora-native-tts-test
+      - mirrora-ai-intelligence-test
     paths:
       - 'index.html'
+      - 'startup-guard.js'
       - 'package.json'
       - 'capacitor.config.json'
       - 'branding/**'
       - 'content/**'
+      - 'ai/**'
+      - 'scripts/**'
       - 'locales/**'
       - '.github/workflows/android-apk.yml'
 
@@ -49,8 +67,14 @@ jobs:
           npm install --no-audit --no-fund
           python -m pip install --disable-pip-version-check pillow
 
+      - name: Run question-routing and AI intelligence tests
+        run: npm test
+
       - name: Prepare web assets
         run: npm run build:web
+
+      - name: Verify startup diagnostic asset
+        run: test -s www/startup-guard.js && grep -q 'startup-guard.js' www/index.html
 
       - name: Generate Android project
         run: npx cap add android
