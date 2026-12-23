@@ -32,9 +32,9 @@
       "down": "Đuôi mắt mềm rủ nhẹ (ngư vĩ — Phu thê cung): nét hiền, giàu tình cảm; người ở bên thấy được che chở."
     },
     "open": {
-      "big": "Mắt to, sáng (Giám sát quan): tâm hồn trong, nhiều cảm xúc; ngươi quan sát tinh và nhớ lâu những điều đẹp.",
-      "narrow": "Mắt dài, khép vừa (Giám sát quan): ánh nhìn sâu và điềm đạm, hợp người suy nghĩ kỹ rồi mới nói.",
-      "mid": "Mắt vừa vặn (Giám sát quan): nhìn được cả thực tế lẫn mơ mộng, biết cân bằng."
+      "big": "Độ mở mí mắt lớn hơn ngưỡng đo theo tỷ lệ chiều rộng mắt: khe mắt hiện rõ và mở rộng hơn.",
+      "narrow": "Độ mở mí mắt nhỏ hơn ngưỡng đo theo tỷ lệ chiều rộng mắt: khe mắt khép hơn trong khung hình.",
+      "mid": "Độ mở mí mắt nằm trong khoảng trung gian theo tỷ lệ landmark."
     },
     "spacing": {
       "wide": "Hai mắt cách nhau hơn một chiều dài mắt (ngũ nhãn thoáng): phóng khoáng, nhìn rộng, ít chấp nhặt.",
@@ -63,10 +63,10 @@
       "mid": "Ấn đường cân đối (Mệnh cung): tâm thế ổn, đứng giữa ngã ba vẫn chọn được hướng."
     },
     "thirds": {
-      "U": "Thượng đình vượng (vùng trán, tiền vận): đầu óc linh hoạt, thuận đường học hành, sáng tạo từ sớm.",
-      "M": "Trung đình vượng (mày đến chóp mũi, trung vận): quãng giữa đời là lúc ngươi bứt phá, sức bền tốt.",
-      "L": "Hạ đình vững (mũi đến cằm, hậu vận): càng về sau càng có nền tảng, càng nhiều người nương tựa.",
-      "B": "Tam đình cân đối (trán – mũi – cằm gần bằng nhau): tiền, trung, hậu vận đều đặn, ít sóng gió lớn."
+      "U": "Tỷ lệ phần trên khuôn mặt, từ mốc trán trên đến vùng chân mày, nổi bật hơn (thượng đình): trong cách luận cổ, phần này gắn với tiền vận và việc học hỏi.",
+      "M": "Tỷ lệ phần giữa khuôn mặt, từ vùng chân mày đến chóp mũi, nổi bật hơn (trung đình): trong cách luận cổ, phần này gắn với giai đoạn gây dựng năng lực.",
+      "L": "Tỷ lệ phần dưới khuôn mặt, từ chóp mũi đến cằm, nổi bật hơn (hạ đình): trong cách luận cổ, phần này gắn với nền tảng về sau.",
+      "B": "Ba tỷ lệ trên khuôn mặt tương đối cân bằng (tam đình): trong cách luận cổ, đây là biểu tượng của nhịp phát triển hài hòa."
     },
     "noseW": {
       "wide": "Cánh mũi đầy đặn (Tài bạch cung): tướng giữ của, biết tích lũy; tiền đến có thể chậm nhưng vững.",
@@ -74,9 +74,9 @@
       "mid": "Cánh mũi cân đối (Tài bạch cung): tài vận hanh thông khi ngươi kiên trì với kế hoạch."
     },
     "noseL": {
-      "long": "Sống mũi dài, thẳng (Thẩm biện quan): chí hướng rõ ràng, biết tự lập sớm.",
-      "short": "Sống mũi gọn (Thẩm biện quan): nhanh nhẹn, hợp việc linh hoạt, nắm bắt thời cơ đúng lúc.",
-      "mid": "Sống mũi vừa vặn (Thẩm biện quan): có chính kiến mà vẫn biết lắng nghe, hợp làm việc nhóm."
+      "long": "Khoảng cách từ vùng gốc mũi đến chóp mũi trên ảnh chính diện tương đối dài (Thẩm biện quan): trong lối luận cổ, nét này gợi sự rõ ràng và tính tự lập.",
+      "short": "Khoảng cách từ vùng gốc mũi đến chóp mũi trên ảnh chính diện tương đối ngắn (Thẩm biện quan): trong lối luận cổ, nét này gợi sự linh hoạt.",
+      "mid": "Chiều dài vùng mũi đo trên ảnh chính diện ở khoảng trung gian (Thẩm biện quan): trong lối luận cổ, nét này gợi sự cân bằng."
     },
     "mouthW": {
       "wide": "Miệng rộng (Xuất nạp quan): ăn nói có duyên, dễ kết nối, có sức thuyết phục và lộc từ lời nói.",
@@ -189,7 +189,7 @@
     "brow": "lông mày",
     "glabella": "ấn đường",
     "noseWing": "cánh mũi",
-    "noseBridge": "sống mũi",
+    "noseBridge": "độ dài vùng sống mũi trên ảnh chính diện",
     "nose": "chiếc mũi",
     "lips": "đôi môi",
     "mouth": "miệng và môi",
@@ -229,7 +229,8 @@
       "tai": "Trong đường tài lộc, lối luận xưa xem đây là biểu tượng của cách giữ và dùng của. Muốn tài vận bền, hãy tích lũy, tránh ham lợi nhanh và đừng đặt tương lai vào một quyết định thiếu cân nhắc.",
       "binh": "Trong đường bình an, điều cần giữ là tâm thế vững trước đổi thay. Biết nghỉ, biết nhờ cậy và biết buông điều ngoài tầm tay cũng là một dạng phúc khí.",
       "nay": "Vận hôm nay không cần một lời sấm lớn: chọn đúng việc quan trọng, tránh quyết định lúc nóng lòng và để một hành động nhỏ mở đường cho bước kế tiếp.",
-      "chung": "Điều gương muốn nhắn là tướng có thể gợi một câu chuyện, nhưng chính cách ngươi sống mới viết tiếp câu chuyện ấy."
+      "chung": "Điều gương muốn nhắn là tướng có thể gợi một câu chuyện, nhưng chính cách ngươi sống mới viết tiếp câu chuyện ấy.",
+      "hau": "Trong cách luận truyền thống, hậu vận được xét qua sự phối hợp của hạ đình, cằm, đường hàm và toàn thể khuôn mặt. Nét này chỉ là một phần tham khảo; không thể dự đoán chắc chắn tuổi già."
     },
     "challenge": {
       "moc": "Kiên định với mục tiêu; đừng thấy đường người khác sáng mà bỏ dở con đường mình đã chọn.",
