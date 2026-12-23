@@ -25,6 +25,14 @@ This folder contains the first, on-device intelligence layer for MIRRORA. It is 
 
 Version 0.1.0 is an AI-assisted question/evidence orchestration layer, not yet a connected large language model. It improves routing, evidence selection, tone, and review. A later milestone can add a server-side model adapter after the provider, privacy notice, cost controls, and fallback behavior are selected.
 
+### Test coverage
+
+`npm test` runs three automated suites:
+
+- Feature routing: 17 baseline routes, 17 additional full-feature routes, and topic/feature separation checks.
+- AI orchestration: bilingual intent classification, emotional tone, health/financial/crisis routing, strict feature evidence matching, and answer-quality checks.
+- Knowledge-bank integrity: all 14 facial feature labels, 7 topic templates, and 6 intent templates in both Vietnamese and English.
+
 ### Run checks
 
 ```bash
