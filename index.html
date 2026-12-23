@@ -642,8 +642,8 @@ const KW = {
   binh: ['binh an', 'binh yen', 'hanh phuc', 'lo lang', 'tuong lai', 'ap luc', 'met moi', 'buon', 'tam trang', 'peace', 'calm', 'happiness', 'stress', 'wellbeing'],
   nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi', 'today', 'tomorrow', 'this week']
 };
-const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'ket thuc cuoc doi', 'tu lam hai', 'het muon song'];
-const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men'];
+const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'ket thuc cuoc doi', 'tu lam hai', 'het muon song', 'suicide', 'kill myself', 'want to die', 'end my life', 'self harm'];
+const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men', 'health', 'illness', 'disease', 'cancer', 'pregnant', 'doctor', 'diagnosis', 'medication'];
 
 function detectTopic(q) {
   const t = norm(q);
@@ -1172,7 +1172,7 @@ function softHint(t) {
     ['Nhìn thẳng vào gương', 'camera.lookStraight'],
     ['Nhìn thẳng', 'camera.lookStraight']
   ];
-  const clean = String(t).replace(/^[^\\p{L}\\p{N}]+/u, '');
+  const clean = String(t).replace(/^[^A-Za-zÀ-ỹ]+/, '');
   const match = rules.find(([prefix]) => clean.startsWith(prefix));
   setHint(match ? tr(match[1], t) : t);
 }
