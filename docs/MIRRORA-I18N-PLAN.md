@@ -1,0 +1,86 @@
+# MIRRORA — Internationalization Plan
+
+## Objective
+
+Develop English alongside Vietnamese on the isolated `mirrora-international` branch while preserving the current Vietnamese application and the public `main` website.
+
+## Non-negotiable safeguards
+
+- Do not commit internationalization changes to `main`, `android-branding` or the live website.
+- Keep the existing Android application ID `com.conbac.thanguong` unchanged during the first parallel prototype unless a separate package-identity decision is made.
+- Do not change face detection, landmark geometry, camera lifecycle, spotlight behavior, reading-resume behavior or the current Vietnamese interpretation bank as part of the first localization pass.
+- Keep a clean baseline and compare each change against `android-branding`.
+
+## Phase 0 — Repository audit (before runtime edits)
+
+1. Inventory the actual app entry point, scripts, styles, assets, Capacitor configuration and GitHub Actions workflows on this branch.
+2. Identify all user-visible strings, spoken phrases, reading content, accessibility labels and store metadata.
+3. Record current build commands and confirm which workflow produces the Android APK.
+4. Verify the current splash-screen assets and preserve them unless explicitly replaced by an approved MIRRORA asset.
+5. Add a baseline test checklist for camera permission, face reacquisition, reading continuation, controls, speech and APK build.
+
+No runtime source files should be refactored until this audit is complete.
+
+## Phase 1 — Localization foundation
+
+Recommended structure, adapted to the repository's actual framework after the audit:
+
+- `locales/vi.json` — Vietnamese interface strings.
+- `locales/en.json` — English interface strings.
+- A small locale resolver with supported locales `vi` and `en`.
+- Default locale: Vietnamese for existing users and installations.
+- First-run language choice: Vietnamese / English.
+- In-app language selector in Settings.
+- Fallback: Vietnamese for a missing translation; never show raw translation keys.
+- Persist the selected locale using the app's existing storage convention.
+
+Keep interface strings separate from interpretation content and voice configuration.
+
+## Phase 2 — Interpretation content
+
+Create separate, reviewed content banks for each language. Do not machine-translate the Vietnamese bank at runtime.
+
+Each interpretation record should have a stable key and structured fields such as:
+
+- feature / facial region
+- question intent
+- concise main interpretation
+- positive aspect
+- point to watch
+- optional follow-up line
+- content version
+
+The English bank must preserve the meaning and tone of the Vietnamese interpretation, not its literal sentence structure. Keep the current content principles: specific to the requested feature, direct, concise, varied and framed as folklore-inspired entertainment.
+
+## Phase 3 — Voice and presentation
+
+- Keep Vietnamese Ta–Ngươi wording and the existing Vietnamese voice behavior unchanged.
+- Add English voice configuration only after confirming a suitable device/browser voice or bundled TTS option.
+- Do not silently fall back to Vietnamese speech when English is selected.
+- Localize loading, camera permission, no-face, face-lost / face-returned, error, settings and sharing states.
+- Test long English labels and Vietnamese diacritics on small Android screens.
+
+## Phase 4 — Verification
+
+Run the same regression checklist on both locales:
+
+1. Camera permission and camera startup.
+2. Stable face tracking and landmark overlay.
+3. Face leaves frame and returns; reading resumes instead of restarting.
+4. Spotlight and geometry controls.
+5. Reading answers the selected feature and question.
+6. Text rendering, scrolling and speech.
+7. Language switching without losing the current reading state.
+8. Offline / failed-network behavior where applicable.
+9. Android APK build and install test.
+
+## Phase 5 — Release separation
+
+- Publish MIRRORA test builds from `mirrora-international` only.
+- Keep the current Gương Thần website and release line untouched.
+- Use a draft pull request for review; do not merge automatically.
+- Merge only after explicit approval and successful regression tests.
+
+## First implementation milestone
+
+Complete the repository audit and a small language-selection prototype without changing face detection or the Vietnamese reading experience. The first milestone is considered complete only when the existing Vietnamese baseline still passes and the English interface can be selected and tested independently.
