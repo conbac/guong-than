@@ -250,6 +250,15 @@
       "nay": "Về vận khí hôm nay, {feature} không thể dự báo may rủi trong ngày. Nét đang thấy được luận theo biểu tượng truyền thống là {meaning}; hãy xem đây là gợi ý giữ sự tỉnh táo trong việc quan trọng.",
       "hau": "Xét về hậu vận, {feature} chỉ là một dấu hiệu tham khảo trong phép luận tổng thể: {meaning}. Không thể dựa vào một bộ phận để phán tuổi già sung túc hay cô quạnh.",
       "chung": "Theo nhân tướng học truyền thống, {feature} được diễn giải qua nét {meaning}. Đây là biểu tượng văn hóa, không phải căn cứ khoa học để kết luận tính cách hay số phận."
-    }
+    },
+    "aiIntentLead": {
+      "pros_cons": "Ngươi muốn cân nhắc mặt thuận và điểm cần lưu ý ở {feature}. Ta chỉ luận từ dấu hiệu đang thấy: {observations}.",
+      "assessment": "Ngươi muốn biết {feature} được xem là tốt hay chưa. Trước hết, dấu hiệu gương ghi nhận là: {observations}.",
+      "future": "Ngươi đang hỏi về đường dài qua nét {feature}. Theo lối luận truyền thống, ta chỉ xem đây là biểu tượng tham khảo: {observations}.",
+      "meaning": "Ngươi muốn hiểu ý nghĩa của {feature}. Trong nhân tướng học dân gian, dấu hiệu quan sát được là: {observations}.",
+      "advice": "Ngươi muốn biết nên lưu tâm điều gì ở nét {feature}. Ta bắt đầu từ dấu hiệu thực tế đang hiện: {observations}.",
+      "direct_answer": "Ngươi hỏi về {feature}. Ta đã nhìn kỹ: {observations}."
+    },
+    "aiToneGentle": "Ta hiểu điều ngươi đang băn khoăn. Ta sẽ luận nhẹ nhàng, chỉ dựa trên dấu hiệu nhìn thấy và quan niệm truyền thống."
   }
 }
