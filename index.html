@@ -554,8 +554,7 @@ let LESSONS = [
 const BASE_READING_DATA = { TOPIC_NAME, INTROS, OPEN, TRAITS, COMBOS, CLOSE, LESSONS, NOTE_TAI, NOTE_ALL };
 let activeReadingContent = null;
 function applyReadingLocale(locale, bank) {
-  if (locale !== 'en' || !bank) {
-    Object.assign(window, {});
+  if (!bank) {
     TOPIC_NAME=BASE_READING_DATA.TOPIC_NAME; INTROS=BASE_READING_DATA.INTROS; OPEN=BASE_READING_DATA.OPEN;
     TRAITS=BASE_READING_DATA.TRAITS; COMBOS=BASE_READING_DATA.COMBOS; CLOSE=BASE_READING_DATA.CLOSE;
     LESSONS=BASE_READING_DATA.LESSONS; NOTE_TAI=BASE_READING_DATA.NOTE_TAI; NOTE_ALL=BASE_READING_DATA.NOTE_ALL;
@@ -824,11 +823,9 @@ async function applyAppLocale(locale, persist = true) {
   try {
     await i18n.setLocale(locale, { persist, apply: false });
     let readingBank = null;
-    if (i18n.getLocale() === 'en') {
-      const response = await fetch('./content/en.json');
-      if (!response.ok) throw new Error('English content bank unavailable');
-      readingBank = await response.json();
-    }
+    const contentResponse = await fetch('./content/' + i18n.getLocale() + '.json');
+    if (contentResponse.ok) readingBank = await contentResponse.json();
+    else if (i18n.getLocale() === 'en') throw new Error('English content bank unavailable');
     applyReadingLocale(i18n.getLocale(), readingBank);
     i18n.apply(document);
     document.querySelectorAll('[data-locale]').forEach(button => {
@@ -842,7 +839,9 @@ async function applyAppLocale(locale, persist = true) {
     // Never leave an English interface paired with Vietnamese reading content if its bank fails to load.
     if (i18n.getLocale() === 'en') {
       await i18n.setLocale('vi', { persist: false, apply: false });
-      applyReadingLocale('vi', null);
+      const fallbackResponse = await fetch('./content/vi.json');
+      const fallbackBank = fallbackResponse.ok ? await fallbackResponse.json() : null;
+      applyReadingLocale('vi', fallbackBank);
       i18n.apply(document);
       document.querySelectorAll('[data-locale]').forEach(button => {
         const active = button.dataset.locale === 'vi';
@@ -850,6 +849,9 @@ async function applyAppLocale(locale, persist = true) {
         button.setAttribute('aria-pressed', active ? 'true' : 'false');
       });
       document.title = i18n.t('app.name', 'Thần Gương');
+    } else {
+      applyReadingLocale('vi', null);
+      i18n.apply(document);
     }
   }
 }
