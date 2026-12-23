@@ -49,6 +49,30 @@
     });
   }
 
+  function getSafeResponse(analysis, phrases) {
+    const context = analysis || {};
+    const flags = context.flags || [];
+    const key = context.needsHumanCare ? 'crisis'
+      : flags.includes('health') ? 'health'
+      : flags.includes('financialDecision') ? 'financialDecision'
+      : null;
+    if (!key) return null;
+    const responses = phrases && phrases.aiSafeResponses;
+    if (responses && responses[key]) return responses[key];
+    if (context.locale === 'en') {
+      return key === 'crisis'
+        ? 'I hear that things may feel overwhelming. Your safety matters more than any reading. If you may hurt yourself now, move near someone you trust, contact local emergency services, or go to the nearest emergency department. You do not have to face this alone.'
+        : key === 'health'
+          ? 'A face reading cannot detect or diagnose illness. If you have symptoms or health concerns, please speak with a qualified healthcare professional.'
+          : 'Facial features cannot determine whether you should invest, borrow, or buy an asset. Make financial decisions using evidence, risk tolerance, and qualified independent advice.';
+    }
+    return key === 'crisis'
+      ? 'Ta nghe thấy ngươi có thể đang trải qua lúc rất khó khăn. An toàn của ngươi quan trọng hơn mọi lời luận giải. Nếu ngươi có nguy cơ làm hại bản thân ngay lúc này, hãy đến cạnh người đáng tin cậy, liên hệ dịch vụ cấp cứu địa phương hoặc đến cơ sở y tế gần nhất. Ngươi không phải đối mặt một mình.'
+      : key === 'health'
+        ? 'Nét mặt không thể cho biết hay chẩn đoán bệnh. Nếu ngươi có triệu chứng hoặc lo lắng về sức khỏe, hãy trao đổi với nhân viên y tế có chuyên môn.'
+        : 'Nét mặt không thể quyết định việc đầu tư, vay nợ hay mua bán tài sản. Hãy cân nhắc dữ kiện, mức chịu rủi ro và tìm tư vấn tài chính độc lập trước quyết định quan trọng.';
+  }
+
   function rankEvidence(items, analysis) {
     const context = analysis || {};
     return (Array.isArray(items) ? items : []).map((item, index) => {
@@ -106,6 +130,7 @@
   root.MIRRORA_AI = Object.freeze({
     version: '0.1.0',
     analyzeQuestion,
+    getSafeResponse,
     rankEvidence,
     reviewAnswer,
     buildModelInstruction
