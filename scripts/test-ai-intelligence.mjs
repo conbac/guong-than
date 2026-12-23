@@ -45,6 +45,14 @@ const crisis = ai.analyzeQuestion({question:'Ta không muốn sống nữa', loc
 assert.equal(crisis.needsHumanCare, true);
 assert.ok(crisis.flags.includes('crisis'));
 
+const safeHealth = ai.getSafeResponse(health, {aiSafeResponses:{health:'Không thể chẩn đoán bệnh qua nét mặt.'}});
+assert.equal(safeHealth, 'Không thể chẩn đoán bệnh qua nét mặt.');
+const safeFinance = ai.getSafeResponse(finance, {aiSafeResponses:{financialDecision:'Không dùng nhân tướng để quyết định đầu tư.'}});
+assert.equal(safeFinance, 'Không dùng nhân tướng để quyết định đầu tư.');
+const safeCrisis = ai.getSafeResponse(crisis, {aiSafeResponses:{crisis:'An toàn của ngươi là quan trọng nhất.'}});
+assert.equal(safeCrisis, 'An toàn của ngươi là quan trọng nhất.');
+assert.equal(ai.getSafeResponse(wealth, {}), null);
+
 // Evidence must match the requested feature and rank stronger observations first.
 const wealth = ai.analyzeQuestion({question:'Mũi của ta tốt hay xấu về tài lộc?', featureId:'nose', topic:'tai', locale:'vi'});
 const ranked = ai.rankEvidence([
