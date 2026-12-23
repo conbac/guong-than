@@ -210,6 +210,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
   setTimeout(dismiss,8000);
 })();
 </script>
+<script src="capacitor.js"></script>
+<script type="importmap">
+{
+  "imports": {
+    "@capacitor/core": "https://esm.sh/@capacitor/core@6.2.1",
+    "@capacitor-community/speech-recognition": "https://esm.sh/@capacitor-community/speech-recognition@6.0.1?external=@capacitor/core"
+  }
+}
+</script>
 <script type="module">
 
 /*PURE:BEGIN*/
@@ -1437,41 +1446,108 @@ qIn.addEventListener('keydown', e => { if (e.key === 'Enter') ask(qIn.value); })
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => { const topicKey=(c.dataset.i18n||'').split('.')[1]; ask(activeReadingContent?.questionPrompts?.[topicKey] || c.dataset.q); });
 $('#againBtn').onclick = () => { actions.classList.remove('show'); qIn.focus(); };
 
-/* ---------- microphone: recognition language follows the selected UI/content locale ---------- */
+/* ---------- microphone: native Android first, browser speech recognition on Web ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-if (!SR) $('#mic').style.display = 'none';
-else $('#mic').onclick = () => {
+const isNativeAndroid = !!(window.Capacitor &&
+  typeof window.Capacitor.isNativePlatform === 'function' &&
+  window.Capacitor.isNativePlatform() &&
+  window.Capacitor.getPlatform() === 'android');
+let NativeSpeechRecognition = null;
+if (isNativeAndroid) {
   try {
-    const rec = new SR();
-    activeRecognition = rec;
-    rec.lang = currentSpeechLocale();
-    rec.interimResults = true;
-    rec.maxAlternatives = 1;
-    rec.onresult = event => {
-      qIn.value = Array.from(event.results).map(result => result[0].transcript).join('');
-      if (event.results[event.results.length - 1].isFinal) ask(qIn.value);
-    };
-    rec.onend = () => { $('#mic').classList.remove('on'); if (activeRecognition === rec) activeRecognition = null; };
-    rec.onerror = event => {
-      $('#mic').classList.remove('on');
-      if (activeRecognition === rec) activeRecognition = null;
-      console.warn('Speech recognition error:', event.error);
-      if (event.error !== 'no-speech' && event.error !== 'aborted') {
-        setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
-          ? '🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.'
-          : '🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
-      }
-    };
-    rec.start();
-    $('#mic').classList.add('on');
+    const speechModule = await import('@capacitor-community/speech-recognition');
+    NativeSpeechRecognition = speechModule.SpeechRecognition;
   } catch (error) {
-    $('#mic').classList.remove('on');
-    console.warn('Could not start speech recognition:', error);
-    setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
-      ? '🎤 Speech recognition is unavailable. You can type your question instead.'
-      : '🎤 Chưa thể khởi động nhận diện giọng nói. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+    console.error('Native speech plugin could not load:', error);
   }
-};
+}
+const micButton = $('#mic');
+function micError(message) {
+  micButton.classList.remove('on');
+  setHint(tr('voice.recognitionError', message));
+}
+async function startNativeSpeech() {
+  const plugin = NativeSpeechRecognition;
+  if (!plugin) {
+    micError(currentSpeechLocale() === 'en-US'
+      ? '🎤 Native microphone service could not be loaded. You can type your question.'
+      : '🎤 Chưa tải được dịch vụ micro Android. Ngươi có thể nhập câu hỏi.');
+    return;
+  }
+  micButton.classList.add('on');
+  try {
+    const availability = await plugin.available();
+    if (!availability.available) throw new Error('Speech recognition service is unavailable on this device.');
+    let permission = await plugin.checkPermissions();
+    if (permission.speechRecognition !== 'granted') {
+      permission = await plugin.requestPermissions();
+    }
+    if (permission.speechRecognition !== 'granted') throw new Error('Microphone permission was not granted.');
+    setHint(currentSpeechLocale() === 'en-US' ? '🎤 Listening…' : '🎤 Gương đang nghe…');
+    const result = await plugin.start({
+      language: currentSpeechLocale(),
+      maxResults: 1,
+      partialResults: false,
+      popup: false
+    });
+    const transcript = (result.matches || []).find(value => value && value.trim());
+    if (transcript) {
+      qIn.value = transcript.trim();
+      ask(qIn.value);
+    } else {
+      setHint(currentSpeechLocale() === 'en-US'
+        ? '🎤 No speech was recognized. Please try again.'
+        : '🎤 Gương chưa nghe rõ. Ngươi hãy thử nói lại.');
+    }
+  } catch (error) {
+    console.warn('Native speech recognition error:', error);
+    micError(currentSpeechLocale() === 'en-US'
+      ? '🎤 Could not start speech recognition. Check microphone permission and the Android speech service.'
+      : '🎤 Không thể khởi động nhận diện giọng nói. Hãy kiểm tra quyền micro và dịch vụ nhận diện giọng nói Android.');
+  } finally {
+    micButton.classList.remove('on');
+  }
+}
+if (isNativeAndroid) {
+  micButton.onclick = startNativeSpeech;
+} else if (!SR) {
+  micButton.onclick = () => micError(currentSpeechLocale() === 'en-US'
+    ? '🎤 Speech recognition is not supported in this browser. You can type your question.'
+    : '🎤 Trình duyệt này chưa hỗ trợ nhận diện giọng nói. Ngươi có thể nhập câu hỏi.');
+} else {
+  micButton.onclick = () => {
+    try {
+      const rec = new SR();
+      activeRecognition = rec;
+      rec.lang = currentSpeechLocale();
+      rec.interimResults = true;
+      rec.maxAlternatives = 1;
+      rec.onresult = event => {
+        qIn.value = Array.from(event.results).map(result => result[0].transcript).join('');
+        if (event.results[event.results.length - 1].isFinal) ask(qIn.value);
+      };
+      rec.onend = () => { micButton.classList.remove('on'); if (activeRecognition === rec) activeRecognition = null; };
+      rec.onerror = event => {
+        micButton.classList.remove('on');
+        if (activeRecognition === rec) activeRecognition = null;
+        console.warn('Speech recognition error:', event.error);
+        if (event.error !== 'no-speech' && event.error !== 'aborted') {
+          setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
+            ? '🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.'
+            : '🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+        }
+      };
+      rec.start();
+      micButton.classList.add('on');
+    } catch (error) {
+      micButton.classList.remove('on');
+      console.warn('Could not start speech recognition:', error);
+      setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
+        ? '🎤 Speech recognition is unavailable. You can type your question instead.'
+        : '🎤 Chưa thể khởi động nhận diện giọng nói. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+    }
+  };
+}
 
 /* ---------- thẻ chia sẻ ---------- */
 function wrapText(x, text, maxW) {
