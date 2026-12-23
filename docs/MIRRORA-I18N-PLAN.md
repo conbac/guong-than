@@ -94,3 +94,15 @@ Run the same regression checklist on both locales:
 ## First implementation milestone
 
 Complete the repository audit and a small language-selection prototype without changing face detection or the Vietnamese reading experience. The first milestone is considered complete only when the existing Vietnamese baseline still passes and the English interface can be selected and tested independently.
+
+
+## Phase 1 and 2 implementation note (current milestone)
+
+The first bilingual interface and English reading pass is committed on `mirrora-international`.
+
+- Dynamic camera / detection guidance and permission errors now resolve through VI / EN dictionaries.
+- Page metadata is localized.
+- English question intent supports common topic terms, English face-feature terms, and English health / crisis routing.
+- `content/en.json` contains independently authored interpretation data and is copied into the web build.
+- The Vietnamese content remains in the original source structures for exact backward compatibility. Extracting it into `content/vi.json` is the remaining content-architecture task.
+- Runtime browser and device tests remain required before calling the bilingual prototype release-ready.
