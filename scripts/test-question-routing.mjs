@@ -10,26 +10,29 @@ const html = readFileSync(resolve(here, '../index.html'), 'utf8');
 const normStart = html.indexOf('const norm =');
 const normEnd = html.indexOf('const KW =', normStart);
 const featureStart = html.indexOf('const FEATURE_QUESTIONS =');
-const featureEnd = html.indexOf('function buildFeatureReading', featureStart);
+const featureEnd = html.indexOf('/* ---------- luận đúng bộ phận được hỏi', featureStart);
 assert.ok(normStart >= 0 && normEnd > normStart, 'Question normalizer must exist');
 assert.ok(featureStart >= 0 && featureEnd > featureStart, 'Feature routing block must exist');
 
 const source = html.slice(normStart, normEnd)
   + html.slice(featureStart, featureEnd)
-  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion;';
+  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion; globalThis.detectTopic = detectTopic;';
 const sandbox = {};
 runInNewContext(source, sandbox);
 const detect = sandbox.detectFeatureQuestion;
+const detectTopic = sandbox.detectTopic;
 
 const cases = [
   ['Đôi mắt của ta nói lên điều gì về tình duyên?', 'eye'],
   ['Mắt của ta có tốt về tình duyên không?', 'eye'],
+  ['mặt của ta có gì đặc biệt?', null],
   ['Tướng mũi của ta có tốt về tài lộc không?', 'nose'],
   ['Trán của ta có thuận lợi cho sự nghiệp không?', 'forehead'],
   ['Xem vận khí hôm nay qua khuôn mặt.', null],
   ['Khuôn mặt của ta có đặc điểm gì về hậu vận?', null],
   ['Tình duyên của ta thế nào?', null],
   ['Hãy xem tình duyên qua khuôn mặt.', null],
+  ['Tình duyên qua khuôn mặt của ta thế nào?', null],
   ['Dáng khuôn mặt của ta thuộc ngũ hình nào?', 'faceShape'],
   ['What do my eyes say about my love life?', 'eye'],
   ['What does my nose say about wealth?', 'nose'],
@@ -41,4 +44,15 @@ for (const [question, expected] of cases) {
   const actual = detect(question)?.id ?? null;
   assert.equal(actual, expected, question + ' should route to ' + expected);
 }
-console.log('Passed ' + cases.length + ' face-question routing cases.');
+for (const [question, expectedTopic] of [
+  ['Xem vận khí hôm nay qua khuôn mặt.', 'nay'],
+  ['Khuôn mặt của ta có đặc điểm gì về hậu vận?', 'hau'],
+  ['Tình duyên của ta thế nào?', 'tinh'],
+  ['Hãy xem tình duyên qua khuôn mặt.', 'tinh']
+]) {
+  const result = detectTopic(question);
+  assert.equal(result.topic, expectedTopic, question + ' should retain its topic');
+  assert.deepEqual(Array.from(result.focusKeys), [], question + ' must not invent a facial feature');
+}
+assert.equal(detectTopic('Mắt của ta nói gì về tình duyên?').focusKeys.length, 3);
+console.log('Passed ' + cases.length + ' feature routing cases and 5 topic/focus separation checks.');
