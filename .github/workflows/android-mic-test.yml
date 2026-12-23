@@ -48,7 +48,6 @@ jobs:
         run: |
           python - <<'PY'
           from pathlib import Path
-          import re
           p = Path("android/app/src/main/AndroidManifest.xml")
           s = p.read_text()
           permissions = [
@@ -61,7 +60,10 @@ jobs:
               for name in permissions
               if f'android:name="{name}"' not in s
           )
-          pos = s.find(">") + 1
+          start = s.find("<manifest")
+          if start < 0:
+              raise SystemExit("AndroidManifest.xml has no manifest root tag")
+          pos = s.find(">", start) + 1
           s = s[:pos] + "\n" + lines + s[pos:]
           p.write_text(s)
           print("Android media permissions configured.")
