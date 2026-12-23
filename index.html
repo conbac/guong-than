@@ -700,20 +700,20 @@ function detectTopic(q) {
 
 /* ---------- luận đúng bộ phận được hỏi: tích hợp logic câu hỏi từ 0.5.3 ---------- */
 const FEATURE_QUESTIONS = [
-  { id:'eyeTail', words:['duoi mat','duoi cua mat','ngu vi','khoe mat'], keys:['slant'], title:'đuôi mắt' },
-  { id:'eyeSpacing', words:['khoang cach hai mat','hai mat cach nhau','ngu nhan'], keys:['spacing'], title:'khoảng cách hai mắt' },
-  { id:'eyeOpen', words:['do mo mat','do mo mi mat','mat to','mat nho'], keys:['open'], title:'độ mở mắt' },
-  { id:'eye', words:['doi mat','cap mat','mat'], keys:['open','slant','spacing'], title:'đôi mắt' },
-  { id:'brow', words:['long may','chan may','doi may'], keys:['browShape','browLen','browGap'], title:'lông mày' },
-  { id:'glabella', words:['an duong','giua hai chan may','giua hai dau may'], keys:['glabella'], title:'ấn đường' },
-  { id:'noseWing', words:['canh mui','dau mui'], keys:['noseW'], title:'cánh mũi' },
-  { id:'noseBridge', words:['song mui','mui cao','mui thap','son can'], keys:['noseL'], title:'sống mũi' },
-  { id:'nose', words:['mui'], keys:['noseL','noseW'], title:'chiếc mũi' },
-  { id:'lips', words:['doi moi','moi tren','moi duoi'], keys:['lip'], title:'đôi môi' },
-  { id:'mouth', words:['mieng'], keys:['mouthW','lip','smile'], title:'miệng và môi' },
-  { id:'chinJaw', words:['cam','ham','duong ham','dia cac'], keys:['jaw'], title:'cằm và đường hàm' },
-  { id:'forehead', words:['tran','thuong dinh','tam dinh'], keys:['thirds'], title:'vùng trán và tam đình' },
-  { id:'faceShape', words:['dang mat','khuon mat','guong mat','mat cua ta','ngu hinh'], keys:['shape','jaw'], title:'dáng khuôn mặt' }
+  { id:'eyeTail', words:['duoi mat','duoi cua mat','ngu vi','khoe mat','outer eye corner','outer eye corners','eye tail','fish tail'], keys:['slant'], title:'đuôi mắt' },
+  { id:'eyeSpacing', words:['khoang cach hai mat','hai mat cach nhau','ngu nhan','eye spacing','distance between my eyes','spacing between the eyes'], keys:['spacing'], title:'khoảng cách hai mắt' },
+  { id:'eyeOpen', words:['do mo mat','do mo mi mat','mat to','mat nho','eye openness','eye size','how open are my eyes'], keys:['open'], title:'độ mở mắt' },
+  { id:'eye', words:['doi mat','cap mat','mat','my eyes','eyes','eye shape'], keys:['open','slant','spacing'], title:'đôi mắt' },
+  { id:'brow', words:['long may','chan may','doi may','eyebrows','brows','my eyebrows'], keys:['browShape','browLen','browGap'], title:'lông mày' },
+  { id:'glabella', words:['an duong','giua hai chan may','giua hai dau may','glabella','space between my brows','between my eyebrows'], keys:['glabella'], title:'ấn đường' },
+  { id:'noseWing', words:['canh mui','dau mui','nostril wings','nostril width','sides of my nose'], keys:['noseW'], title:'cánh mũi' },
+  { id:'noseBridge', words:['song mui','mui cao','mui thap','son can','nose bridge','bridge of my nose'], keys:['noseL'], title:'sống mũi' },
+  { id:'nose', words:['mui','my nose','nose'], keys:['noseL','noseW'], title:'chiếc mũi' },
+  { id:'lips', words:['doi moi','moi tren','moi duoi','my lips','lips','upper lip','lower lip'], keys:['lip'], title:'đôi môi' },
+  { id:'mouth', words:['mieng','my mouth','mouth','mouth and lips'], keys:['mouthW','lip','smile'], title:'miệng và môi' },
+  { id:'chinJaw', words:['cam','ham','duong ham','dia cac','chin','jawline','jaw','my jaw'], keys:['jaw'], title:'cằm và đường hàm' },
+  { id:'forehead', words:['tran','thuong dinh','tam dinh','forehead','upper face','facial thirds'], keys:['thirds'], title:'vùng trán và tam đình' },
+  { id:'faceShape', words:['dang mat','khuon mat','guong mat','mat cua ta','ngu hinh','face shape','shape of my face','my face shape','facial shape'], keys:['shape','jaw'], title:'dáng khuôn mặt' }
 ];
 
 function detectFeatureQuestion(question) {
@@ -748,14 +748,15 @@ function buildFeatureReading(L, feature, f, confidence) {
     });
   }
   if (!readings.length) {
-    const msg = 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu. Ta không phán bừa một lời chỉ để làm vui tai ngươi.';
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureMissing.replace('{feature}',feature.title) : 'Nét ' + feature.title + ' chưa cho ta đủ dấu hiệu để luận sâu. Ta không phán bừa một lời chỉ để làm vui tai ngươi.';
     return {paras:[{text:msg,focus:'face'}],topic:'chung',name:feature.title,closing:msg,cardText:msg,lowQuality:true};
   }
-  const lead = 'Ngươi hỏi về ' + feature.title + '. Ta đã nhìn kỹ: ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
-  const character = 'Trong lối luận tướng dân gian, nét này gợi ' + readings.map(r=>r.meaning.replace(/\\.$/,'')).join('; ') + '.';
-  const challenge = 'Mặt sáng của nét tướng này là một lợi thế; mặt trái là ngươi có thể đi quá đà ở chính điểm mạnh ấy. Hãy biết lúc tiến, lúc lùi, và đừng để cảm xúc nhất thời quyết định chuyện lâu dài.';
-  const future = 'Về đường phía trước, ta không thấy một số phận đã đóng kín. Vận tốt thường mở khi ngươi phát huy sở trường, sửa điểm yếu và chọn người đồng hành xứng đáng.';
-  const action = 'Muốn chuyển vận theo nghĩa tốt đẹp nhất, hãy biến thế mạnh thành năng lực thật, giữ một mục tiêu rõ ràng và bắt đầu bằng một việc cụ thể ngay hôm nay.';
+  const lead = activeReadingContent ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',readings.map(r=>r.observation.toLowerCase()).join('; ')) : 'Ngươi hỏi về ' + feature.title + '. Ta đã nhìn kỹ: ' + readings.map(r=>r.observation.toLowerCase()).join('; ') + '.';
+  const character = activeReadingContent ? activeReadingContent.phrases.featureMeaning.replace('{meanings}',readings.map(r=>r.meaning.replace(/\.$/,'')).join('; ')) : 'Trong lối luận tướng dân gian, nét này gợi ' + readings.map(r=>r.meaning.replace(/\.$/,'')).join('; ') + '.';
+  const challenge = activeReadingContent ? activeReadingContent.phrases.featureChallenge : 'Mặt sáng của nét tướng này là một lợi thế; mặt trái là ngươi có thể đi quá đà ở chính điểm mạnh ấy. Hãy biết lúc tiến, lúc lùi, và đừng để cảm xúc nhất thời quyết định chuyện lâu dài.';
+  const future = activeReadingContent ? activeReadingContent.phrases.featureFuture : 'Về đường phía trước, ta không thấy một số phận đã đóng kín. Vận tốt thường mở khi ngươi phát huy sở trường, sửa điểm yếu và chọn người đồng hành xứng đáng.';
+  const action = activeReadingContent ? activeReadingContent.phrases.featureAction : 'Muốn chuyển vận theo nghĩa tốt đẹp nhất, hãy biến thế mạnh thành năng lực thật, giữ một mục tiêu rõ ràng và bắt đầu bằng một việc cụ thể ngay hôm nay.';
+  ;
   const focus = readings[0].focus || 'face';
   const paras = [
     {text:lead,cls:'trait',focus},
@@ -768,7 +769,8 @@ function buildFeatureReading(L, feature, f, confidence) {
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const name = TOPIC_NAME[topic] || TOPIC_NAME.chung;
   const confidence = confidenceFor(L, window.__gtSamples || []);
-  const feature = question ? detectFeatureQuestion(question) : null;
+  const detectedFeature = question ? detectFeatureQuestion(question) : null;
+  const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
   if (feature) return buildFeatureReading(L, feature, f, confidence);
   const labels = {
     thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
@@ -792,13 +794,13 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
       meaning:p>=0?line.slice(p+2).trim():line};
   }).filter(t=>t.meaning);
   const paras=[];
-  paras.push({text:'Để ta nhìn sâu hơn… ánh gương đã hiện ra vài nét đáng chú ý trên khuôn mặt ngươi.',focus:'face'});
+  paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalIntro : 'Để ta nhìn sâu hơn… ánh gương đã hiện ra vài nét đáng chú ý trên khuôn mặt ngươi.',focus:'face'});
   if(readings.length){
-    paras.push({text:'Về căn tính, '+shapeText+' Những nét '+readings.map(t=>t.observation.toLowerCase()).join('; ')+
-      ' càng gợi hình ảnh một người '+readings.map(t=>t.meaning.replace(/\\.$/,'')).join('; ')+
-      '. Ngươi có sở trường riêng, nhưng cũng dễ vướng vào mặt trái của chính nó.',cls:'trait',focus:readings[0].focus});
+    paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacter.replace('{shape}',shapeText).replace('{observations}',readings.map(t=>t.observation.toLowerCase()).join('; ')).replace('{meanings}',readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')) : 'Về căn tính, '+shapeText+' Những nét '+readings.map(t=>t.observation.toLowerCase()).join('; ')+' càng gợi hình ảnh một người '+readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')+'. Ngươi có sở trường riêng, nhưng cũng dễ vướng vào mặt trái của chính nó.',cls:'trait',focus:readings[0].focus});
+  ;
   } else {
-    paras.push({text:'Dáng mặt '+shapeText+' Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.',cls:'trait',focus:'face'});
+    paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacterNoTraits.replace('{shape}',shapeText) : 'Dáng mặt '+shapeText+' Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.',cls:'trait',focus:'face'});
+  ;
   }
   const fortune={
     moc:'Đường vận hình Mộc thiên về học hỏi và tầm nhìn. Thành quả thường đến qua đường dài; nóng lòng đổi hướng giữa chừng dễ làm công sức phân tán.',
