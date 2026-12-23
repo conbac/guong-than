@@ -646,7 +646,8 @@ const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'k
 const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men', 'health', 'illness', 'disease', 'cancer', 'pregnant', 'doctor', 'diagnosis', 'medication'];
 
 function detectTopic(q) {
-  const t = norm(q);
+  const raw = String(q || '').toLowerCase();
+  const t = norm(raw);
   if (CRISIS.some(w => has(t, w))) return { topic: 'chung', flag: 'crisis', focusKeys: [], prediction: false };
   if (HEALTH.some(w => has(t, w))) return { topic: 'chung', flag: 'health', focusKeys: [], prediction: false };
 
@@ -690,15 +691,19 @@ function detectTopic(q) {
     // Chỉ xem riêng dáng mặt khi người dùng gọi tên rõ hình dáng/ngũ hình.
     // "khuôn mặt" trong câu hỏi tổng quát phải đi theo lộ trình luận đa đặc điểm.
     { keys:['shape'], words:['ngũ hình','hình dáng khuôn mặt','dáng khuôn mặt','hình mặt','dáng mặt','face shape','shape of my face'] },
-    { keys:['spacing','open','slant'], words:['mắt','đôi mắt'] },
+    { keys:['spacing','open','slant'], words:['đôi mắt'] },
     { keys:['noseW','noseL'], words:['mũi'] },
     { keys:['mouthW','lip','smile'], words:['miệng'] }
   ];
-  const matchedFocus = focusRules
+  let matchedFocus = focusRules
     .flatMap(rule => rule.words
       .filter(w => w.length <= 3 ? has(t, norm(w)) : t.includes(norm(w)))
       .map(word => ({ keys:rule.keys, word, length:word.length })))
     .sort((a,b) => b.length - a.length)[0];
+  // Accent removal makes “mắt” and “mặt” identical; use the original Vietnamese text.
+  if (!matchedFocus && raw.includes('mắt')) {
+    matchedFocus = { keys:['spacing','open','slant'], word:'mắt', length:3 };
+  }
   const focusRule = matchedFocus || null;
   const predictionWords = [
     'bao gio', 'khi nao', 'co giau khong', 'co phat tai khong',
