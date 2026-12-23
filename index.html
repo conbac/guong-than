@@ -117,6 +117,10 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 .sheet{display:flex;flex-direction:column;gap:12px;align-items:center;max-height:100%}
 .sheet img{max-width:100%;max-height:72vh;border-radius:14px;box-shadow:0 10px 50px rgba(0,0,0,.6)}
 .sheet .btns{display:flex;gap:8px;width:100%;max-width:420px}
+
+.lang-switch{display:flex;align-items:center;gap:4px;padding:3px;border:1px solid rgba(240,207,122,.28);border-radius:999px;background:rgba(8,5,25,.55)}
+.lang-switch button{border:0;border-radius:999px;padding:5px 9px;background:transparent;color:var(--muted);font:600 12px/1.2 Arial,sans-serif}
+.lang-switch button.active{background:linear-gradient(145deg,#fbe9a8,#d9a73e);color:#2a1a05}
 </style>
 <meta name="description" content="Thần Gương: soi khuôn mặt, hỏi theo từng bộ phận và nhận lời luận giải nhân tướng học mang tính giải trí.">
 <meta property="og:type" content="website">
@@ -130,24 +134,23 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 
 <!-- ============ MÀN GIỚI THIỆU ============ -->
 <section id="intro" class="screen active">
+  <div class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></div>
   <div class="logo">🪞</div>
-  <h1>Thần Gương</h1>
-  <p class="sub">Soi mặt vào gương, hỏi điều ngươi muốn biết — gương sẽ luận bàn nhân tướng của ngươi theo hướng tích cực.</p>
-  <button class="big" id="start">✨ Soi gương</button>
-  <p class="fine">Khuôn mặt chỉ được xử lý ngay trên máy của bạn, không tải ảnh lên đâu cả.<br>
-  Nội dung chỉ mang tính giải trí, không phải dự đoán khoa học.<br>
-  Nếu dùng mic, trình duyệt có thể gửi giọng nói tới máy chủ nhận dạng của hãng trình duyệt.</p>
+  <h1 data-i18n="app.name">Thần Gương</h1>
+  <p class="sub" data-i18n="app.tagline">Soi mặt vào gương, hỏi điều ngươi muốn biết — gương sẽ luận bàn nhân tướng của ngươi theo hướng tích cực.</p>
+  <button class="big" id="start" data-i18n="actions.start">✨ Soi gương</button>
+  <div class="fine"><p data-i18n="app.privacy">Khuôn mặt chỉ được xử lý ngay trên máy của bạn, không tải ảnh lên đâu cả.</p><p data-i18n="app.entertainment">Nội dung chỉ mang tính giải trí, không phải dự đoán khoa học.</p><p data-i18n="app.microphonePrivacy">Nếu dùng mic, trình duyệt có thể gửi giọng nói tới máy chủ nhận dạng của hãng trình duyệt.</p></div>
 </section>
 
 <!-- ============ MÀN GƯƠNG ============ -->
 <section id="main" class="screen">
   <div class="top">
-    <span style="width:40px"></span>
-    <b>🪞 Thần Gương</b>
+    <span class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></span>
+    <b data-i18n="mirror.title">🪞 Thần Gương</b>
     <div style="display:flex;gap:6px">
-      <button class="icon" id="spotToggle" title="Bật/tắt hiệu ứng soi khuôn mặt" aria-label="Bật/tắt hiệu ứng soi" aria-pressed="false">🔦</button>
-      <button class="icon" id="geometryToggle" title="Bật/tắt bản đồ hình học">📐</button>
-      <button class="icon" id="sound" title="Bật/tắt giọng gương">🔇</button>
+      <button class="icon" id="spotToggle" title="Bật/tắt hiệu ứng soi khuôn mặt" aria-label="Bật/tắt hiệu ứng soi" data-i18n-title="mirror.spotlight" data-i18n-aria-label="mirror.spotlight" aria-pressed="false">🔦</button>
+      <button class="icon" id="geometryToggle" title="Bật/tắt bản đồ hình học" data-i18n-title="mirror.geometry">📐</button>
+      <button class="icon" id="sound" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔇</button>
     </div>
   </div>
   <div class="mirror" id="mirror">
@@ -158,23 +161,23 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
   </div>
   <div id="hint"></div>
   <div class="bubble" id="bubble"><div id="speech"></div></div>
-  <button class="ghost" id="retry" style="max-width:460px;width:100%">Thử lại</button>
+  <button class="ghost" id="retry" style="max-width:460px;width:100%" data-i18n="actions.retry">Thử lại</button>
   <div id="actions">
-    <button class="ghost" id="replayBtn">🔊 Nghe lại</button>
-    <button class="ghost" id="cardBtn">📜 Thẻ chia sẻ</button>
-    <button class="ghost" id="againBtn">🔁 Hỏi tiếp</button>
+    <button class="ghost" id="replayBtn" data-i18n="actions.replay">🔊 Nghe lại</button>
+    <button class="ghost" id="cardBtn" data-i18n="actions.shareCard">📜 Thẻ chia sẻ</button>
+    <button class="ghost" id="againBtn" data-i18n="actions.askAgain">🔁 Hỏi tiếp</button>
   </div>
   <div class="chips" id="chips">
-    <button class="chip" data-q="Tình duyên của ta thế nào?">❤️ Tình duyên</button>
-    <button class="chip" data-q="Sự nghiệp của ta ra sao?">💼 Sự nghiệp</button>
-    <button class="chip" data-q="Tài lộc của ta thế nào?">💰 Tài lộc</button>
-    <button class="chip" data-q="Ta có được bình an không?">🕊️ Bình an</button>
-    <button class="chip" data-q="Hôm nay của ta thế nào?">🌙 Hôm nay</button>
+    <button class="chip" data-q="Tình duyên của ta thế nào?" data-i18n="topics.love">❤️ Tình duyên</button>
+    <button class="chip" data-q="Sự nghiệp của ta ra sao?" data-i18n="topics.career">💼 Sự nghiệp</button>
+    <button class="chip" data-q="Tài lộc của ta thế nào?" data-i18n="topics.wealth">💰 Tài lộc</button>
+    <button class="chip" data-q="Ta có được bình an không?" data-i18n="topics.peace">🕊️ Bình an</button>
+    <button class="chip" data-q="Hôm nay của ta thế nào?" data-i18n="topics.today">🌙 Hôm nay</button>
   </div>
   <div class="row">
-    <input id="q" type="text" placeholder="Ngươi muốn biết gì?" autocomplete="off" maxlength="200">
-    <button class="icon" id="mic" title="Nói với gương">🎤</button>
-    <button class="icon go" id="send" title="Hỏi">➤</button>
+    <input id="q" type="text" placeholder="Ngươi muốn biết gì?" data-i18n-placeholder="question.placeholder" autocomplete="off" maxlength="200">
+    <button class="icon" id="mic" title="Nói với gương" data-i18n-title="actions.speak">🎤</button>
+    <button class="icon go" id="send" title="Hỏi" data-i18n-title="actions.ask">➤</button>
   </div>
 </section>
 
@@ -183,14 +186,15 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
   <div class="sheet">
     <img id="cardImg" alt="Thẻ Thần Gương">
     <div class="btns">
-      <button class="ghost" id="shareBtn">📤 Chia sẻ</button>
-      <button class="ghost" id="dlBtn">⬇️ Lưu ảnh</button>
-      <button class="ghost" id="closeBtn">Đóng</button>
+      <button class="ghost" id="shareBtn" data-i18n="actions.share">📤 Chia sẻ</button>
+      <button class="ghost" id="dlBtn" data-i18n="actions.saveImage">⬇️ Lưu ảnh</button>
+      <button class="ghost" id="closeBtn" data-i18n="actions.close">Đóng</button>
     </div>
   </div>
 </div>
 
 <noscript>Thần Gương cần bật JavaScript.</noscript>
+<script src="./locales/i18n.js"></script>
 
 <script>
 (function(){
@@ -822,6 +826,28 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
    PHẦN GIAO DIỆN
    =================================================================== */
 const $ = s => document.querySelector(s);
+const i18n = window.MIRRORA_I18N;
+async function applyAppLocale(locale, persist = true) {
+  if (!i18n) return;
+  try {
+    await i18n.setLocale(locale, { persist });
+    i18n.apply(document);
+    document.querySelectorAll('[data-locale]').forEach(button => {
+      const active = button.dataset.locale === i18n.getLocale();
+      button.classList.toggle('active', active);
+      button.setAttribute('aria-pressed', active ? 'true' : 'false');
+    });
+    document.title = i18n.t('app.name', 'Thần Gương');
+  } catch (error) {
+    console.warn('Could not apply selected language:', error);
+  }
+}
+if (i18n) {
+  document.querySelectorAll('[data-locale]').forEach(button => {
+    button.addEventListener('click', () => applyAppLocale(button.dataset.locale));
+  });
+  await applyAppLocale(i18n.getSavedLocale(), false);
+}
 // Gắn nút khởi động sớm: không để lỗi khởi tạo ở các phần giao diện phía sau làm nút mất tác dụng.
 const startBtn = $('#start');
 if (startBtn) startBtn.addEventListener('click', start);
