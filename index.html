@@ -958,15 +958,27 @@ async function applyAppLocale(locale, persist = true) {
     }
   }
 }
+// Gắn nút khởi động TRƯỚC mọi thao tác bất đồng bộ (đặc biệt là tải gói ngôn ngữ).
+// Như vậy lỗi hoặc độ trễ của i18n không thể khiến nút "Soi gương" bị vô hiệu.
+const startBtn = $('#start');
+if (startBtn) {
+  startBtn.addEventListener('click', () => {
+    void start().catch(error => {
+      console.error('MIRRORA start failed:', error);
+      setHint('Gương chưa thể khởi động. Hãy tải lại ứng dụng rồi thử lại.');
+      retryBtn?.classList.add('show');
+    });
+  }, { passive: true });
+}
 if (i18n) {
   document.querySelectorAll('[data-locale]').forEach(button => {
-    button.addEventListener('click', () => applyAppLocale(button.dataset.locale));
+    button.addEventListener('click', () => { void applyAppLocale(button.dataset.locale); });
   });
-  await applyAppLocale(i18n.getSavedLocale(), false);
+  // Nạp ngôn ngữ nền, không chặn việc người dùng mở camera.
+  void applyAppLocale(i18n.getSavedLocale(), false).catch(error => {
+    console.warn('Initial language setup failed; keeping default Vietnamese UI.', error);
+  });
 }
-// Gắn nút khởi động sớm: không để lỗi khởi tạo ở các phần giao diện phía sau làm nút mất tác dụng.
-const startBtn = $('#start');
-if (startBtn) startBtn.addEventListener('click', start);
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const DEBUG = new URLSearchParams(location.search).has('debug');
 
