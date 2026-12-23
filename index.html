@@ -813,9 +813,15 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
   }
   const observations = readings.map(r=>r.observation.toLowerCase()).join('; ');
   const meanings = readings.map(r=>r.meaning.replace(/\\.$/,'')).join('; ');
-  const lead = activeReadingContent
-    ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',observations)
+  const leadTemplate = activeReadingContent?.phrases?.aiIntentLead?.[aiAnalysis?.intent]
+    || activeReadingContent?.phrases?.featureLead;
+  const leadCore = leadTemplate
+    ? leadTemplate.replace('{feature}',feature.title).replace('{observations}',observations)
     : 'Ngươi hỏi về ' + feature.title + '. Ta đã quan sát được: ' + observations + '.';
+  const gentleLead = aiAnalysis?.tone === 'gentle_reassuring'
+    ? (activeReadingContent?.phrases?.aiToneGentle || '')
+    : '';
+  const lead = [gentleLead, leadCore].filter(Boolean).join(' ');
   const topicTemplate = activeReadingContent?.phrases?.featureTopics?.[topic]
     || activeReadingContent?.phrases?.featureTopics?.chung
     || 'Theo lối luận tướng truyền thống, {meaning}. Đây là cách diễn giải biểu tượng, không phải kết luận chắc chắn về cuộc đời.';
@@ -885,8 +891,12 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
     question, topic, locale: i18n?.getLocale?.() || 'vi'
   }) || null;
-  const aiReview = window.MIRRORA_AI?.reviewAnswer({analysis:aiAnalysis,answer:answerText}) || null;
-  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:answerText.slice(0,330),aiAnalysis,aiReview};
+  if (aiAnalysis?.tone === 'gentle_reassuring' && activeReadingContent?.phrases?.aiToneGentle) {
+    paras.unshift({text:activeReadingContent.phrases.aiToneGentle,cls:'close',focus:'face'});
+  }
+  const reviewedText = paras.map(p => p.text).join(' ');
+  const aiReview = window.MIRRORA_AI?.reviewAnswer({analysis:aiAnalysis,answer:reviewedText}) || null;
+  return {paras,topic,name,closing:paras[paras.length-1].text,cardText:reviewedText.slice(0,330),aiAnalysis,aiReview};
 }
 
 /*PURE:END*/
