@@ -14,8 +14,7 @@ const featureEnd = html.indexOf('/* ---------- luận đúng bộ phận đượ
 assert.ok(normStart >= 0 && normEnd > normStart, 'Question normalizer must exist');
 assert.ok(featureStart >= 0 && featureEnd > featureStart, 'Feature routing block must exist');
 
-const source = html.slice(normStart, normEnd)
-  + html.slice(featureStart, featureEnd)
+const source = html.slice(normStart, featureEnd)
   + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion; globalThis.detectTopic = detectTopic;';
 const sandbox = {};
 runInNewContext(source, sandbox);
