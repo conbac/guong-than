@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" role="img" aria-labelledby="title desc">
+  <title id="title">MIRRORA bronze mirror emblem</title>
+  <desc id="desc">An ornate Eastern bronze mirror with a warm golden reflection on a dark background.</desc>
+  <defs>
+    <radialGradient id="bg"><stop offset="0" stop-color="#302315"/><stop offset="1" stop-color="#12100D"/></radialGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D18A"/><stop offset=".28" stop-color="#B68A45"/><stop offset=".55" stop-color="#59402A"/><stop offset=".78" stop-color="#D0A65D"/><stop offset="1" stop-color="#6B4B28"/></linearGradient>
+    <radialGradient id="glass"><stop offset="0" stop-color="#F7D995" stop-opacity=".95"/><stop offset=".38" stop-color="#B68A45" stop-opacity=".55"/><stop offset="1" stop-color="#21180F" stop-opacity=".98"/></radialGradient>
+    <filter id="glow"><feGaussianBlur stdDeviation="12"/></filter>
+  </defs>
+  <rect width="512" height="512" rx="92" fill="url(#bg)"/>
+  <circle cx="256" cy="235" r="174" fill="#D9A84E" opacity=".16" filter="url(#glow)"/>
+  <circle cx="256" cy="235" r="157" fill="none" stroke="url(#metal)" stroke-width="18"/>
+  <circle cx="256" cy="235" r="137" fill="none" stroke="#E4BD76" stroke-opacity=".8" stroke-width="2"/>
+  <circle cx="256" cy="235" r="123" fill="url(#glass)" stroke="#6D4D2B" stroke-width="5"/>
+  <circle cx="256" cy="235" r="108" fill="none" stroke="#E9C77E" stroke-opacity=".65" stroke-width="1.5" stroke-dasharray="3 9"/>
+  <path d="M256 143 C273 173 286 194 286 224 C286 251 270 275 256 296 C242 275 226 251 226 224 C226 194 239 173 256 143Z" fill="none" stroke="#F1D18A" stroke-width="3" opacity=".85"/>
+  <path d="M180 235 Q256 178 332 235 Q256 292 180 235Z" fill="none" stroke="#D9B36E" stroke-width="2" opacity=".65"/>
+  <circle cx="256" cy="235" r="9" fill="#F1D18A"/>
+  <g fill="none" stroke="url(#metal)" stroke-width="5" stroke-linecap="round">
+    <path d="M256 53 V75 M256 395 V417 M74 235 H96 M416 235 H438"/>
+    <path d="M128 107 L144 123 M368 347 L384 363 M128 363 L144 347 M368 123 L384 107"/>
+  </g>
+  <g fill="#D8B16C">
+    <circle cx="256" cy="78" r="4"/><circle cx="256" cy="392" r="4"/>
+    <circle cx="99" cy="235" r="4"/><circle cx="413" cy="235" r="4"/>
+  </g>
+  <path d="M220 402 Q256 426 292 402 L281 444 Q256 458 231 444Z" fill="url(#metal)" stroke="#6B4B28" stroke-width="4"/>
+  <path d="M238 438 Q256 450 274 438" fill="none" stroke="#F1D18A" stroke-width="2"/>
+</svg>
