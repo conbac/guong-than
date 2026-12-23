@@ -84,6 +84,21 @@ The language layer should initially be additive and isolated from these function
 - Decide whether the MIRRORA test APK needs a separate application ID and launcher label before enabling its Android build workflow.
 - Build only from `mirrora-international`; do not merge into the stable branch automatically.
 
-## 7. Audit decision
+## 7. Localization scaffold added
 
-The safest first code change is the localization foundation and a language selector, while preserving Vietnamese as the default and leaving all camera / detection / reading algorithms untouched. Do not rename the Android package or alter the current Vietnamese splash until a separate MIRRORA app identity and splash design are approved.
+The following additive files have now been committed on `mirrora-international`:
+
+- `locales/vi.json` — 52 initial Vietnamese interface strings captured from the current experience.
+- `locales/en.json` — 52 corresponding English interface strings, independently worded.
+- `locales/i18n.js` — dependency-free locale loader, Vietnamese fallback, saved-locale helper and safe `textContent` / attribute bindings.
+
+Initial validation performed against the committed files:
+
+- Both JSON dictionaries parse successfully.
+- Both dictionaries contain exactly the same 52 keys; no missing or extra translation keys were found.
+- The localization helper passes a JavaScript syntax compilation check.
+- The helper is not yet loaded by `index.html`; therefore the current app runtime and Vietnamese experience are unchanged.
+
+## 8. Audit decision and next implementation step
+
+The safest next code change is to wire the localization helper into the page and add a small VI / EN selector, while preserving Vietnamese as the default and leaving all camera / detection / reading algorithms untouched. Before the first APK build, update the web asset copy step and decide the separate MIRRORA Android application ID. Do not rename the existing Android package or alter the current Vietnamese splash until that separate app identity and splash design are approved.
