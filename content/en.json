@@ -227,16 +227,18 @@
   },
   "featureNames": {
     "eyeTail": "outer eye corners",
-    "eyes": "eyes",
-    "spacing": "eye spacing",
-    "browGap": "brow-to-eye space",
+    "eyeSpacing": "eye spacing",
+    "eyeOpen": "eye openness",
+    "eye": "eyes",
     "brow": "eyebrows",
     "glabella": "space between the brows",
-    "thirds": "facial thirds",
-    "noseW": "nostril width",
-    "noseL": "nose bridge",
-    "mouth": "mouth",
-    "jaw": "jawline",
-    "face": "face shape"
+    "noseWing": "nostril wings",
+    "noseBridge": "nose bridge",
+    "nose": "nose",
+    "lips": "lips",
+    "mouth": "mouth and lips",
+    "chinJaw": "chin and jawline",
+    "forehead": "forehead and facial thirds",
+    "faceShape": "face shape"
   }
 }
