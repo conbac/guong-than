@@ -51,10 +51,10 @@ const safeFinance = ai.getSafeResponse(finance, {aiSafeResponses:{financialDecis
 assert.equal(safeFinance, 'Không dùng nhân tướng để quyết định đầu tư.');
 const safeCrisis = ai.getSafeResponse(crisis, {aiSafeResponses:{crisis:'An toàn của ngươi là quan trọng nhất.'}});
 assert.equal(safeCrisis, 'An toàn của ngươi là quan trọng nhất.');
-assert.equal(ai.getSafeResponse(wealth, {}), null);
 
 // Evidence must match the requested feature and rank stronger observations first.
 const wealth = ai.analyzeQuestion({question:'Mũi của ta tốt hay xấu về tài lộc?', featureId:'nose', topic:'tai', locale:'vi'});
+assert.equal(ai.getSafeResponse(wealth, {}), null);
 const ranked = ai.rankEvidence([
   {id:'weak', confidence:0.35, featureId:'nose', topic:'tai'},
   {id:'strong', confidence:0.92, featureId:'nose', topic:'tai'},
