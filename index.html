@@ -636,11 +636,11 @@ function confidenceFor(L, samples) {
 const norm = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd').replace(/\s+/g, ' ').trim();
 const has = (t, w) => new RegExp('(^|[^a-z0-9])' + w + '([^a-z0-9]|$)').test(t);
 const KW = {
-  tinh: ['tinh yeu', 'nguoi yeu', 'yeu', 'crush', 'hon nhan', 'ket hon', 'chong', 'vo', 'ban trai', 'ban gai', 'tinh duyen', 'duyen', 'hen ho', 'that tinh', 'nguoi thuong', 'tha thu'],
-  nghiep: ['su nghiep', 'cong viec', 'viec lam', 'thang chuc', 'sep', 'kinh doanh', 'khoi nghiep', 'hoc', 'thi', 'du an', 'xin viec', 'nghe nghiep', 'phong van', 'dong nghiep'],
-  tai: ['tien', 'tai loc', 'giau', 'luong', 'dau tu', 'chung khoan', 'trade', 'forex', 'lam an', 'loi nhuan', 'tai chinh', 'may man'],
-  binh: ['binh an', 'binh yen', 'hanh phuc', 'lo lang', 'tuong lai', 'ap luc', 'met moi', 'buon', 'tam trang'],
-  nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi']
+  tinh: ['tinh yeu', 'nguoi yeu', 'yeu', 'crush', 'hon nhan', 'ket hon', 'chong', 'vo', 'ban trai', 'ban gai', 'tinh duyen', 'duyen', 'hen ho', 'that tinh', 'nguoi thuong', 'tha thu', 'love', 'relationship', 'romance', 'marriage', 'partner'],
+  nghiep: ['su nghiep', 'cong viec', 'viec lam', 'thang chuc', 'sep', 'kinh doanh', 'khoi nghiep', 'hoc', 'thi', 'du an', 'xin viec', 'nghe nghiep', 'phong van', 'dong nghiep', 'career', 'job', 'work', 'business', 'promotion'],
+  tai: ['tien', 'tai loc', 'giau', 'luong', 'dau tu', 'chung khoan', 'trade', 'forex', 'lam an', 'loi nhuan', 'tai chinh', 'may man', 'money', 'wealth', 'prosperity', 'finance', 'income', 'savings'],
+  binh: ['binh an', 'binh yen', 'hanh phuc', 'lo lang', 'tuong lai', 'ap luc', 'met moi', 'buon', 'tam trang', 'peace', 'calm', 'happiness', 'stress', 'wellbeing'],
+  nay: ['hom nay', 'ngay mai', 'tuan nay', 'thang nay', 'nam nay', 'sap toi', 'today', 'tomorrow', 'this week']
 };
 const CRISIS = ['tu tu', 'tu sat', 'muon chet', 'chet di', 'khong muon song', 'ket thuc cuoc doi', 'tu lam hai', 'het muon song'];
 const HEALTH = ['benh', 'suc khoe', 'ung thu', 'mang thai', 'co thai', 'bac si', 'chan doan', 'thuoc men'];
@@ -658,20 +658,20 @@ function detectTopic(q) {
 
   // Nhận diện bộ phận theo cụm từ cụ thể trước, tránh từ chung như "mắt" bắt nhầm "đuôi mắt".
   const focusRules = [
-    { keys:['glabella'], words:['ấn đường','an duong','giữa hai đầu lông mày','giữa hai chân mày','giữa hai lông mày','giữa hai mày'] },
-    { keys:['spacing'], words:['khoảng cách hai mắt','khoảng cách giữa hai mắt','cự ly hai mắt','hai mắt xa nhau','hai mắt gần nhau','ngũ nhãn'] },
-    { keys:['open'], words:['độ mở mí mắt','độ mở mắt','mí mắt','mắt to','mắt nhỏ'] },
-    { keys:['slant'], words:['đuôi mắt','khóe mắt','khóe ngoài mắt','đường đuôi mắt'] },
+    { keys:['glabella'], words:['ấn đường','an duong','giữa hai đầu lông mày','giữa hai chân mày','giữa hai lông mày','giữa hai mày','glabella','space between the brows'] },
+    { keys:['spacing'], words:['khoảng cách hai mắt','khoảng cách giữa hai mắt','cự ly hai mắt','hai mắt xa nhau','hai mắt gần nhau','ngũ nhãn','eye spacing','distance between the eyes'] },
+    { keys:['open'], words:['độ mở mí mắt','độ mở mắt','mí mắt','mắt to','mắt nhỏ','eye openness','eye size'] },
+    { keys:['slant'], words:['đuôi mắt','khóe mắt','khóe ngoài mắt','đường đuôi mắt','outer eye corner','eye tail'] },
     { keys:['browGap'], words:['khoảng mày mắt','khoảng cách mày mắt','khoảng cách giữa mày và mắt','mày mắt'] },
-    { keys:['browShape','browLen'], words:['hình lông mày','dáng lông mày','đuôi lông mày','lông mày','chân mày','khoảng mày'] },
-    { keys:['noseW'], words:['cánh mũi','độ rộng mũi','bề ngang mũi','lỗ mũi'] },
-    { keys:['noseL'], words:['sống mũi','sơn căn','chuẩn đầu','chiều dài mũi'] },
+    { keys:['browShape','browLen'], words:['hình lông mày','dáng lông mày','đuôi lông mày','lông mày','chân mày','khoảng mày','eyebrows','brows'] },
+    { keys:['noseW'], words:['cánh mũi','độ rộng mũi','bề ngang mũi','lỗ mũi','nostril wings','nostril width'] },
+    { keys:['noseL'], words:['sống mũi','sơn căn','chuẩn đầu','chiều dài mũi','nose bridge'] },
     { keys:['mouthW'], words:['độ rộng miệng','chiều rộng miệng','khuôn miệng'] },
-    { keys:['lip'], words:['đôi môi','bờ môi','độ dày môi','môi trên','môi dưới'] },
+    { keys:['lip'], words:['đôi môi','bờ môi','độ dày môi','môi trên','môi dưới','lips','upper lip','lower lip'] },
     { keys:['smile'], words:['khóe miệng','khóe môi','nụ cười'] },
-    { keys:['jaw'], words:['đường hàm','xương hàm','hàm dưới','cằm','địa các'] },
-    { keys:['thirds'], words:['thượng đình','trung đình','hạ đình','tam đình','vùng trán','trán'] },
-    { keys:['shape'], words:['ngũ hình','hình mặt','dáng mặt','khuôn mặt','toàn bộ khuôn mặt'] },
+    { keys:['jaw'], words:['đường hàm','xương hàm','hàm dưới','cằm','địa các','jawline','chin','jaw'] },
+    { keys:['thirds'], words:['thượng đình','trung đình','hạ đình','tam đình','vùng trán','trán','forehead','facial thirds'] },
+    { keys:['shape'], words:['ngũ hình','hình mặt','dáng mặt','khuôn mặt','toàn bộ khuôn mặt','face shape','shape of my face'] },
     { keys:['spacing','open','slant'], words:['mắt','đôi mắt'] },
     { keys:['noseW','noseL'], words:['mũi'] },
     { keys:['mouthW','lip','smile'], words:['miệng'] }
@@ -727,14 +727,14 @@ function detectFeatureQuestion(question) {
 function buildFeatureReading(L, feature, f, confidence) {
   const keys = feature.keys.filter(key => key === 'shape' || (confidence[key] ?? 0) >= 0.68);
   if (!keys.length) {
-    const msg = 'Ánh gương hôm nay còn mờ ở vùng ' + feature.title + '. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ. Hãy chỉnh ánh sáng, nhìn thẳng rồi hỏi ta thêm lần nữa.';
+    const msg = activeReadingContent ? activeReadingContent.phrases.featureLow.replace('{feature}',feature.title) : 'Ánh gương hôm nay còn mờ ở vùng ' + feature.title + '. Ta chưa muốn phán vội khi nét tướng chưa hiện rõ. Hãy chỉnh ánh sáng, nhìn thẳng rồi hỏi ta thêm lần nữa.';
     return { paras:[{text:msg,focus:'face'}], topic:'chung', name:feature.title, closing:msg, cardText:msg, speech:msg, lowQuality:true };
   }
   const readings = [];
   for (const key of keys) {
     if (key === 'shape') {
       const meaning = OPEN[L.shape] || OPEN.mix;
-      readings.push({key,focus:'face',observation:meaning,meaning});
+      readings.push({key,focus:'face',observation:activeReadingContent ? 'Face shape' : meaning,meaning});
       continue;
     }
     const trait = TRAITS.find(item => item.key === key);
