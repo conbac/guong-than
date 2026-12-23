@@ -841,6 +841,21 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const confidence = confidenceFor(L, window.__gtSamples || []);
   const detectedFeature = question ? detectFeatureQuestion(question) : null;
   const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
+  const aiAnalysis = window.MIRRORA_AI?.analyzeQuestion({
+    question, featureId: feature?.id || null, topic, locale: i18n?.getLocale?.() || 'vi'
+  }) || null;
+  const safeText = window.MIRRORA_AI?.getSafeResponse(aiAnalysis, activeReadingContent?.phrases) || null;
+  if (safeText) {
+    return {
+      paras:[{text:safeText,cls:'close',focus:'face'}],
+      topic,
+      name:feature?.title || name,
+      closing:safeText,
+      cardText:safeText.slice(0,330),
+      aiAnalysis,
+      safeRouted:true
+    };
+  }
   if (feature) return buildFeatureReading(L, feature, f, confidence, topic, question);
   const labels = {
     thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
