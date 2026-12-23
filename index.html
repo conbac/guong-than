@@ -996,7 +996,9 @@ let manualSpotOn = false; // Khai báo sớm để luồng khởi động và l�
 
 function showScreen(id) {
   document.querySelectorAll('.screen').forEach(s => s.classList.toggle('active', s.id === id));
-  if (id === 'main') sizeSparkles();
+  if (id === 'main') {
+    try { sizeSparkles(); } catch (error) { console.warn('Sparkle sizing skipped:', error); }
+  }
 }
 const tr = (key, fallback) => i18n ? i18n.t(key, fallback) : fallback;
 function setHint(t) { if (t !== lastHint) { hintEl.textContent = t; lastHint = t; } }
@@ -1280,16 +1282,17 @@ async function loadModel() {
 }
 
 async function start() {
-  // Chặn nhấn liên tiếp hoặc gọi khởi động chồng khi camera/model còn đang tải.
+  // Chuyển màn hình ngay khi nhận lệnh; không để một nút phụ làm chặn luồng khởi động.
   if (starting || running) return;
   starting = true;
   if (startBtn) startBtn.disabled = true;
-  retryBtn.disabled = true;
   try {
     showScreen('main');
     setHint(tr('camera.starting','⏳ Đã nhận thao tác. Đang khởi động camera…'));
-    // Âm thanh chỉ được bật khi người dùng chủ động nhấn nút loa.
-    retryBtn.classList.remove('show');
+    if (retryBtn) {
+      retryBtn.disabled = true;
+      retryBtn.classList.remove('show');
+    }
     state = 'boot';
     errCount = 0; goodFrames = 0; missingFrames = 0; buf = [];
     say(tr('camera.greeting','Gương đang thức tỉnh…'));
@@ -1309,17 +1312,22 @@ async function start() {
     setHint(tr('camera.ready','👀 Hãy nhìn thẳng vào gương để bắt đầu soi.'));
     say(tr('camera.lookAtMirror','Hãy nhìn thẳng vào gương, đừng cử động nhiều…'));
     if (!loopActive && !document.hidden) { loopActive = true; requestAnimationFrame(loop); }
+  } catch (error) {
+    console.error('MIRRORA startup pipeline error:', error);
+    try { setHint('Lỗi khởi động: ' + (error?.message || String(error))); } catch (_) {}
+    try { if (retryBtn) retryBtn.classList.add('show'); } catch (_) {}
+    throw error;
   } finally {
     starting = false;
     if (startBtn) startBtn.disabled = false;
-    retryBtn.disabled = false;
+    if (retryBtn) retryBtn.disabled = false;
   }
 }
 function fail(msg) {
   stopCamera();
   state = 'error';
   say(msg);
-  retryBtn.classList.add('show');
+  if (retryBtn) retryBtn.classList.add('show');
 }
 function camError(e) {
   console.error('Camera error:', e);
