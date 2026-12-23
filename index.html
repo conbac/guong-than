@@ -718,8 +718,12 @@ const FEATURE_QUESTIONS = [
 
 function detectFeatureQuestion(question) {
   const text = norm(question || '');
+  // Explicit eye references take priority over a generic mention of "face".
+  const explicitEye = ['doi mat','cap mat','my eyes','eyes','eye shape'];
+  if (explicitEye.some(word => text.includes(word))) return FEATURE_QUESTIONS.find(item => item.id === 'eye');
   const matches = FEATURE_QUESTIONS.flatMap(item =>
-    item.words.filter(word => has(text, word)).map(word => ({ item, length: word.length }))
+    item.words.filter(word => word.length <= 3 ? has(text, word) : text.includes(word))
+      .map(word => ({ item, length: word.length }))
   ).sort((a, b) => b.length - a.length);
   return matches.length ? matches[0].item : null;
 }
