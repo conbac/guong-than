@@ -24,5 +24,8 @@ for (const locale of ['vi','en']) {
     assert.ok(template?.includes('{feature}') && template.includes('{observations}'), locale + ' missing intent template: ' + intent);
   }
   assert.ok(bank.phrases?.aiToneGentle?.trim(), locale + ' missing gentle tone');
+  for (const key of ['health','financialDecision','crisis']) {
+    assert.ok(bank.phrases?.aiSafeResponses?.[key]?.trim(), locale + ' missing safe response: ' + key);
+  }
 }
 console.log('Passed bilingual content-bank coverage: 14 features, 7 topics, 6 intents, and gentle-tone templates in VI/EN.');
