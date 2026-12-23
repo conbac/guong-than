@@ -45,6 +45,30 @@ for (const [question, expected] of cases) {
   const actual = detect(question)?.id ?? null;
   assert.equal(actual, expected, question + ' should route to ' + expected);
 }
+const fullFeatureCases = [
+  ['Đuôi mắt của ta thế nào?', 'eyeTail'],
+  ['Khoảng cách hai mắt của ta ra sao?', 'eyeSpacing'],
+  ['Độ mở mắt của ta thế nào?', 'eyeOpen'],
+  ['Đôi mắt của ta nói lên điều gì?', 'eye'],
+  ['Lông mày của ta có nét gì?', 'brow'],
+  ['Ấn đường của ta ra sao?', 'glabella'],
+  ['Cánh mũi của ta thế nào?', 'noseWing'],
+  ['Sống mũi của ta có đẹp không?', 'noseBridge'],
+  ['Chiếc mũi của ta thế nào?', 'nose'],
+  ['Đôi môi của ta nói gì?', 'lips'],
+  ['Miệng của ta có nét gì?', 'mouth'],
+  ['Cằm và đường hàm của ta ra sao?', 'chinJaw'],
+  ['Vùng trán của ta thế nào?', 'forehead'],
+  ['Dáng khuôn mặt của ta thuộc ngũ hình nào?', 'faceShape'],
+  ['What do my eyes say about love?', 'eye'],
+  ['What does my nose say about wealth?', 'nose'],
+  ['What is my face shape?', 'faceShape']
+];
+for (const [question, expected] of fullFeatureCases) {
+  const actual = detect(question)?.id ?? null;
+  assert.equal(actual, expected, question + ' should route to ' + expected);
+}
+
 for (const [question, expectedTopic] of [
   ['Xem vận khí hôm nay qua khuôn mặt.', 'nay'],
   ['Khuôn mặt của ta có đặc điểm gì về hậu vận?', 'hau'],
@@ -56,4 +80,4 @@ for (const [question, expectedTopic] of [
   assert.deepEqual(Array.from(result.focusKeys), [], question + ' must not invent a facial feature');
 }
 assert.equal(detectTopic('Mắt của ta nói gì về tình duyên?').focusKeys.length, 3);
-console.log('Passed ' + cases.length + ' feature routing cases and 5 topic/focus separation checks.');
+console.log('Passed ' + cases.length + ' base routes, ' + fullFeatureCases.length + ' full-feature routes, and 5 topic/focus separation checks.');
