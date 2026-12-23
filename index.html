@@ -743,19 +743,20 @@ function detectFeatureQuestion(question) {
   const raw = String(question || '').toLowerCase();
   const text = norm(raw);
 
-  // "mặt" (face) and "mắt" (eyes) collapse to the same token after accent removal.
-  // Require an explicitly accented Vietnamese eye term or an unambiguous English phrase.
-  const explicitEye = ['đôi mắt','cặp mắt','mắt','my eyes','eyes','eye shape'];
-  if (explicitEye.some(word => raw.includes(word))) {
-    return FEATURE_QUESTIONS.find(item => item.id === 'eye');
-  }
-
-  // An unaccented standalone "mat" is ambiguous; never guess that it means eyes.
+  // Specific regions (e.g. eyelid opening or eye spacing) outrank the generic eye label.
   const matches = FEATURE_QUESTIONS.flatMap(item =>
     item.words.filter(word => word !== 'mat' && (word.length <= 3 ? has(text, word) : text.includes(word)))
       .map(word => ({ item, length: word.length }))
   ).sort((a, b) => b.length - a.length);
-  return matches.length ? matches[0].item : null;
+  if (matches.length) return matches[0].item;
+
+  // "mặt" (face) and "mắt" (eyes) collapse after accent removal. Only an explicitly
+  // accented Vietnamese eye reference or an unambiguous English phrase may select eyes.
+  const explicitEye = ['đôi mắt','cặp mắt','mắt','my eyes','eyes','eye shape'];
+  if (explicitEye.some(word => raw.includes(word))) {
+    return FEATURE_QUESTIONS.find(item => item.id === 'eye');
+  }
+  return null;
 }
 
 function buildFeatureReading(L, feature, f, confidence, topic) {
