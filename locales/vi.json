@@ -78,5 +78,8 @@
   "camera.speechFinished": "✨ Gương đã đọc xong",
   "app.metaDescription": "Thần Gương: soi khuôn mặt, hỏi theo từng bộ phận và nhận lời luận giải nhân tướng học mang tính giải trí.",
   "app.ogTitle": "Thần Gương – Gương biết xem tướng",
-  "app.ogDescription": "Soi gương, hỏi điều ngươi muốn biết, nhận lời luận giải theo từng bộ phận."
+  "app.ogDescription": "Soi gương, hỏi điều ngươi muốn biết, nhận lời luận giải theo từng bộ phận.",
+  "camera.openFailed": "Không mở được camera: ",
+  "camera.noFace": "Gương chưa thấy rõ mặt ngươi",
+  "camera.faceNotCentered": "Giữ mặt thẳng và nằm trọn trong khung hình nhé"
 }
