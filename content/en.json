@@ -236,7 +236,12 @@
       "advice": "You want to know what to pay attention to in the {feature}. I will begin with the visible evidence: {observations}.",
       "direct_answer": "You asked about the {feature}. I have looked closely: {observations}."
     },
-    "aiToneGentle": "I understand this is something on your mind. I will keep the reading gentle and grounded in visible signs and traditional interpretations."
+    "aiToneGentle": "I understand this is something on your mind. I will keep the reading gentle and grounded in visible signs and traditional interpretations.",
+    "aiSafeResponses": {
+      "health": "A face reading cannot detect or diagnose illness. If you have symptoms or health concerns, please speak with a qualified healthcare professional.",
+      "financialDecision": "Facial features cannot determine whether you should invest, borrow, or buy an asset. Make financial decisions using evidence, risk tolerance, and qualified independent advice.",
+      "crisis": "I hear that things may feel overwhelming. Your safety matters more than any reading. If you may hurt yourself now, move near someone you trust, contact local emergency services, or go to the nearest emergency department. You do not have to face this alone."
+    }
   },
   "questionPrompts": {
     "love": "What does traditional face reading suggest about my love life?",
