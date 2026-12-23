@@ -822,7 +822,7 @@ const i18n = window.MIRRORA_I18N;
 async function applyAppLocale(locale, persist = true) {
   if (!i18n) return;
   try {
-    await i18n.setLocale(locale, { persist });
+    await i18n.setLocale(locale, { persist, apply: false });
     let readingBank = null;
     if (i18n.getLocale() === 'en') {
       const response = await fetch('./content/en.json');
@@ -839,6 +839,18 @@ async function applyAppLocale(locale, persist = true) {
     document.title = i18n.t('app.name', 'Thần Gương');
   } catch (error) {
     console.warn('Could not apply selected language:', error);
+    // Never leave an English interface paired with Vietnamese reading content if its bank fails to load.
+    if (i18n.getLocale() === 'en') {
+      await i18n.setLocale('vi', { persist: false, apply: false });
+      applyReadingLocale('vi', null);
+      i18n.apply(document);
+      document.querySelectorAll('[data-locale]').forEach(button => {
+        const active = button.dataset.locale === 'vi';
+        button.classList.toggle('active', active);
+        button.setAttribute('aria-pressed', active ? 'true' : 'false');
+      });
+      document.title = i18n.t('app.name', 'Thần Gương');
+    }
   }
 }
 if (i18n) {
@@ -1160,7 +1172,8 @@ function softHint(t) {
     ['Nhìn thẳng vào gương', 'camera.lookStraight'],
     ['Nhìn thẳng', 'camera.lookStraight']
   ];
-  const match = rules.find(([prefix]) => String(t).startsWith(prefix));
+  const clean = String(t).replace(/^[^\\p{L}\\p{N}]+/u, '');
+  const match = rules.find(([prefix]) => clean.startsWith(prefix));
   setHint(match ? tr(match[1], t) : t);
 }
 function handleLandmarks(lm) {
