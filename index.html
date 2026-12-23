@@ -352,9 +352,9 @@ function classify(f) {
 }
 
 /* ---------- nội dung: luôn tích cực, mơ hồ vừa đủ; không phán sức khỏe/tuổi thọ/chủng tộc/độ "đẹp" ---------- */
-const TOPIC_NAME = { tinh: 'tình duyên', nghiep: 'sự nghiệp', tai: 'tài lộc', binh: 'sự bình an trong lòng', nay: 'ngày hôm nay', chung: 'điều ngươi hỏi' };
+let TOPIC_NAME = { tinh: 'tình duyên', nghiep: 'sự nghiệp', tai: 'tài lộc', binh: 'sự bình an trong lòng', nay: 'ngày hôm nay', chung: 'điều ngươi hỏi' };
 
-const INTROS = [
+let INTROS = [
   'Hừm… để ta nhìn kỹ nào.',
   'Mặt gương gợn sóng… ta thấy rồi.',
   'Lại gần thêm chút nữa nào… ừ, được rồi.',
@@ -362,7 +362,7 @@ const INTROS = [
 ];
 
 /* Ngũ hình — mỗi trường phái xếp hơi khác nhau; gương theo cách phổ biến nhất */
-const OPEN = {
+let OPEN = {
   moc: 'Khuôn mặt thanh dài thuộc hình Mộc — tướng cây cao: tầm nhìn xa, có chí, hợp đường học hỏi và vươn lên bền bỉ.',
   kim: 'Khuôn mặt vuông vức thuộc hình Kim — ngay thẳng, có nguyên tắc, đã nói là làm, rất đáng tin.',
   tho: 'Khuôn mặt đầy đặn, rộng, hơi ngắn thuộc hình Thổ — điềm tĩnh, vững chãi, ai cũng muốn nương tựa.',
@@ -373,7 +373,7 @@ const OPEN = {
 };
 
 /* focus = bộ phận để luồng sáng chiếu tới; tags = chủ đề mà đặc điểm này phù hợp để luận */
-const TRAITS = [
+let TRAITS = [
   { key: 'slant', focus: 'eyeTail', tags: ['tinh'], lines: {
     up: 'Đuôi mắt vút lên (ngư vĩ — Phu thê cung): thường có duyên, được người đối diện chú ý ngay từ ánh nhìn.',
     flat: 'Đuôi mắt ngang đều (ngư vĩ — Phu thê cung): tình cảm bền, chân thành, dễ tạo niềm tin.',
@@ -434,7 +434,7 @@ const TRAITS = [
 ];
 
 /* Cặp đặc điểm đi cùng nhau — luận gộp, sát khuôn mặt hơn từng nét riêng lẻ */
-const COMBOS = [
+let COMBOS = [
   { when: L => L.slant === 'up' && L.open === 'narrow', focus: 'eyes', tags: ['tinh', 'nghiep'],
     text: 'Mắt dài, đuôi vút (dáng mắt phượng): thần thái cuốn hút, nhiều duyên và dễ được quý nhân nâng đỡ.' },
   { when: L => L.open === 'big' && L.slant === 'down', focus: 'eyes', tags: ['tinh', 'binh'],
@@ -451,7 +451,7 @@ const COMBOS = [
     text: 'Ngũ nhãn chuẩn, tam đình đều: tướng hài hòa, tâm tính vững nên ít bị cuốn theo sóng gió.' }
 ];
 
-const CLOSE = {
+let CLOSE = {
   tinh: [
     'Duyên đến khi ngươi sống thật với mình — cứ là ngươi, đúng người sẽ tự nhìn thấy.',
     'Đừng vội tìm, hãy mở lòng; duyên lành thường đến lúc ngươi đang làm điều mình yêu.',
@@ -498,8 +498,24 @@ const CLOSE = {
   ]
 };
 
-const NOTE_TAI = 'Chuyện tiền bạc thật, ngươi hãy tự cân nhắc kỹ — gương chỉ gửi lời vui.';
-const NOTE_ALL = 'Lời gương theo nhân tướng học truyền thống, chỉ mang tính giải trí ✨';
+let NOTE_TAI = 'Chuyện tiền bạc thật, ngươi hãy tự cân nhắc kỹ — gương chỉ gửi lời vui.';
+let NOTE_ALL = 'Lời gương theo nhân tướng học truyền thống, chỉ mang tính giải trí ✨';
+const BASE_READING_DATA = { TOPIC_NAME, INTROS, OPEN, TRAITS, COMBOS, CLOSE, LESSONS, NOTE_TAI, NOTE_ALL };
+let activeReadingContent = null;
+function applyReadingLocale(locale, bank) {
+  if (locale !== 'en' || !bank) {
+    Object.assign(window, {});
+    TOPIC_NAME=BASE_READING_DATA.TOPIC_NAME; INTROS=BASE_READING_DATA.INTROS; OPEN=BASE_READING_DATA.OPEN;
+    TRAITS=BASE_READING_DATA.TRAITS; COMBOS=BASE_READING_DATA.COMBOS; CLOSE=BASE_READING_DATA.CLOSE;
+    LESSONS=BASE_READING_DATA.LESSONS; NOTE_TAI=BASE_READING_DATA.NOTE_TAI; NOTE_ALL=BASE_READING_DATA.NOTE_ALL;
+    activeReadingContent=null; return;
+  }
+  TOPIC_NAME=bank.topics; INTROS=bank.intros; OPEN=bank.open; CLOSE=bank.close; LESSONS=bank.lessons;
+  NOTE_TAI=bank.notes.tai; NOTE_ALL=bank.notes.all;
+  TRAITS=BASE_READING_DATA.TRAITS.map(t=>({...t,lines:bank.traits[t.key]||t.lines}));
+  COMBOS=BASE_READING_DATA.COMBOS.map((c,i)=>({...c,text:bank.combos[i]||c.text}));
+  activeReadingContent=bank;
+}
 
 function focusOf(key, label) {
   if (key === 'thirds') return label === 'U' ? 'thirdsU' : label === 'M' ? 'thirdsM' : label === 'L' ? 'thirdsL' : 'face';
@@ -536,7 +552,7 @@ function shuffle(arr, rnd) {
 }
 
 /* Lời đọc mới được tạo trực tiếp từ các nhãn hình thái camera đo được; không chọn ngẫu nhiên đặc điểm. */
-const LESSONS = [
+let LESSONS = [
   'Bài học nhỏ: người giàu lòng biết ơn thường thấy mình đủ đầy hơn. Tối nay hãy kể ra ba điều tốt của ngày hôm nay.',
   'Bài học nhỏ: một lời xin lỗi đúng lúc nhẹ hơn nghìn lời giải thích. Đừng để đến mai.',
   'Bài học nhỏ: đừng so mình với người khác, hãy so với chính ngươi của hôm qua.',
@@ -831,6 +847,13 @@ async function applyAppLocale(locale, persist = true) {
   if (!i18n) return;
   try {
     await i18n.setLocale(locale, { persist });
+    let readingBank = null;
+    if (i18n.getLocale() === 'en') {
+      const response = await fetch('./content/en.json');
+      if (!response.ok) throw new Error('English content bank unavailable');
+      readingBank = await response.json();
+    }
+    applyReadingLocale(i18n.getLocale(), readingBank);
     i18n.apply(document);
     document.querySelectorAll('[data-locale]').forEach(button => {
       const active = button.dataset.locale === i18n.getLocale();
