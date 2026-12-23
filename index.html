@@ -650,10 +650,26 @@ function detectTopic(q) {
   if (CRISIS.some(w => has(t, w))) return { topic: 'chung', flag: 'crisis', focusKeys: [], prediction: false };
   if (HEALTH.some(w => has(t, w))) return { topic: 'chung', flag: 'health', focusKeys: [], prediction: false };
 
-  let topic = 'chung', bestN = 0;
-  for (const k of Object.keys(KW)) {
-    const n = KW[k].filter(w => has(t, w)).length;
-    if (n > bestN) { topic = k; bestN = n; }
+  // Ưu tiên cụm chủ đề rõ nghĩa; không để từ khóa phụ như "may mắn"
+  // lấn át câu hỏi chính về tình duyên, sự nghiệp hoặc tài lộc.
+  const explicitTopicRules = [
+    { topic:'tinh', words:['tinh duyen','tinh yeu','chuyen tinh cam','hon nhan','nguoi yeu','love life','relationship','romance'] },
+    { topic:'nghiep', words:['su nghiep','cong viec','nghe nghiep','thang chuc','career','my job','work life'] },
+    { topic:'tai', words:['tai loc','tien bac','tai chinh','kha nang kiem tien','giu tien','phat tai','wealth','finances','financial'] },
+    { topic:'binh', words:['binh an','binh yen','tam an','suc khoe tinh than','peace of mind','wellbeing'] },
+    { topic:'nay', words:['hom nay','ngay hom nay','van khi hom nay','van may hom nay','today'] },
+    { topic:'hau', words:['hau van','ve gia','tuoi gia','cuoc song ve sau','later life','old age'] }
+  ];
+  const explicitMatches = explicitTopicRules
+    .flatMap(rule => rule.words.filter(w => t.includes(w)).map(w => ({topic:rule.topic,length:w.length})))
+    .sort((a,b) => b.length-a.length);
+  let topic = explicitMatches.length ? explicitMatches[0].topic : 'chung';
+  if (!explicitMatches.length) {
+    let bestN = 0;
+    for (const k of Object.keys(KW)) {
+      const n = KW[k].filter(w => has(t, w)).length;
+      if (n > bestN) { topic = k; bestN = n; }
+    }
   }
 
   // Nhận diện bộ phận theo cụm từ cụ thể trước, tránh từ chung như "mắt" bắt nhầm "đuôi mắt".
