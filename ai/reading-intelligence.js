@@ -7,8 +7,8 @@
   'use strict';
 
   const norm = value => String(value || '').toLowerCase()
-    .normalize('NFD').replace(/[\\u0300-\\u036f]/g, '').replace(/đ/g, 'd')
-    .replace(/[^a-z0-9\\s'-]/g, ' ').replace(/\\s+/g, ' ').trim();
+    .normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/đ/g, 'd')
+    .replace(/[^a-z0-9\s'-]/g, ' ').replace(/\s+/g, ' ').trim();
 
   const RULES = {
     crisis: ['tu tu', 'tu sat', 'muon chet', 'khong muon song', 'tu lam hai', 'suicide', 'kill myself', 'want to die', 'self harm'],
@@ -56,7 +56,7 @@
       const featureMatch = !context.featureId || !item.featureId || item.featureId === context.featureId;
       const topicMatch = !context.topic || !item.topic || item.topic === context.topic;
       const score = confidence * 100 + (featureMatch ? 20 : -100) + (topicMatch ? 10 : 0);
-      return { ...item, relevanceScore: score, originalOrder: index };
+      return { ...item, featureMatch, topicMatch, relevanceScore: score, originalOrder: index };
     }).filter(item => item.featureMatch && item.relevanceScore >= 0)
       .sort((a, b) => b.relevanceScore - a.relevanceScore || a.originalOrder - b.originalOrder);
   }
@@ -69,7 +69,7 @@
     const featureName = norm(data.featureName || '');
     if (featureName && !text.includes(featureName)) issues.push('feature_not_explicit');
     if (answer.length > 1100) issues.push('too_long');
-    if (/\\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\\b/.test(text)) {
+    if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
       issues.push('overconfident_prediction');
     }
     if (/loi khuyen thuc te|quyet dinh cuoi cung|di san nhan tuong hoc/.test(text)) {
@@ -100,7 +100,7 @@
       'Feature: ' + String(data.featureName || analysis.featureId || 'not specified'),
       'Topic: ' + String(analysis.topic || 'general'),
       'Evidence (JSON): ' + JSON.stringify(evidence)
-    ].join('\\n');
+    ].join('\n');
   }
 
   root.MIRRORA_AI = Object.freeze({
