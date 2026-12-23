@@ -30,7 +30,7 @@ Version 0.1.0 is an AI-assisted question/evidence orchestration layer, not yet a
 `npm test` runs three automated suites:
 
 - Feature routing: 17 baseline routes, 17 additional full-feature routes, and topic/feature separation checks.
-- AI orchestration: bilingual intent classification, emotional tone, health/financial/crisis routing, strict feature evidence matching, and answer-quality checks.
+- AI orchestration: bilingual intent classification, emotional tone, safe-response routing for health/financial/crisis topics, strict feature evidence matching, and answer-quality checks.
 - Knowledge-bank integrity: all 14 facial feature labels, 7 topic templates, and 6 intent templates in both Vietnamese and English.
 
 ### Run checks
