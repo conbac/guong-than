@@ -1209,7 +1209,7 @@ function handleLandmarks(lm) {
         actions.classList.remove('show');
         setSpot('off');
         if ('speechSynthesis' in window) speechSynthesis.cancel();
-        say('Ta tạm mất dấu khuôn mặt. Hãy nhìn lại vào gương.');
+        say(tr('camera.faceLost','Ta tạm mất dấu khuôn mặt. Hãy nhìn lại vào gương.'));
         setHint(tr('camera.waiting','👀 Đưa mặt vào giữa gương nhé — đang chờ nhận diện lại.'));
       }
     } else if (missingFrames > 10) {
@@ -1265,14 +1265,14 @@ function handleLandmarks(lm) {
         });
       } else {
         const resumeText = previousState === 'ready'
-          ? 'Ta đã nhận lại ngươi. Hãy tiếp tục câu hỏi.'
-          : 'Ta đã nhận lại khuôn mặt. Ngươi có thể hỏi tiếp.';
+          ? tr('camera.readyQuestion','Ta đã nhận lại ngươi. Hãy tiếp tục câu hỏi.')
+          : tr('camera.faceReturned','Ta đã nhận lại khuôn mặt. Ngươi có thể hỏi tiếp.');
         say(resumeText); speak(resumeText);
         if (previousState === 'answered') actions.classList.add('show');
       }
     } else {
       state = 'ready';
-      const g = 'Ta đã nhận diện khuôn mặt. Ngươi muốn hỏi điều gì?';
+      const g = tr('camera.readyQuestion','Ta đã nhận diện khuôn mặt. Ngươi muốn hỏi điều gì?');
       say(g); speak(g);
       setHint(tr('camera.faceDetected','✨ Đã nhận diện. Ngươi có thể hỏi Thần Gương.'));
     }
