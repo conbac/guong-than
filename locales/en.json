@@ -75,5 +75,8 @@
   "camera.regionScan": "🔦 Looking at: ",
   "camera.speechUnavailable": "🔈 No English-compatible voice is available on this device. The reading will remain visible as text.",
   "camera.speechError": "🔈 The English voice encountered a playback error. Please try reloading the page.",
-  "camera.speechFinished": "✨ MIRRORA has finished speaking."
+  "camera.speechFinished": "✨ MIRRORA has finished speaking.",
+  "app.metaDescription": "MIRRORA: explore your facial features through playful interpretations inspired by traditional Eastern face reading.",
+  "app.ogTitle": "MIRRORA – The Mystic Mirror",
+  "app.ogDescription": "Look into the mirror, ask what you wish to discover, and explore a traditional face-reading perspective."
 }
