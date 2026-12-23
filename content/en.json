@@ -32,9 +32,9 @@
       "down": "A softly lowered outer eye corner (the traditional fish-tail area): traditionally read as gentleness, warmth, and a protective nature."
     },
     "open": {
-      "big": "Large, bright-looking eyes (the traditional Supervising Official): associated with emotional openness, close observation, and a good memory for meaningful moments.",
-      "narrow": "Longer, gently narrowed eyes (the traditional Supervising Official): associated with a thoughtful, composed manner.",
-      "mid": "Balanced eye proportions (the traditional Supervising Official): traditionally associated with seeing both practical details and the bigger picture."
+      "big": "The eyelid opening is above the measured threshold relative to eye width: the eye aperture appears more open in this frame.",
+      "narrow": "The eyelid opening is below the measured threshold relative to eye width: the eye aperture appears more closed in this frame.",
+      "mid": "The eyelid opening falls within the middle range of the landmark-based measurement."
     },
     "spacing": {
       "wide": "Eyes spaced a little farther apart than one eye-width: traditionally associated with openness and a broad outlook.",
@@ -63,10 +63,10 @@
       "mid": "A balanced space between the brows (the traditional Life Palace): associated with composure when choosing a direction."
     },
     "thirds": {
-      "U": "The upper third (forehead) is prominent: traditionally linked with early learning, curiosity, and exploration.",
-      "M": "The middle third (brows to nose tip) is prominent: traditionally linked with the drive to build skills and establish a place in the world.",
-      "L": "The lower third (nose to chin) is prominent: traditionally linked with later-life stability, responsibility, and lasting bonds.",
-      "B": "The three facial thirds appear balanced: traditionally associated with an even pace across life's stages."
+      "U": "The upper facial section, measured from the upper-forehead landmark to the brow reference, is proportionally prominent (upper court): traditionally linked with early-life foundations and learning.",
+      "M": "The middle facial section, from the brow reference to the nose tip, is proportionally prominent (middle court): traditionally linked with building skills and standing.",
+      "L": "The lower facial section, from the nose tip to the chin, is proportionally prominent (lower court): traditionally linked with later-life foundations.",
+      "B": "The three measured facial sections are relatively balanced (three courts): traditionally treated as a symbol of an even life course."
     },
     "noseW": {
       "wide": "Fuller nostril wings (the traditional Wealth Palace): associated with resourcefulness and the ability to build savings steadily.",
@@ -74,9 +74,9 @@
       "mid": "Balanced nostril width (the traditional Wealth Palace): traditionally linked with steady progress through consistent planning."
     },
     "noseL": {
-      "long": "A longer, straight-looking bridge (the traditional Discernment Official): associated with clear aims and independence.",
-      "short": "A shorter-looking bridge (the traditional Discernment Official): associated with adaptability and quick responses to changing circumstances.",
-      "mid": "A moderate bridge length (the traditional Discernment Official): associated with having one's own view while listening to others."
+      "long": "The frontal-image distance from the upper nose-root landmark to the nose tip is relatively long (the traditional Discernment Official): folklore associates this with clarity and independence.",
+      "short": "The frontal-image distance from the upper nose-root landmark to the nose tip is relatively short (the traditional Discernment Official): folklore associates this with adaptability.",
+      "mid": "The measured nose length in the frontal image falls in the middle range (the traditional Discernment Official): folklore associates this with balance."
     },
     "mouthW": {
       "wide": "A wider mouth (the traditional Receiving-and-Expressing Official): associated with communication, connection, and persuasive expression.",
@@ -206,7 +206,8 @@
       "tai": "Traditional face reading treats this area as a symbol of how resources are gained and managed. For lasting financial stability, build savings, avoid quick-profit promises, and do not stake your future on one poorly considered decision.",
       "binh": "For peace of mind, the important thing is staying grounded through change. Resting, asking for support, and releasing what you cannot control are strengths too.",
       "nay": "Today does not need a grand prophecy: choose the important task, avoid decisions made in haste, and let one small action open the way.",
-      "chung": "The face may suggest a story, but the way you live is what writes its next chapter."
+      "chung": "The face may suggest a story, but the way you live is what writes its next chapter.",
+      "hau": "In traditional face-reading, later-life outlook is considered through the lower face, chin, jawline, and overall balance. This is only one symbolic reference and cannot predict old age."
     },
     "challenge": {
       "moc": "Stay committed to your goal. Do not abandon your path simply because someone else's seems brighter.",
@@ -243,7 +244,7 @@
     "brow": "eyebrows",
     "glabella": "space between the brows",
     "noseWing": "nostril wings",
-    "noseBridge": "nose bridge",
+    "noseBridge": "frontal-view nose length",
     "nose": "nose",
     "lips": "lips",
     "mouth": "mouth and lips",
