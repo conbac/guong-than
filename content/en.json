@@ -216,29 +216,7 @@
       "heart": "Do not let sensitivity turn into hesitation. Choose one important task and follow it through.",
       "mix": "You do not have to please everyone. Choose what truly matters and give it your energy."
     },
-    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you.",
-    "topicsLabel": {
-      "tinh": "love and relationships",
-      "nghiep": "career",
-      "tai": "prosperity",
-      "binh": "peace of mind",
-      "nay": "today",
-      "chung": "your question"
-    },
-    "featureNames": {
-      "eyeTail": "outer eye corners",
-      "eyes": "eyes",
-      "spacing": "eye spacing",
-      "browGap": "brow-to-eye space",
-      "brow": "eyebrows",
-      "glabella": "space between the brows",
-      "thirds": "facial thirds",
-      "noseW": "nostril width",
-      "noseL": "nose bridge",
-      "mouth": "mouth",
-      "jaw": "jawline",
-      "face": "face shape"
-    }
+    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you."
   },
   "questionPrompts": {
     "love": "What does traditional face reading suggest about my love life?",
@@ -246,5 +224,19 @@
     "wealth": "What does traditional face reading suggest about prosperity?",
     "peace": "What does my face suggest about peace of mind?",
     "today": "What should I keep in mind today?"
+  },
+  "featureNames": {
+    "eyeTail": "outer eye corners",
+    "eyes": "eyes",
+    "spacing": "eye spacing",
+    "browGap": "brow-to-eye space",
+    "brow": "eyebrows",
+    "glabella": "space between the brows",
+    "thirds": "facial thirds",
+    "noseW": "nostril width",
+    "noseL": "nose bridge",
+    "mouth": "mouth",
+    "jaw": "jawline",
+    "face": "face shape"
   }
 }
