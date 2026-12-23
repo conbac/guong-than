@@ -44,6 +44,28 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
+      - name: Add Android camera and microphone permissions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permissions = [
+              "android.permission.CAMERA",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ]
+          lines = "".join(
+              f'    <uses-permission android:name="{name}" />\\n'
+              for name in permissions
+              if f'android:name="{name}"' not in s
+          )
+          pos = s.find(">") + 1
+          s = s[:pos] + "\\n" + lines + s[pos:]
+          p.write_text(s)
+          print("Android media permissions configured.")
+          PY
+
       - name: Sync Capacitor plugins and Android assets
         run: npx cap sync android
 
