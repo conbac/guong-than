@@ -957,7 +957,13 @@ function pickVoice() {
   return male || candidates[0] || null;
 }
 function speak(text) {
-  if (!soundOn || !('speechSynthesis' in window) || !text) return false;
+  if (!soundOn || !text) return false;
+  if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
+    setHint(tr('camera.speechUnavailable', currentSpeechLocale() === 'en-US'
+      ? '🔈 Speech playback is not supported on this device. The reading will remain visible as text.'
+      : '🔈 Thiết bị chưa hỗ trợ phát giọng đọc. Gương vẫn hiển thị lời phán bằng chữ.'));
+    return false;
+  }
   lastSpokenText = text;
   try {
     speechSynthesis.cancel();
