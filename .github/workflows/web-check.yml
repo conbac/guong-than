@@ -1,0 +1,52 @@
+name: Validate MIRRORA Web
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - mirrora-international
+    paths:
+      - 'index.html'
+      - 'package.json'
+      - 'content/**'
+      - 'locales/**'
+      - 'scripts/**'
+      - 'branding/**'
+      - '.github/workflows/web-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+
+      - name: Install dependencies
+        run: npm install --no-audit --no-fund
+
+      - name: Run routing regression tests
+        run: npm test
+
+      - name: Validate content and locale JSON
+        run: |
+          node -e "for (const f of ['content/vi.json','content/en.json','locales/vi.json','locales/en.json']) JSON.parse(require('fs').readFileSync(f,'utf8')); console.log('All content and locale JSON files are valid.')"
+
+      - name: Build Web assets
+        run: npm run build:web
+
+      - name: Verify Web output
+        run: |
+          test -s www/index.html
+          test -s www/locales/vi.json
+          test -s www/locales/en.json
+          test -s www/content/vi.json
+          test -s www/content/en.json
+          test -s www/splash-screen.png
