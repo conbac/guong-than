@@ -227,7 +227,16 @@
       "nay": "For today, the {feature} cannot forecast the day's luck. In traditional symbolic reading, the visible trait is {meaning}; take it as a prompt to choose one practical priority and stay clear-headed.",
       "hau": "For later life, the {feature} is traditionally considered in relation to foundations and long-term stability: {meaning}. A meaningful reading considers the whole face; one feature cannot predict a prosperous or lonely old age.",
       "chung": "In traditional face-reading folklore, the {feature} is interpreted through the trait {meaning}. This is a cultural symbol, not scientific evidence about personality or destiny."
-    }
+    },
+    "aiIntentLead": {
+      "pros_cons": "You want to weigh the strengths and limitations of your {feature}. I will stay with the visible evidence: {observations}.",
+      "assessment": "You want to know how this {feature} is traditionally regarded. The mirror has observed: {observations}.",
+      "future": "You are asking about the longer path associated with the {feature}. Traditional reading treats this only as a symbolic reference: {observations}.",
+      "meaning": "You want to understand the meaning of the {feature}. In traditional face-reading folklore, the observed signs are: {observations}.",
+      "advice": "You want to know what to pay attention to in the {feature}. I will begin with the visible evidence: {observations}.",
+      "direct_answer": "You asked about the {feature}. I have looked closely: {observations}."
+    },
+    "aiToneGentle": "I understand this is something on your mind. I will keep the reading gentle and grounded in visible signs and traditional interpretations."
   },
   "questionPrompts": {
     "love": "What does traditional face reading suggest about my love life?",
