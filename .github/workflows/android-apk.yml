@@ -26,6 +26,7 @@ on:
       - mirrora-ai-intelligence-test
     paths:
       - 'index.html'
+      - 'startup-guard.js'
       - 'package.json'
       - 'capacitor.config.json'
       - 'branding/**'
@@ -71,6 +72,9 @@ jobs:
 
       - name: Prepare web assets
         run: npm run build:web
+
+      - name: Verify startup diagnostic asset
+        run: test -s www/startup-guard.js && grep -q 'startup-guard.js' www/index.html
 
       - name: Generate Android project
         run: npx cap add android
