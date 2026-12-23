@@ -16,7 +16,7 @@ assert.ok(featureStart >= 0 && featureEnd > featureStart, 'Feature routing block
 
 const source = html.slice(normStart, normEnd)
   + html.slice(featureStart, featureEnd)
-  + '\\nglobalThis.detectFeatureQuestion = detectFeatureQuestion;';
+  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion;';
 const sandbox = {};
 runInNewContext(source, sandbox);
 const detect = sandbox.detectFeatureQuestion;
