@@ -1014,6 +1014,20 @@ function pickVoice() {
 }
 function speak(text) {
   if (!soundOn || !text) return false;
+  lastSpokenText = text;
+  // APK Android: dùng TextToSpeech native để không phụ thuộc speechSynthesis của WebView.
+  if (window.MIRRORA_TTS && typeof window.MIRRORA_TTS.speak === 'function') {
+    try {
+      window.MIRRORA_TTS.speak(text, currentSpeechLocale(), 0.88, 0.80);
+      return true;
+    } catch (nativeError) {
+      console.warn('Native Android TTS error:', nativeError);
+      setHint(currentSpeechLocale() === 'en-US'
+        ? '🔈 Android voice playback could not start. Please check the device speech engine.'
+        : '🔈 Chưa khởi động được giọng đọc Android. Hãy kiểm tra dịch vụ chuyển văn bản thành giọng nói.');
+      return false;
+    }
+  }
   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
     setHint(tr('camera.speechUnavailable', currentSpeechLocale() === 'en-US'
       ? '🔈 Speech playback is not supported on this device. The reading will remain visible as text.'
@@ -1070,6 +1084,7 @@ if ('speechSynthesis' in window) {
 // Khi đổi ngôn ngữ, dừng câu đọc thuộc ngôn ngữ cũ nhưng không đụng tới camera,
 // kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
 window.addEventListener('mirrora:localechange', () => {
+  if (window.MIRRORA_TTS?.stop) window.MIRRORA_TTS.stop();
   if ('speechSynthesis' in window) speechSynthesis.cancel();
   if (activeRecognition) {
     try { activeRecognition.abort(); } catch (_) {}
@@ -1081,8 +1096,10 @@ window.addEventListener('mirrora:localechange', () => {
 $('#sound').onclick = () => {
   soundOn = !soundOn;
   $('#sound').textContent = soundOn ? '🔊' : '🔇';
-  if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
-  else if (soundOn && lastSpokenText) speak(lastSpokenText);
+  if (!soundOn) {
+    if (window.MIRRORA_TTS?.stop) window.MIRRORA_TTS.stop();
+    if ('speechSynthesis' in window) speechSynthesis.cancel();
+  } else if (lastSpokenText) speak(lastSpokenText);
 };
 $('#replayBtn').onclick = () => { if (lastSpokenText) speak(lastSpokenText); };
 
