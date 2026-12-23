@@ -1,4 +1,4 @@
-/* MIRRORA localization foundation — additive module; not wired into index.html yet. */
+/* MIRRORA localization helper — Vietnamese and English interface dictionaries. */
 (function (global) {
   'use strict';
 
@@ -49,6 +49,9 @@
     });
     scope.querySelectorAll('[data-i18n-aria-label]').forEach(function (node) {
       node.setAttribute('aria-label', t(node.getAttribute('data-i18n-aria-label')));
+    });
+    scope.querySelectorAll('[data-i18n-content]').forEach(function (node) {
+      node.setAttribute('content', t(node.getAttribute('data-i18n-content')));
     });
     document.documentElement.lang = activeLocale === 'en' ? 'en' : 'vi';
   }
