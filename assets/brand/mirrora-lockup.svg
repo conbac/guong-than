@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 420" role="img" aria-labelledby="title desc">
+  <title id="title">MIRRORA — The Mystic Mirror</title>
+  <desc id="desc">MIRRORA wordmark paired with an ornate Eastern bronze mirror emblem.</desc>
+  <defs>
+    <linearGradient id="gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#F1D18A"/><stop offset=".48" stop-color="#B68A45"/><stop offset="1" stop-color="#79552D"/></linearGradient>
+    <radialGradient id="mirror"><stop offset="0" stop-color="#E5C27C"/><stop offset=".55" stop-color="#8B673A"/><stop offset="1" stop-color="#20170F"/></radialGradient>
+  </defs>
+  <rect width="1200" height="420" rx="30" fill="#12100D"/>
+  <g transform="translate(60 38)">
+    <circle cx="170" cy="164" r="144" fill="none" stroke="url(#gold)" stroke-width="13"/>
+    <circle cx="170" cy="164" r="123" fill="url(#mirror)" stroke="#D8B16C" stroke-width="3"/>
+    <circle cx="170" cy="164" r="105" fill="none" stroke="#F1D18A" stroke-opacity=".7" stroke-dasharray="3 8" stroke-width="2"/>
+    <path d="M170 82 C193 117 207 140 207 164 C207 190 188 215 170 244 C152 215 133 190 133 164 C133 140 147 117 170 82Z" fill="none" stroke="#F1D18A" stroke-width="3"/>
+    <path d="M108 164 Q170 116 232 164 Q170 212 108 164Z" fill="none" stroke="#E0BC78" stroke-width="2"/>
+    <circle cx="170" cy="164" r="7" fill="#F1D18A"/>
+    <path d="M145 307 Q170 326 195 307 L187 340 Q170 350 153 340Z" fill="url(#gold)"/>
+  </g>
+  <text x="390" y="194" fill="url(#gold)" font-family="Georgia, 'Times New Roman', serif" font-size="112" letter-spacing="7">MIRRORA</text>
+  <text x="398" y="256" fill="#D6BD91" font-family="Arial, Helvetica, sans-serif" font-size="27" letter-spacing="8">THE MYSTIC MIRROR</text>
+  <text x="398" y="322" fill="#B68A45" font-family="Arial, Helvetica, sans-serif" font-size="22" letter-spacing="3">DISCOVER THE STORY WITHIN.</text>
+</svg>
