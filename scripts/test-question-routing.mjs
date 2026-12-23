@@ -24,6 +24,8 @@ const detectTopic = sandbox.detectTopic;
 const cases = [
   ['Đôi mắt của ta nói lên điều gì về tình duyên?', 'eye'],
   ['Mắt của ta có tốt về tình duyên không?', 'eye'],
+  ['Độ mở mắt của ta thế nào?', 'eyeOpen'],
+  ['Mắt to hay nhỏ?', 'eyeOpen'],
   ['mặt của ta có gì đặc biệt?', null],
   ['Tướng mũi của ta có tốt về tài lộc không?', 'nose'],
   ['Trán của ta có thuận lợi cho sự nghiệp không?', 'forehead'],
