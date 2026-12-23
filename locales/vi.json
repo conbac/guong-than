@@ -81,5 +81,6 @@
   "app.ogDescription": "Soi gương, hỏi điều ngươi muốn biết, nhận lời luận giải theo từng bộ phận.",
   "camera.openFailed": "Không mở được camera: ",
   "camera.noFace": "Gương chưa thấy rõ mặt ngươi",
-  "camera.faceNotCentered": "Giữ mặt thẳng và nằm trọn trong khung hình nhé"
+  "camera.faceNotCentered": "Giữ mặt thẳng và nằm trọn trong khung hình nhé",
+  "voice.recognitionError": "🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím."
 }
