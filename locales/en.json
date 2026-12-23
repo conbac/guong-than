@@ -81,5 +81,6 @@
   "app.ogDescription": "Look into the mirror, ask what you wish to discover, and explore a traditional face-reading perspective.",
   "camera.openFailed": "Could not open the camera: ",
   "camera.noFace": "I cannot see your face clearly yet.",
-  "camera.faceNotCentered": "Keep your face straight and fully within the frame."
+  "camera.faceNotCentered": "Keep your face straight and fully within the frame.",
+  "voice.recognitionError": "🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead."
 }
