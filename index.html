@@ -1000,7 +1000,10 @@ function speak(text) {
 // Một số trình duyệt chỉ công bố danh sách voice sau khi phát sự kiện voiceschanged.
 if ('speechSynthesis' in window) {
   speechSynthesis.getVoices();
-  speechSynthesis.addEventListener?.('voiceschanged', () => {});
+  speechSynthesis.addEventListener?.('voiceschanged', () => {
+    // Retry only after the browser publishes voices for the currently selected language.
+    if (soundOn && lastSpokenText && !speechSynthesis.speaking && pickVoice()) speak(lastSpokenText);
+  });
 }
 // Khi đổi ngôn ngữ, dừng câu đọc thuộc ngôn ngữ cũ nhưng không đụng tới camera,
 // kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
