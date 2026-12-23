@@ -7,7 +7,8 @@
     "tai": "prosperity",
     "binh": "peace of mind",
     "nay": "today",
-    "chung": "your question"
+    "chung": "your question",
+    "hau": "later-life outlook"
   },
   "intros": [
     "Hmm… let me look more closely.",
@@ -216,7 +217,16 @@
       "heart": "Do not let sensitivity turn into hesitation. Choose one important task and follow it through.",
       "mix": "You do not have to please everyone. Choose what truly matters and give it your energy."
     },
-    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you."
+    "closing": "To move beyond an obstacle, remember: {challenge} Your future is not bound by fate; it is shaped by choices, courage, and the people who walk beside you.",
+    "featureTopics": {
+      "tinh": "For relationships, traditional readings treat the {feature} as a symbolic cue about emotional expression and closeness: {meaning}. It cannot identify a future partner or predict whether a relationship will last.",
+      "nghiep": "For career, the {feature} is traditionally interpreted as a symbolic tendency in one's working style: {meaning}. Real outcomes depend on skills, choices, opportunities, and sustained effort.",
+      "tai": "For wealth, the {feature} is traditionally treated as a symbol related to building or managing resources: {meaning}. One facial feature cannot establish wealth or predict financial success.",
+      "binh": "For peace of mind, the {feature} may suggest an expressive quality in traditional folklore: {meaning}. It cannot measure mental well-being or determine happiness.",
+      "nay": "For today, the {feature} cannot forecast the day's luck. In traditional symbolic reading, the visible trait is {meaning}; take it as a prompt to choose one practical priority and stay clear-headed.",
+      "hau": "For later life, the {feature} is traditionally considered in relation to foundations and long-term stability: {meaning}. A meaningful reading considers the whole face; one feature cannot predict a prosperous or lonely old age.",
+      "chung": "In traditional face-reading folklore, the {feature} is interpreted through the trait {meaning}. This is a cultural symbol, not scientific evidence about personality or destiny."
+    }
   },
   "questionPrompts": {
     "love": "What does traditional face reading suggest about my love life?",
