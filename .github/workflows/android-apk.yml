@@ -66,13 +66,13 @@ jobs:
               "android.permission.MODIFY_AUDIO_SETTINGS",
           ]
           lines = "".join(
-              f'    <uses-permission android:name="{name}" />\\n'
+              f'    <uses-permission android:name="{name}" />\n'
               for name in permissions
               if f'android:name="{name}"' not in s
           )
           s = s.replace("<manifest", "<manifest", 1)
           pos = s.find(">") + 1
-          s = s[:pos] + "\\n" + lines + s[pos:]
+          s = s[:pos] + "\n" + lines + s[pos:]
           p.write_text(s)
           print("Android media permissions configured.")
           PY
