@@ -19,9 +19,9 @@
 
   const INTENTS = [
     { id: 'pros_cons', words: ['tot xau', 'tot hay xau', 'hay do', 'uu diem', 'nhuoc diem', 'mat tot', 'mat xau', 'loi hai', 'pros and cons', 'strengths and weaknesses', 'good or bad'] },
-    { id: 'assessment', words: ['co tot khong', 'the nao', 'ra sao', 'danh gia', 'nhan xet', 'what does', 'how are', 'is it good'] },
+    { id: 'assessment', words: ['co tot khong', 'the nao', 'ra sao', 'danh gia', 'nhan xet', 'how are', 'is it good'] },
     { id: 'future', words: ['van menh', 'so menh', 'tuong lai', 'hau van', 've sau', 'bao gio', 'khi nao', 'destiny', 'future', 'later life', 'when will'] },
-    { id: 'meaning', words: ['noi len dieu gi', 'y nghia', 'tuong trung', 'theo nhan tuong', 'what does it mean', 'symbolize', 'traditional face reading'] },
+    { id: 'meaning', words: ['noi len dieu gi', 'y nghia', 'tuong trung', 'theo nhan tuong', 'what does', 'what do', 'what does it mean', 'symbolize', 'traditional face reading'] },
     { id: 'advice', words: ['nen lam gi', 'loi khuyen', 'lam sao', 'how can i', 'what should i do', 'advice'] }
   ];
 
@@ -53,7 +53,7 @@
     const context = analysis || {};
     return (Array.isArray(items) ? items : []).map((item, index) => {
       const confidence = Number.isFinite(item.confidence) ? item.confidence : 0;
-      const featureMatch = !context.featureId || !item.featureId || item.featureId === context.featureId;
+      const featureMatch = !context.featureId || item.featureId === context.featureId;
       const topicMatch = !context.topic || !item.topic || item.topic === context.topic;
       const score = confidence * 100 + (featureMatch ? 20 : -100) + (topicMatch ? 10 : 0);
       return { ...item, featureMatch, topicMatch, relevanceScore: score, originalOrder: index };
