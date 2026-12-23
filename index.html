@@ -940,13 +940,21 @@ function nextSalt() {
   catch (e) { return String(Date.now()); }
 }
 /* ---------- giọng nói của gương: mở khóa bằng thao tác người dùng ---------- */
+function currentSpeechLocale() {
+  return i18n && i18n.getLocale() === 'en' ? 'en-US' : 'vi-VN';
+}
 function pickVoice() {
   if (!('speechSynthesis' in window)) return null;
-  const vs = speechSynthesis.getVoices();
-  const vi = vs.filter(v => /^vi(-|_)?/i.test(v.lang) || /vietnamese|tiếng việt/i.test(v.name));
-  // Ưu tiên giọng nam nếu hệ điều hành cung cấp; nếu không dùng giọng Việt đầu tiên.
-  return vi.find(v => /male|nam|\\bvid\\b|vi-vn-x-vid/i.test(v.name + ' ' + v.voiceURI) && !/female|nữ/i.test(v.name + ' ' + v.voiceURI))
-    || vi[0] || null;
+  const wanted = currentSpeechLocale().toLowerCase();
+  const language = wanted.split('-')[0];
+  const voices = speechSynthesis.getVoices();
+  const matching = voices.filter(v => String(v.lang || '').replace('_', '-').toLowerCase().split('-')[0] === language);
+  if (!matching.length) return null;
+  const exact = matching.filter(v => String(v.lang || '').replace('_', '-').toLowerCase() === wanted);
+  const candidates = exact.length ? exact : matching;
+  // Ưu tiên giọng nam nếu hệ điều hành công bố giới tính trong tên voice; nếu không dùng voice đúng ngôn ngữ đầu tiên.
+  const male = candidates.find(v => /\bmale\b|\bnam\b/i.test(v.name + ' ' + v.voiceURI) && !/female/i.test(v.name + ' ' + v.voiceURI));
+  return male || candidates[0] || null;
 }
 function speak(text) {
   if (!soundOn || !('speechSynthesis' in window) || !text) return false;
@@ -954,24 +962,52 @@ function speak(text) {
   try {
     speechSynthesis.cancel();
     speechSynthesis.resume();
-    const v = pickVoice();
-    if (!v) {
-      setHint(tr('camera.speechUnavailable','🔈 Thiết bị chưa hỗ trợ giọng đọc tiếng Việt. Gương vẫn hiển thị lời phán bằng chữ.'));
+    const locale = currentSpeechLocale();
+    const voice = pickVoice();
+    if (!voice) {
+      setHint(tr('camera.speechUnavailable', locale === 'en-US'
+        ? '🔈 No English-compatible speech voice is available on this device. The reading will remain visible as text.'
+        : '🔈 Thiết bị chưa hỗ trợ giọng đọc tiếng Việt. Gương vẫn hiển thị lời phán bằng chữ.'));
       return false;
     }
-    const u = new SpeechSynthesisUtterance(text);
-    u.voice = v;
-    u.lang = v.lang || 'vi-VN'; u.rate = 0.88; u.pitch = 0.78; u.volume = 1;
-    u.onerror = e => { console.warn('Lỗi giọng đọc:', e.error); setHint(tr('camera.speechError','🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.')); };
-    u.onend = () => { if (state !== 'error') setHint(tr('camera.speechFinished','✨ Gương đã đọc xong')); };
-    speechSynthesis.speak(u);
+    const utterance = new SpeechSynthesisUtterance(text);
+    utterance.voice = voice;
+    utterance.lang = voice.lang || locale;
+    utterance.rate = 0.88;
+    utterance.pitch = 0.80;
+    utterance.volume = 1;
+    utterance.onerror = event => {
+      console.warn('Speech playback error:', event.error);
+      setHint(tr('camera.speechError', locale === 'en-US'
+        ? '🔈 The English voice encountered a playback error. Please try reloading the page.'
+        : '🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.'));
+    };
+    utterance.onend = () => {
+      if (state !== 'error' && currentSpeechLocale() === locale) setHint(tr('camera.speechFinished', locale === 'en-US'
+        ? '✨ MIRRORA has finished speaking.'
+        : '✨ Gương đã đọc xong'));
+    };
+    speechSynthesis.speak(utterance);
     return true;
-  } catch (e) {
-    console.warn('Không thể phát giọng:', e);
-    setHint('🔈 Trình duyệt chưa sẵn sàng phát giọng nói.');
+  } catch (error) {
+    console.warn('Unable to start speech playback:', error);
+    setHint(tr('camera.speechError', currentSpeechLocale() === 'en-US'
+      ? '🔈 The English voice encountered a playback error. Please try reloading the page.'
+      : '🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.'));
     return false;
   }
 }
+// Một số trình duyệt chỉ công bố danh sách voice sau khi phát sự kiện voiceschanged.
+if ('speechSynthesis' in window) {
+  speechSynthesis.getVoices();
+  speechSynthesis.addEventListener?.('voiceschanged', () => {});
+}
+// Khi đổi ngôn ngữ, dừng câu đọc thuộc ngôn ngữ cũ nhưng không đụng tới camera,
+// kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
+window.addEventListener('mirrora:localechange', () => {
+  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  lastSpokenText = '';
+});
 $('#sound').onclick = () => {
   soundOn = !soundOn;
   $('#sound').textContent = soundOn ? '🔊' : '🔇';
@@ -1340,20 +1376,38 @@ qIn.addEventListener('keydown', e => { if (e.key === 'Enter') ask(qIn.value); })
 document.querySelectorAll('.chip').forEach(c => c.onclick = () => { const topicKey=(c.dataset.i18n||'').split('.')[1]; ask(activeReadingContent?.questionPrompts?.[topicKey] || c.dataset.q); });
 $('#againBtn').onclick = () => { actions.classList.remove('show'); qIn.focus(); };
 
-/* ---------- mic ---------- */
+/* ---------- microphone: recognition language follows the selected UI/content locale ---------- */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 if (!SR) $('#mic').style.display = 'none';
 else $('#mic').onclick = () => {
   try {
-    const rec = new SR(); rec.lang = 'vi-VN'; rec.interimResults = true; rec.maxAlternatives = 1;
-    rec.onresult = e => {
-      qIn.value = Array.from(e.results).map(r => r[0].transcript).join('');
-      if (e.results[e.results.length - 1].isFinal) ask(qIn.value);
+    const rec = new SR();
+    rec.lang = currentSpeechLocale();
+    rec.interimResults = true;
+    rec.maxAlternatives = 1;
+    rec.onresult = event => {
+      qIn.value = Array.from(event.results).map(result => result[0].transcript).join('');
+      if (event.results[event.results.length - 1].isFinal) ask(qIn.value);
     };
     rec.onend = () => $('#mic').classList.remove('on');
-    rec.onerror = () => $('#mic').classList.remove('on');
-    rec.start(); $('#mic').classList.add('on');
-  } catch (e) { $('#mic').classList.remove('on'); }
+    rec.onerror = event => {
+      $('#mic').classList.remove('on');
+      console.warn('Speech recognition error:', event.error);
+      if (event.error !== 'no-speech' && event.error !== 'aborted') {
+        setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
+          ? '🎤 Speech recognition is unavailable or could not understand the audio. You can type your question instead.'
+          : '🎤 Nhận diện giọng nói chưa sẵn sàng hoặc không nghe rõ. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+      }
+    };
+    rec.start();
+    $('#mic').classList.add('on');
+  } catch (error) {
+    $('#mic').classList.remove('on');
+    console.warn('Could not start speech recognition:', error);
+    setHint(tr('voice.recognitionError', currentSpeechLocale() === 'en-US'
+      ? '🎤 Speech recognition is unavailable. You can type your question instead.'
+      : '🎤 Chưa thể khởi động nhận diện giọng nói. Ngươi có thể nhập câu hỏi bằng bàn phím.'));
+  }
 };
 
 /* ---------- thẻ chia sẻ ---------- */
