@@ -785,9 +785,17 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
     glabella:'ấn đường',noseW:'cánh mũi',noseL:'sống mũi',mouthW:'khuôn miệng',
     lip:'đôi môi',smile:'khóe miệng',jaw:'cằm và đường hàm',shape:'dáng khuôn mặt'
   };
+  const topicTraitKeys = {
+    tinh:['slant','open','lip'],
+    nghiep:['browShape','glabella','spacing'],
+    tai:['noseW','noseL','mouthW'],
+    binh:['open','browGap','smile'],
+    nay:['smile','browGap','spacing'],
+    hau:['thirds','jaw']
+  };
+  const topicKeys = profile.focusKeys.length ? profile.focusKeys : (topicTraitKeys[topic] || null);
   let selected = TRAITS.filter(t =>
-    (profile.focusKeys.length ? profile.focusKeys.includes(t.key) :
-      (topic==='chung' || topic==='nay' || t.tags.includes(topic))) &&
+    (topicKeys ? topicKeys.includes(t.key) : (topic==='chung' || t.tags.includes(topic))) &&
     FEATURE_OBS[t.key] && FEATURE_OBS[t.key][L[t.key]] &&
     (confidence[t.key] ?? 0) >= 0.68
   );
