@@ -7,7 +7,8 @@
     "tai": "tài lộc",
     "binh": "sự bình an trong lòng",
     "nay": "ngày hôm nay",
-    "chung": "điều ngươi hỏi"
+    "chung": "điều ngươi hỏi",
+    "hau": "hậu vận"
   },
   "intros": [
     "Hừm… để ta nhìn kỹ nào.",
@@ -239,6 +240,15 @@
       "heart": "Đừng để nhạy cảm biến thành do dự; chọn một việc quan trọng rồi kiên trì thực hiện.",
       "mix": "Đừng cố làm vừa lòng tất cả; chọn điều thật sự quan trọng và dành sức cho nó."
     },
-    "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành."
+    "closing": "Muốn vượt qua điều cản vận, hãy nhớ: {challenge} Ta không phán ngươi bị số phận trói buộc; vận tốt được bồi đắp bằng lựa chọn, bản lĩnh và người đồng hành.",
+    "featureTopics": {
+      "tinh": "Về tình duyên, {feature} trong lối luận truyền thống chỉ gợi cách ngươi biểu đạt cảm xúc và tạo sự gần gũi: {meaning}. Nó không thể xác định ai sẽ yêu ngươi hay một mối quan hệ có bền lâu.",
+      "nghiep": "Về sự nghiệp, {feature} được xem như biểu tượng cho một khuynh hướng làm việc: {meaning}. Thành quả thực tế vẫn phụ thuộc năng lực, lựa chọn, cơ hội và sự bền bỉ.",
+      "tai": "Về tài lộc, {feature} được luận như một biểu tượng liên quan đến cách tạo lập hoặc quản lý nguồn lực: {meaning}. Không thể từ một bộ phận mà kết luận giàu nghèo hay khả năng phát tài.",
+      "binh": "Xét về sự bình an, {feature} chỉ có thể gợi một nét biểu cảm hoặc khuynh hướng theo quan niệm dân gian: {meaning}. Nó không đo được sức khỏe tinh thần hay mức độ hạnh phúc của ngươi.",
+      "nay": "Riêng câu hỏi về hôm nay, {feature} không dự báo được may rủi trong ngày. Theo lối luận biểu tượng, nét đang thấy là {meaning}; hãy xem đây như lời nhắc chọn một việc thiết thực và giữ đầu óc tỉnh táo.",
+      "hau": "Xét về hậu vận, {feature} thường được đặt trong mối liên hệ với nền tảng và sự ổn định về sau: {meaning}. Muốn luận hậu vận phải xem tổng thể, không thể lấy riêng một nét để phán tuổi già sung túc hay cô quạnh.",
+      "chung": "Theo lối luận tướng truyền thống, {feature} được diễn giải qua nét {meaning}. Đây là biểu tượng văn hóa, không phải căn cứ khoa học để kết luận tính cách hay số phận."
+    }
   }
 }
