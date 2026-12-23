@@ -108,7 +108,36 @@ Validation completed from the committed source:
 - No face-detection, camera lifecycle, landmark, reading-generation or face-reacquisition code was intentionally changed.
 - A live browser / GitHub Pages / Android runtime test has **not** yet been performed.
 
-## 8. Remaining localization work and release gate
+## 8. Phase 1 and Phase 2 implementation status
+
+### Phase 1 — Dynamic interface and camera localization
+
+- VI / EN selectors are present on the intro and mirror screens.
+- The selected locale is persisted; Vietnamese remains the default.
+- Intro copy, primary controls, topic shortcuts, question placeholder, tooltips, share-modal controls and page metadata are translated.
+- Camera startup, permission, connection, face-found / face-lost / face-returned, positioning guidance, camera errors, voice-status hints and scan-state messages now use locale dictionary keys.
+- The build script copies both `locales/` and `content/` into the Capacitor web output.
+- If the English content file cannot be loaded, the app falls back to Vietnamese rather than showing an English interface with Vietnamese-generated readings.
+
+### Phase 2 — English interpretation bank
+
+- Added `content/en.json`, an independently authored English content bank.
+- It includes 7 Five-Form face descriptions, 14 feature groups with their interpretation variants, 7 combined-feature readings, 5 topic-specific closing collections, 14 short lessons, topic labels / prompts, and templates for feature-specific and general readings.
+- English topic shortcuts use English prompts; English feature questions are recognized by English terms and routed to the same existing geometric feature IDs.
+- English topic detection includes love, career, wealth, peace and today terms; English health / crisis terms are also recognized by the existing safety routing.
+- The Vietnamese interpretation bank remains in its original JavaScript structures for now. This deliberately preserves its exact wording and selection behavior; a separate `content/vi.json` extraction is still outstanding before the content architecture can be considered fully symmetrical.
+- The active language selects the matching interpretation data. The camera geometry, confidence thresholds, feature IDs and face-detection pipeline remain shared.
+
+### Validation performed
+
+- All three inline JavaScript blocks pass syntax compilation checks.
+- Vietnamese and English interface dictionaries both parse and contain matching 83-key sets.
+- The English content JSON parses and contains the expected 14 feature groups, 7 face-shape descriptions, 6 topic categories and 5 shortcut prompts.
+- The web build script includes both locale and content directories.
+- Source-level checks confirm that the English bank is loaded only when EN is selected and that an unavailable English bank falls back to Vietnamese.
+- A real browser, GitHub Pages, camera, speech or Android runtime regression test has **not** yet been performed.
+
+## 9. Remaining localization work and release gate
 
 This is the first **interface** localization pass, not a complete English experience. Still Vietnamese-only:
 
