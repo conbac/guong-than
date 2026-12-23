@@ -121,18 +121,18 @@ Validation completed from the committed source:
 
 ### Phase 2 — English interpretation bank
 
-- Added `content/en.json`, an independently authored English content bank.
+- Added `content/vi.json`, extracted from the original Vietnamese interpretation structures without changing their wording, and `content/en.json`, an independently authored English content bank.
 - It includes 7 Five-Form face descriptions, 14 feature groups with their interpretation variants, 7 combined-feature readings, 5 topic-specific closing collections, 14 short lessons, topic labels / prompts, and templates for feature-specific and general readings.
 - English topic shortcuts use English prompts; English feature questions are recognized by English terms and routed to the same existing geometric feature IDs.
 - English topic detection includes love, career, wealth, peace and today terms; English health / crisis terms are also recognized by the existing safety routing.
-- The Vietnamese interpretation bank remains in its original JavaScript structures for now. This deliberately preserves its exact wording and selection behavior; a separate `content/vi.json` extraction is still outstanding before the content architecture can be considered fully symmetrical.
+- Both languages now use separate JSON content banks. The Vietnamese file was extracted from the original source structures; stable feature IDs, tags, focus targets and selection predicates remain in the application code.
 - The active language selects the matching interpretation data. The camera geometry, confidence thresholds, feature IDs and face-detection pipeline remain shared.
 
 ### Validation performed
 
 - All three inline JavaScript blocks pass syntax compilation checks.
 - Vietnamese and English interface dictionaries both parse and contain matching 83-key sets.
-- The English content JSON parses and contains the expected 14 feature groups, 7 face-shape descriptions, 6 topic categories and 5 shortcut prompts.
+- Both content JSON files parse and share the same core schema: 14 feature groups, 7 face-shape descriptions, 7 combined-feature readings, 5 topic shortcuts, and localized reading templates.
 - The web build script includes both locale and content directories.
 - Source-level checks confirm that the English bank is loaded only when EN is selected and that an unavailable English bank falls back to Vietnamese.
 - A real browser, GitHub Pages, camera, speech or Android runtime regression test has **not** yet been performed.
