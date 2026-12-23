@@ -75,5 +75,8 @@
   "camera.regionScan": "🔦 Gương đang xem: ",
   "camera.speechUnavailable": "🔈 Thiết bị chưa hỗ trợ giọng đọc tiếng Việt. Gương vẫn hiển thị lời phán bằng chữ.",
   "camera.speechError": "🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.",
-  "camera.speechFinished": "✨ Gương đã đọc xong"
+  "camera.speechFinished": "✨ Gương đã đọc xong",
+  "app.metaDescription": "Thần Gương: soi khuôn mặt, hỏi theo từng bộ phận và nhận lời luận giải nhân tướng học mang tính giải trí.",
+  "app.ogTitle": "Thần Gương – Gương biết xem tướng",
+  "app.ogDescription": "Soi gương, hỏi điều ngươi muốn biết, nhận lời luận giải theo từng bộ phận."
 }
