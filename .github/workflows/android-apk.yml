@@ -7,11 +7,14 @@ on:
       - main
       - android-apk
       - android-branding
+      - mirrora-international
     paths:
       - 'index.html'
       - 'package.json'
       - 'capacitor.config.json'
       - 'branding/**'
+      - 'content/**'
+      - 'locales/**'
       - '.github/workflows/android-apk.yml'
 
 permissions:
