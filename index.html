@@ -1008,7 +1008,7 @@ async function openCamera() {
   const videoTrack = cameraStream.getVideoTracks()[0];
   if (videoTrack) {
     videoTrack.onended = () => {
-      if (state !== 'error') fail('Kết nối camera đã ngắt. Hãy kiểm tra camera rồi nhấn Thử lại.');
+      if (state !== 'error') fail(tr('camera.cameraLost','Kết nối camera đã ngắt. Hãy kiểm tra camera rồi nhấn Thử lại.'));
     };
     videoTrack.onmute = () => {
       if (state !== 'error') setHint(tr('camera.cameraPaused','⏸️ Camera tạm ngừng hình. Hãy giữ trang đang mở và kiểm tra quyền camera.'));
@@ -1105,7 +1105,7 @@ async function start() {
       await loadModel();
     } catch (e) {
       console.error(e);
-      fail('Camera đã mở nhưng bộ nhận diện chưa tải được: ' + ((e && e.message) || e));
+      fail(tr('camera.modelError','Camera đã mở nhưng bộ nhận diện chưa tải được: ') + ((e && e.message) || e));
       return;
     }
     state = 'scan'; running = true; buf = []; goodFrames = 0;
@@ -1125,12 +1125,12 @@ function fail(msg) {
   retryBtn.classList.add('show');
 }
 function camError(e) {
-  console.error('Lỗi camera:', e);
-  if (e && (e.name === 'Insecure' || e.name === 'CameraAPIUnavailable')) return fail('Trình duyệt chưa cấp được quyền dùng camera. Hãy mở trang bằng Chrome qua HTTPS và kiểm tra quyền Camera của trang.');
-  if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return fail('Chrome đang chặn quyền camera. Hãy vào Cài đặt trang web → Camera → Cho phép, rồi tải lại trang.');
-  if (e && e.name === 'NotFoundError') return fail('Thiết bị không tìm thấy camera.');
-  if (e && e.name === 'NotReadableError') return fail('Camera đang được ứng dụng khác sử dụng hoặc thiết bị không thể mở camera. Hãy đóng ứng dụng camera khác rồi thử lại.');
-  return fail('Không mở được camera: ' + ((e && e.name) || 'lỗi không xác định') + (e && e.message ? ' — ' + e.message : ''));
+  console.error('Camera error:', e);
+  if (e && (e.name === 'Insecure' || e.name === 'CameraAPIUnavailable')) return fail(tr('camera.notSupported','Trình duyệt không hỗ trợ camera hoặc trang không ở chế độ HTTPS.'));
+  if (e && (e.name === 'NotAllowedError' || e.name === 'SecurityError')) return fail(tr('camera.permissionDenied','Chrome đang chặn quyền camera. Hãy vào Cài đặt trang web → Camera → Cho phép, rồi tải lại trang.'));
+  if (e && e.name === 'NotFoundError') return fail(tr('camera.notFound','Thiết bị không tìm thấy camera.'));
+  if (e && e.name === 'NotReadableError') return fail(tr('camera.inUse','Camera đang được ứng dụng khác sử dụng hoặc thiết bị không thể mở camera. Hãy đóng ứng dụng camera khác rồi thử lại.'));
+  return fail(tr('camera.openFailed','Không mở được camera: ') + ((e && e.name) || 'lỗi không xác định') + (e && e.message ? ' — ' + e.message : ''));
 }
 retryBtn.onclick = start;
 
@@ -1152,7 +1152,16 @@ async function loop() {
 
 function softHint(t) {
   // Chỉ cập nhật hướng dẫn khi đang quét/đợi; không ghi đè lời luận giải.
-  if (state === 'scan' || state === 'ready') setHint(t);
+  if (state !== 'scan' && state !== 'ready') return;
+  const rules = [
+    ['Lại gần gương', 'camera.moveCloser'],
+    ['Lùi ra xa', 'camera.moveBack'],
+    ['Giữ đầu thẳng', 'camera.lookStraight'],
+    ['Nhìn thẳng vào gương', 'camera.lookStraight'],
+    ['Nhìn thẳng', 'camera.lookStraight']
+  ];
+  const match = rules.find(([prefix]) => String(t).startsWith(prefix));
+  setHint(match ? tr(match[1], t) : t);
 }
 function handleLandmarks(lm) {
   landmarkVersion++;
