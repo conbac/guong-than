@@ -687,7 +687,9 @@ function detectTopic(q) {
     { keys:['smile'], words:['khóe miệng','khóe môi','nụ cười'] },
     { keys:['jaw'], words:['đường hàm','xương hàm','hàm dưới','cằm','địa các','jawline','chin','jaw'] },
     { keys:['thirds'], words:['thượng đình','trung đình','hạ đình','tam đình','vùng trán','trán','forehead','facial thirds'] },
-    { keys:['shape'], words:['ngũ hình','hình mặt','dáng mặt','khuôn mặt','toàn bộ khuôn mặt','face shape','shape of my face'] },
+    // Chỉ xem riêng dáng mặt khi người dùng gọi tên rõ hình dáng/ngũ hình.
+    // "khuôn mặt" trong câu hỏi tổng quát phải đi theo lộ trình luận đa đặc điểm.
+    { keys:['shape'], words:['ngũ hình','hình dáng khuôn mặt','dáng khuôn mặt','hình mặt','dáng mặt','face shape','shape of my face'] },
     { keys:['spacing','open','slant'], words:['mắt','đôi mắt'] },
     { keys:['noseW','noseL'], words:['mũi'] },
     { keys:['mouthW','lip','smile'], words:['miệng'] }
@@ -719,7 +721,7 @@ const FEATURE_QUESTIONS = [
   { id:'eyeTail', words:['duoi mat','duoi cua mat','ngu vi','khoe mat','outer eye corner','outer eye corners','eye tail','fish tail'], keys:['slant'], title:'đuôi mắt' },
   { id:'eyeSpacing', words:['khoang cach hai mat','hai mat cach nhau','ngu nhan','eye spacing','distance between my eyes','spacing between the eyes'], keys:['spacing'], title:'khoảng cách hai mắt' },
   { id:'eyeOpen', words:['do mo mat','do mo mi mat','mat to','mat nho','eye openness','eye size','how open are my eyes'], keys:['open'], title:'độ mở mắt' },
-  { id:'eye', words:['doi mat','cap mat','mat','my eyes','eyes','eye shape'], keys:['open','slant','spacing'], title:'đôi mắt' },
+  { id:'eye', words:['doi mat','cap mat','my eyes','eyes','eye shape'], keys:['open','slant','spacing'], title:'đôi mắt' },
   { id:'brow', words:['long may','chan may','doi may','eyebrows','brows','my eyebrows'], keys:['browShape','browLen','browGap'], title:'lông mày' },
   { id:'glabella', words:['an duong','giua hai chan may','giua hai dau may','glabella','space between my brows','between my eyebrows'], keys:['glabella'], title:'ấn đường' },
   { id:'noseWing', words:['canh mui','dau mui','nostril wings','nostril width','sides of my nose'], keys:['noseW'], title:'cánh mũi' },
@@ -733,12 +735,19 @@ const FEATURE_QUESTIONS = [
 ];
 
 function detectFeatureQuestion(question) {
-  const text = norm(question || '');
-  // Explicit eye references take priority over a generic mention of "face".
-  const explicitEye = ['doi mat','cap mat','my eyes','eyes','eye shape'];
-  if (explicitEye.some(word => text.includes(word))) return FEATURE_QUESTIONS.find(item => item.id === 'eye');
+  const raw = String(question || '').toLowerCase();
+  const text = norm(raw);
+
+  // "mặt" (face) and "mắt" (eyes) collapse to the same token after accent removal.
+  // Require an explicitly accented Vietnamese eye term or an unambiguous English phrase.
+  const explicitEye = ['đôi mắt','cặp mắt','mắt','my eyes','eyes','eye shape'];
+  if (explicitEye.some(word => raw.includes(word))) {
+    return FEATURE_QUESTIONS.find(item => item.id === 'eye');
+  }
+
+  // An unaccented standalone "mat" is ambiguous; never guess that it means eyes.
   const matches = FEATURE_QUESTIONS.flatMap(item =>
-    item.words.filter(word => word.length <= 3 ? has(text, word) : text.includes(word))
+    item.words.filter(word => word !== 'mat' && (word.length <= 3 ? has(text, word) : text.includes(word)))
       .map(word => ({ item, length: word.length }))
   ).sort((a, b) => b.length - a.length);
   return matches.length ? matches[0].item : null;
