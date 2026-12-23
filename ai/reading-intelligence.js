@@ -22,7 +22,7 @@
     { id: 'assessment', words: ['co tot khong', 'the nao', 'ra sao', 'danh gia', 'nhan xet', 'how are', 'is it good'] },
     { id: 'future', words: ['van menh', 'so menh', 'tuong lai', 'hau van', 've sau', 'bao gio', 'khi nao', 'destiny', 'future', 'later life', 'when will'] },
     { id: 'meaning', words: ['noi len dieu gi', 'y nghia', 'tuong trung', 'theo nhan tuong', 'what does', 'what do', 'what does it mean', 'symbolize', 'traditional face reading'] },
-    { id: 'advice', words: ['nen lam gi', 'loi khuyen', 'lam sao', 'how can i', 'what should i do', 'advice'] }
+    { id: 'advice', words: ['nen lam gi', 'nen luu tam', 'loi khuyen', 'lam sao', 'how can i', 'what should i do', 'what should i pay attention to', 'what should i look for', 'advice'] }
   ];
 
   function includesAny(text, words) {
