@@ -239,5 +239,12 @@
       "jaw": "jawline",
       "face": "face shape"
     }
+  },
+  "questionPrompts": {
+    "love": "What does traditional face reading suggest about my love life?",
+    "career": "What does my face suggest about my career?",
+    "wealth": "What does traditional face reading suggest about prosperity?",
+    "peace": "What does my face suggest about peace of mind?",
+    "today": "What should I keep in mind today?"
   }
 }
