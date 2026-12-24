@@ -886,13 +886,15 @@ async function applyAppLocale(locale, persist = true) {
   if (!i18n) return;
   const requestId = ++localeRequestId;
   try {
-    const selectedLocale = await i18n.setLocale(locale, { persist, apply: false });
+    const selectedLocale = String(locale || 'vi').toLowerCase().split(/[-_]/)[0] === 'en' ? 'en' : 'vi';
     const contentResponse = await fetch('./content/' + selectedLocale + '.json');
     let readingBank = null;
     if (contentResponse.ok) readingBank = await contentResponse.json();
     else if (selectedLocale === 'en') throw new Error('English content bank unavailable');
-    // Ignore stale responses: a slower initial VI load must not overwrite a later EN tap.
-    if (requestId !== localeRequestId || i18n.getLocale() !== selectedLocale) return;
+    // Load and activate only after confirming this is still the newest user selection.
+    if (requestId !== localeRequestId) return;
+    await i18n.setLocale(selectedLocale, { persist, apply: false });
+    if (requestId !== localeRequestId) return;
     applyReadingLocale(selectedLocale, readingBank);
     i18n.apply(document);
     markLocaleButtons(selectedLocale);
