@@ -54,6 +54,8 @@ assert.equal(Object.keys(viContent.close).length, 6, 'Expected 6 topic closing g
 assert.equal(viContent.lessons.length, 14, 'Expected 14 short lessons');
 assert.ok(viContent.phrases.featureTopics && enContent.phrases.featureTopics,
   'Both reading banks must include feature-topic interpretations');
+assert.ok(viContent.phrases.featureIntentTemplates.detail && enContent.phrases.featureIntentTemplates.detail,
+  'Both reading banks must include deeper follow-up interpretation templates');
 assert.ok(viContent.traitDepth && enContent.traitDepth, 'Both reading banks must include deep trait profiles');
 for (const [group, values] of Object.entries(viContent.traits)) {
   assert.deepEqual(Object.keys(viContent.traitDepth[group] || {}).sort(), Object.keys(values).sort(),
