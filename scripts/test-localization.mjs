@@ -50,7 +50,7 @@ compareShape(viContent, enContent, 'content');
 assert.equal(Object.keys(viContent.traits).length, 14, 'Expected 14 shared facial-feature trait groups');
 assert.equal(viContent.open && Object.keys(viContent.open).length, 7, 'Expected 7 Five-Form face descriptions');
 assert.equal(viContent.combos.length, 7, 'Expected 7 combined-feature readings');
-assert.equal(Object.keys(viContent.close).length, 5, 'Expected 5 topic closing groups');
+assert.equal(Object.keys(viContent.close).length, 6, 'Expected 6 topic closing groups including the general fallback');
 assert.equal(viContent.lessons.length, 14, 'Expected 14 short lessons');
 assert.ok(viContent.phrases.featureTopics && enContent.phrases.featureTopics,
   'Both reading banks must include feature-topic interpretations');
@@ -64,4 +64,4 @@ assert.match(html, /function pickVoice\(\)/, 'Speech output must select a matchi
 
 console.log('Passed bilingual QA: ' + Object.keys(viLocale).length +
   ' interface strings, matching VI/EN content schema, 14 feature groups, 7 face forms, ' +
-  '7 combined readings, 5 topic closings, 14 lessons, saved-language startup and locale-aware voice.');
+  '7 combined readings, 6 topic closing groups, 14 lessons, saved-language startup and locale-aware voice.');
