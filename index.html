@@ -794,8 +794,10 @@ function detectQuestionIntent(question) {
 
 
 function selectCombinationReading(readings, L, confidence, topic, bank) {
-  // Kết hợp chỉ những nét đã có mặt trong readings và đạt ngưỡng ổn định cao hơn mức luận đơn.
+  // Chỉ phối hợp những nét thực sự có trong lần đọc và đều đạt ngưỡng tin cậy cao.
+  // Nếu nhiều hồ sơ cùng khớp, ưu tiên tổ hợp có nhiều nét hơn; không ghép máy móc.
   const rules = bank?.combinationProfiles?.[topic] || [];
+  let best = null;
   for (const rule of rules) {
     const ready = rule.keys.every(key =>
       readings.some(item => item.key === key) &&
@@ -803,9 +805,9 @@ function selectCombinationReading(readings, L, confidence, topic, bank) {
       Array.isArray(rule.when?.[key]) &&
       rule.when[key].includes(L[key])
     );
-    if (ready) return rule.text;
+    if (ready && (!best || rule.keys.length > best.keys.length)) best = rule;
   }
-  return '';
+  return best?.text || '';
 }
 
 function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
