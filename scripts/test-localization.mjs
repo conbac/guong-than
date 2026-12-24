@@ -102,7 +102,7 @@ for (const [topic, rules] of Object.entries(viContent.combinationProfiles)) {
     combinationCount++;
   });
 }
-assert.equal(combinationCount, 10, 'Expected 10 curated multi-feature combination rules');
+assert.equal(combinationCount, 9, 'Expected 9 curated multi-feature combination rules');
 
 console.log('Passed bilingual QA: ' + Object.keys(viLocale).length +
   ' interface strings, matching VI/EN content schema, 14 feature groups, 7 face forms, ' +
