@@ -796,8 +796,8 @@ function detectQuestionIntent(question) {
 function resolveQuestionContext(question, previous = null) {
   const raw = String(question || '').trim();
   const normalized = norm(raw);
-  const followUp = /^(con|vay|the|the con|con ve|vay con|con nhu|and|what about|how about|then|also)\\b/.test(normalized)
-    || /\\b(con nua|con dieu gi|con diem|con phan|what else|and what|how about)\\b/.test(normalized);
+  const followUp = /^(con|vay|the|the con|con ve|vay con|con nhu|and|what about|how about|then|also)\b/.test(normalized)
+    || /\b(con nua|con dieu gi|con diem|con phan|what else|and what|how about)\b/.test(normalized);
   const currentFeature = detectFeatureQuestion(raw);
   const currentTopic = detectTopic(raw).topic;
   if (!previous || !followUp) {
