@@ -54,6 +54,18 @@ assert.equal(Object.keys(viContent.close).length, 6, 'Expected 6 topic closing g
 assert.equal(viContent.lessons.length, 14, 'Expected 14 short lessons');
 assert.ok(viContent.phrases.featureTopics && enContent.phrases.featureTopics,
   'Both reading banks must include feature-topic interpretations');
+assert.ok(viContent.traitDepth && enContent.traitDepth, 'Both reading banks must include deep trait profiles');
+for (const [group, values] of Object.entries(viContent.traits)) {
+  assert.deepEqual(Object.keys(viContent.traitDepth[group] || {}).sort(), Object.keys(values).sort(),
+    'Every detected trait value must have a matching depth profile: ' + group);
+  for (const [value, profile] of Object.entries(viContent.traitDepth[group])) {
+    assert.ok(profile.strength?.trim(), 'Trait strength must be present: ' + group + '.' + value);
+    assert.ok(profile.watchout?.trim(), 'Trait caution must be present: ' + group + '.' + value);
+  }
+}
+assert.equal(Object.values(viContent.traitDepth).reduce((n, group) => n + Object.keys(group).length, 0), 43,
+  'Expected 43 detailed trait profiles');
+
 
 const html = readFileSync(resolve(root, 'index.html'), 'utf8');
 assert.match(html, /locales\/i18n\.js/, 'The localization helper must be loaded by the app');
