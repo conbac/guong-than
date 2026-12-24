@@ -250,6 +250,12 @@
       "nay": "Về vận khí hôm nay, {feature} không thể dự báo may rủi trong ngày. Nét đang thấy được luận theo biểu tượng truyền thống là {meaning}; hãy xem đây là gợi ý giữ sự tỉnh táo trong việc quan trọng.",
       "hau": "Xét về hậu vận, {feature} chỉ là một dấu hiệu tham khảo trong phép luận tổng thể: {meaning}. Không thể dựa vào một bộ phận để phán tuổi già sung túc hay cô quạnh.",
       "chung": "Theo nhân tướng học truyền thống, {feature} được diễn giải qua nét {meaning}. Đây là biểu tượng văn hóa, không phải căn cứ khoa học để kết luận tính cách hay số phận."
+    },
+    "featureIntentTemplates": {
+      "positive": "Xét về {topic}, {feature} được luận theo hướng thuận: {meaning}.",
+      "negative": "Xét về {topic}, dấu hiệu {feature} đang thấy chưa đủ để gọi là tướng xấu. Lời luận truyền thống của nét này là: {meaning}.",
+      "compare": "Mặt thuận của {feature} trong {topic}: {meaning}. Mặt bất lợi không thể kết luận chỉ từ riêng nét này; cần xét sự phối hợp của toàn khuôn mặt.",
+      "meaning": "Trong nhân tướng học truyền thống, {feature} được gắn với {topic}: {meaning}."
     }
   }
 }
