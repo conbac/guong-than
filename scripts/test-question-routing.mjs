@@ -74,4 +74,8 @@ for (const [question, expected] of [
 }
 assert.ok(html.includes('buildFeatureReading(L, feature, f, confidence, topic, question)'), 'Feature reading must receive the original question');
 assert.ok(html.includes('featureIntentTemplates?.[intent]'), 'Feature reading must select a template for the detected question intent');
+assert.ok(html.includes('const depth = activeReadingContent?.traitDepth || {}'), 'Feature reading must load trait-specific depth content');
+assert.ok(html.includes("replaceAll('{strengths}',strengths || meanings)"), 'Intent templates must receive positive trait strengths');
+assert.ok(html.includes("replaceAll('{watchouts}',watchouts || meanings)"), 'Intent templates must receive trait-specific cautions');
+
 console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, and 10 question-intent cases.');
