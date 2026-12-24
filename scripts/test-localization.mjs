@@ -65,3 +65,5 @@ assert.match(html, /function pickVoice\(\)/, 'Speech output must select a matchi
 console.log('Passed bilingual QA: ' + Object.keys(viLocale).length +
   ' interface strings, matching VI/EN content schema, 14 feature groups, 7 face forms, ' +
   '7 combined readings, 6 topic closing groups, 14 lessons, saved-language startup and locale-aware voice.');
+
+// This suite guards the bilingual release contract on every development-branch push.
