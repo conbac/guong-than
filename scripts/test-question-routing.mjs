@@ -78,4 +78,9 @@ assert.ok(html.includes('const depth = activeReadingContent?.traitDepth || {}'),
 assert.ok(html.includes("replaceAll('{strengths}',strengths || meanings)"), 'Intent templates must receive positive trait strengths');
 assert.ok(html.includes("replaceAll('{watchouts}',watchouts || meanings)"), 'Intent templates must receive trait-specific cautions');
 
+
+assert.ok(html.includes('function selectCombinationReading('), 'Combination-reading engine must exist');
+assert.ok(html.includes('confidence[key] ?? 0) >= 0.72'), 'Combined readings must require stronger confidence than single traits');
+assert.ok(html.includes('selectCombinationReading(readings, L, confidence, topic, activeReadingContent)'), 'Both focused and general readings must consult combination profiles');
+
 console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, and 10 question-intent cases.');
