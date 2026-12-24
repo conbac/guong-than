@@ -506,6 +506,25 @@
           ]
         },
         "text": "Cánh mũi đầy và vùng mũi tương đối dài tạo thế phối hợp giữa ý thức tích lũy với cách cân nhắc trước sau. Theo nhân tướng học cổ, đây là nét thuận cho việc xây nền tài chính bền; vẫn cần phân biệt tích lũy với đầu tư hiệu quả."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL",
+          "mouthW"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ],
+          "mouthW": [
+            "wide"
+          ]
+        },
+        "text": "Ba nét cùng hội tụ: cánh mũi đầy gợi ý thức giữ nguồn lực, vùng mũi dài gợi sự cân nhắc, còn miệng rộng gợi khả năng tạo cơ hội qua giao tiếp. Theo lối luận cổ, đây là thế vừa tích lũy vừa biết mở đường bằng năng lực cá nhân; điều cần giữ là quản trị chi tiêu và lời hứa cho tương xứng."
       }
     ],
     "nghiep": [
@@ -539,6 +558,25 @@
           ]
         },
         "text": "Dáng mày mềm hoặc ngang đi cùng khoảng cách mắt thoáng tạo thế cân bằng giữa cách ứng xử và tầm nhìn rộng. Theo lối luận cổ, đây là tổ hợp thuận cho công việc cần phối hợp; cần biến sự linh hoạt thành quyết định rõ ràng."
+      },
+      {
+        "keys": [
+          "browShape",
+          "glabella",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "wide"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Dáng mày hướng lên, ấn đường thoáng và khoảng cách mắt rộng tạo thế kết hợp giữa chí tiến thủ, tầm nhìn và khả năng nhìn nhiều phương án. Đây là tổ hợp thuận với vai trò định hướng hoặc mở lối; mặt trái là dễ ôm nhiều mục tiêu cùng lúc, cần biết chọn một ưu tiên để đi đến cùng."
       }
     ],
     "tinh": [
@@ -571,6 +609,25 @@
           ]
         },
         "text": "Đuôi mắt sắc hơn đi cùng môi thanh tạo nét tương phản giữa sức hút mạnh và cách bộc lộ tình cảm có chừng mực. Tổ hợp này dễ tạo ấn tượng độc lập, khó đoán; muốn gắn bó bền cần nói rõ cảm xúc thay vì chờ đối phương tự hiểu."
+      },
+      {
+        "keys": [
+          "slant",
+          "open",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "open": [
+            "big"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Đuôi mắt mềm, ánh mắt mở và môi đầy tạo một tổng thể biểu cảm ấm áp, dễ bộc lộ thiện ý. Trong lối luận tình duyên, đây là thế dễ tạo cảm giác gần gũi và biết quan tâm; điều cần cân bằng là đừng để sự bao dung biến thành nhường nhịn một chiều."
       }
     ],
     "hau": [
@@ -605,6 +662,46 @@
           ]
         },
         "text": "Ánh mắt mở và khóe môi nâng nhẹ cùng tạo biểu cảm cởi mở, dễ gần. Đây là thế thuận cho giao tiếp và kết nối; tuy vậy, vẻ ngoài vui vẻ không có nghĩa lúc nào ngươi cũng phải chiều lòng người khác."
+      },
+      {
+        "keys": [
+          "open",
+          "browGap",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "Ánh mắt mở, khoảng mày–mắt thoáng và khóe môi nâng nhẹ cùng tạo diện mạo thư thái, thân thiện. Theo cách luận biểu cảm, đây là tổ hợp thuận cho giao tiếp và giữ hòa khí; hãy dành cho mình khoảng nghỉ, không cần lúc nào cũng tỏ ra vui vẻ."
+      }
+    ],
+    "nay": [
+      {
+        "keys": [
+          "smile",
+          "browGap",
+          "spacing"
+        ],
+        "when": {
+          "smile": [
+            "lift"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Khóe môi nhẹ, khoảng mày–mắt thoáng và hai mắt cách nhau rộng tạo tổng thể cởi mở, dễ tiếp nhận điều mới. Khi luận khí sắc trong ngày, đây là thế hợp với gặp gỡ và trao đổi; việc quan trọng vẫn nên được cân nhắc bằng thông tin cụ thể, tránh quyết định chỉ vì hứng khởi."
       }
     ]
   }
