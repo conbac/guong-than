@@ -79,6 +79,31 @@ assert.match(html, /currentSpeechLocale\(\) !== requestedLocale/, 'Late native r
 assert.match(html, /NativeSpeechRecognition\.stop\(\)/, 'Changing locale must stop an active native Android recognition session');
 
 
+
+assert.ok(viContent.combinationProfiles && enContent.combinationProfiles,
+  'Both reading banks must include multi-feature combination profiles');
+assert.deepEqual(Object.keys(viContent.combinationProfiles).sort(), Object.keys(enContent.combinationProfiles).sort(),
+  'VI/EN combination topic groups must match');
+let combinationCount = 0;
+for (const [topic, rules] of Object.entries(viContent.combinationProfiles)) {
+  assert.ok(Array.isArray(rules) && rules.length > 0, 'Combination rules must be a non-empty list: ' + topic);
+  assert.equal(rules.length, enContent.combinationProfiles[topic].length, 'VI/EN combination rule counts must match: ' + topic);
+  rules.forEach((rule, index) => {
+    const english = enContent.combinationProfiles[topic][index];
+    assert.deepEqual(rule.keys, english.keys, 'Combination keys must match VI/EN: ' + topic + '.' + index);
+    assert.deepEqual(Object.keys(rule.when).sort(), rule.keys.slice().sort(), 'Every combination key needs a value condition: ' + topic + '.' + index);
+    assert.ok(rule.keys.length >= 2, 'A combination must contain at least two distinct features');
+    for (const key of rule.keys) {
+      assert.ok(rule.when[key].length > 0, 'Combination value condition cannot be empty');
+      assert.ok(viContent.traits[key], 'Combination must use a known facial feature: ' + key);
+      rule.when[key].forEach(value => assert.ok(viContent.traits[key][value], 'Unknown trait value: ' + key + '.' + value));
+    }
+    assert.ok(rule.text.trim() && english.text.trim(), 'Both language interpretations must be present');
+    combinationCount++;
+  });
+}
+assert.equal(combinationCount, 10, 'Expected 10 curated multi-feature combination rules');
+
 console.log('Passed bilingual QA: ' + Object.keys(viLocale).length +
   ' interface strings, matching VI/EN content schema, 14 feature groups, 7 face forms, ' +
   '7 combined readings, 6 topic closing groups, 14 lessons, saved-language startup and locale-aware voice.');
