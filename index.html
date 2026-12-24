@@ -792,6 +792,22 @@ function detectQuestionIntent(question) {
   return 'general';
 }
 
+
+function selectCombinationReading(readings, L, confidence, topic, bank) {
+  // Kết hợp chỉ những nét đã có mặt trong readings và đạt ngưỡng ổn định cao hơn mức luận đơn.
+  const rules = bank?.combinationProfiles?.[topic] || [];
+  for (const rule of rules) {
+    const ready = rule.keys.every(key =>
+      readings.some(item => item.key === key) &&
+      (confidence[key] ?? 0) >= 0.72 &&
+      Array.isArray(rule.when?.[key]) &&
+      rule.when[key].includes(L[key])
+    );
+    if (ready) return rule.text;
+  }
+  return '';
+}
+
 function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
   // Chỉ dùng các chỉ dấu landmark đã qua kiểm tra độ ổn định; không bù bằng đặc điểm của vùng khác.
   const keys = feature.keys.filter(key => key === 'shape'
@@ -836,6 +852,7 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
     || activeReadingContent?.phrases?.featureTopics?.chung
     || 'Theo lối luận tướng truyền thống, {meaning}.';
   const topicLabel = activeReadingContent?.topics?.[topic] || activeReadingContent?.topics?.chung || topic;
+  const combinationText = selectCombinationReading(readings, L, confidence, topic, activeReadingContent);
   const topicText = (intentTemplate || topicTemplate)
     .replaceAll('{feature}',feature.title)
     .replaceAll('{meaning}',meanings)
@@ -846,6 +863,7 @@ function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
     {text:lead,cls:'trait',focus:readings[0].focus || 'face'},
     {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
   ];
+  if (combinationText) paras.push({text:combinationText,cls:'close',focus:'face'});
   return {paras,topic,name:feature.title,closing:topicText,cardText:paras.map(p=>p.text).join(' ').slice(0,330),speech:paras.map(p=>p.text).join(' '),focused:true};
 }
 function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
@@ -883,10 +901,12 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
       observation:p>=0?line.slice(0,p).replace(/\\s*\\([^)]*\\)\\s*/g,' ').trim():line,
       meaning:p>=0?line.slice(p+2).trim():line};
   }).filter(t=>t.meaning);
+  const combinationText = selectCombinationReading(readings, L, confidence, topic, activeReadingContent);
   const paras=[];
   paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalIntro : 'Để ta nhìn sâu hơn… ánh gương đã hiện ra vài nét đáng chú ý trên khuôn mặt ngươi.',focus:'face'});
   if(readings.length){
     paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacter.replace('{shape}',shapeText).replace('{observations}',readings.map(t=>t.observation.toLowerCase()).join('; ')).replace('{meanings}',readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')) : 'Về căn tính, '+shapeText+' Những nét '+readings.map(t=>t.observation.toLowerCase()).join('; ')+' càng gợi hình ảnh một người '+readings.map(t=>t.meaning.replace(/\.$/,'')).join('; ')+'. Ngươi có sở trường riêng, nhưng cũng dễ vướng vào mặt trái của chính nó.',cls:'trait',focus:readings[0].focus});
+    if (combinationText) paras.push({text:combinationText,cls:'close',focus:'face'});
   ;
   } else {
     paras.push({text:activeReadingContent ? activeReadingContent.phrases.generalCharacterNoTraits.replace('{shape}',shapeText) : 'Dáng mặt '+shapeText+' Ta chưa có đủ nét ổn định để luận sâu từng cung; hãy xem lời này như tấm gương soi lại bản tính và lựa chọn của ngươi.',cls:'trait',focus:'face'});
