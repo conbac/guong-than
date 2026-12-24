@@ -229,10 +229,10 @@
       "chung": "In traditional face-reading folklore, the {feature} is interpreted through the trait {meaning}. This is a cultural symbol, not scientific evidence about personality or destiny."
     },
     "featureIntentTemplates": {
-      "positive": "For {topic}, {feature} is traditionally read as a favorable sign: {meaning}.",
-      "negative": "For {topic}, the visible sign around {feature} is not enough on its own to label it unfavorable. Its traditional reading is: {meaning}.",
-      "compare": "The favorable side of {feature} in {topic}: {meaning}. A downside cannot be established from this feature alone; the whole face must be considered.",
-      "meaning": "In traditional face-reading, {feature} is associated with {topic}: {meaning}."
+      "positive": "For {topic}, the favorable side traditionally associated with {feature} is: {strengths}.",
+      "negative": "For {topic}, the caution traditionally associated with {feature} is: {watchouts}. This is a symbolic limitation, not a fixed flaw in you.",
+      "compare": "For {topic}, the favorable side of {feature} is: {strengths} The point to keep in balance is: {watchouts}.",
+      "meaning": "In traditional face-reading, {feature} is associated with {topic}: {meaning} Its potential strength is {strengths} and the point to watch is {watchouts}."
     }
   },
   "questionPrompts": {
@@ -257,5 +257,207 @@
     "chinJaw": "chin and jawline",
     "forehead": "forehead and facial thirds",
     "faceShape": "face shape"
+  },
+  "traitDepth": {
+    "slant": {
+      "up": [
+        "A lifted outer corner is traditionally associated with initiative in expressing affection and a striking first impression.",
+        "A forceful expression may be read as intense; slow down before reacting in a disagreement."
+      ],
+      "flat": [
+        "A level outer corner is traditionally associated with steadiness and trust built through consistent actions.",
+        "Feelings may be kept too private, making genuine needs harder for others to see."
+      ],
+      "down": [
+        "A gently lowered outer corner is traditionally associated with softness and attentive listening.",
+        "There may be a tendency to yield too much or hold feelings in; clear boundaries matter."
+      ]
+    },
+    "open": {
+      "big": [
+        "A more open eye shape can create an impression of openness and visible engagement.",
+        "Expressions may change quickly or attention may scatter; verify impressions before trusting them."
+      ],
+      "narrow": [
+        "A narrower opening can create an impression of focus, reserve, and careful observation.",
+        "It may appear guarded; showing goodwill deliberately can help collaboration."
+      ],
+      "mid": [
+        "A moderate opening can appear balanced between attentiveness and restraint.",
+        "Eye openness alone cannot establish personality; expression and context matter."
+      ]
+    },
+    "spacing": {
+      "wide": [
+        "Wider spacing is traditionally associated with a broad outlook and room for different perspectives.",
+        "The big picture may take priority over details or boundaries that also need attention."
+      ],
+      "close": [
+        "Closer spacing is traditionally associated with concentration and persistence toward a chosen goal.",
+        "Focus can become rigidity if new evidence is not given room."
+      ],
+      "mid": [
+        "Balanced spacing is traditionally associated with a mix of broad and detailed observation.",
+        "Spacing alone cannot establish composure or character."
+      ]
+    },
+    "browGap": {
+      "high": [
+        "A more open brow-to-eye space can give a relaxed, accessible expression.",
+        "Openness should not replace caution; clear boundaries matter in commitments."
+      ],
+      "close": [
+        "A compact brow-to-eye space can give a focused, serious expression.",
+        "It may look tense or impatient; avoid decisions made under pressure."
+      ],
+      "mid": [
+        "A moderate brow-to-eye space can appear balanced rather than especially tense or open.",
+        "Its meaning depends on the surrounding brow and eye features."
+      ]
+    },
+    "browShape": {
+      "arch": [
+        "An arched brow is traditionally associated with tact and smoothing social interactions.",
+        "Avoiding conflict too often can make important messages unclear."
+      ],
+      "rise": [
+        "A rising brow can create a forceful, determined impression.",
+        "Intensity may be mistaken for impatience or rigidity; distinguish resolve from pressure."
+      ],
+      "flat": [
+        "A flatter brow is traditionally associated with practicality and clarity.",
+        "Strong principles can become inflexibility when circumstances change."
+      ],
+      "down": [
+        "A gently descending brow can create a mild, unassuming impression.",
+        "Others may mistake softness for indecision; state your position when it matters."
+      ]
+    },
+    "browLen": {
+      "long": [
+        "Longer brows are traditionally associated with valuing lasting bonds and continuity.",
+        "Expecting too much from close relationships can strain them; maintain healthy boundaries."
+      ],
+      "short": [
+        "Shorter brows are traditionally associated with self-reliance and handling matters independently.",
+        "Avoid becoming isolated; proactive cooperation can create useful support."
+      ],
+      "mid": [
+        "Moderate brow length is traditionally associated with measured connection rather than dependence or distance.",
+        "Relationship quality cannot be inferred from brow length alone."
+      ]
+    },
+    "glabella": {
+      "wide": [
+        "A more open space between the brows is traditionally associated with openness and considering several options.",
+        "Too many options can scatter effort; prioritize what matters most."
+      ],
+      "narrow": [
+        "A compact space between the brows is traditionally associated with focus and caution.",
+        "Pressure may increase tension or make it harder to change course; deliberately review alternatives."
+      ],
+      "mid": [
+        "A balanced space between the brows is traditionally associated with a mix of focus and flexibility.",
+        "This proportion does not determine destiny and should be read with other features."
+      ]
+    },
+    "thirds": {
+      "U": [
+        "A prominent upper third is traditionally linked with learning, early development, and planning.",
+        "Ideas may outpace execution; turn knowledge into practical skills."
+      ],
+      "M": [
+        "A prominent middle third is traditionally linked with building capability, work, and standing.",
+        "Achievement can take too much space; protect balance beyond work."
+      ],
+      "L": [
+        "A prominent lower third is traditionally linked with endurance, responsibility, and long-term foundations.",
+        "Stability can become resistance to change; stay adaptable."
+      ],
+      "B": [
+        "Balanced facial thirds are traditionally treated as a symbol of development across life stages.",
+        "Balanced proportions do not guarantee an easy path; choices and circumstances still matter."
+      ]
+    },
+    "noseW": {
+      "wide": [
+        "Fuller nostril wings are traditionally associated with preserving resources and valuing accumulation.",
+        "Saving is not the same as investing well; excessive caution can also miss suitable opportunities."
+      ],
+      "slim": [
+        "Slimmer nostril wings are traditionally associated with lean management and thoughtful spending.",
+        "Avoid excessive frugality or inadequate preparation for unexpected costs."
+      ],
+      "mid": [
+        "Balanced nostril wings are traditionally associated with moderation between earning and spending.",
+        "Wealth cannot be inferred from nose shape; real financial habits matter."
+      ]
+    },
+    "noseL": {
+      "long": [
+        "A relatively long frontal-view nose is traditionally associated with deliberation and principles.",
+        "Overthinking or attachment to an old plan can delay adjustment when facts change."
+      ],
+      "short": [
+        "A relatively short frontal-view nose is traditionally associated with flexibility and quick adaptation.",
+        "Check long-term consequences rather than choosing only for immediate convenience."
+      ],
+      "mid": [
+        "A moderate frontal-view nose length is traditionally associated with measured judgment.",
+        "Camera angle affects this ratio; it cannot establish decision-making ability."
+      ]
+    },
+    "mouthW": {
+      "wide": [
+        "A wider mouth is traditionally associated with communication, connection, and presenting ideas.",
+        "Speaking too quickly or overpromising can weaken trust; let actions support words."
+      ],
+      "small": [
+        "A smaller mouth is traditionally associated with reserve and measured speech.",
+        "Excessive reserve can hide your needs or make opportunities harder to notice."
+      ],
+      "mid": [
+        "Balanced mouth width is traditionally associated with measured communication.",
+        "Communication skill cannot be judged by mouth width alone."
+      ]
+    },
+    "lip": {
+      "full": [
+        "Fuller lips are traditionally associated with warmth, generosity, and open affection.",
+        "Giving too much or expecting equal returns can strain relationships; keep healthy boundaries."
+      ],
+      "thin": [
+        "Slimmer lips are traditionally associated with restraint, clarity, and personal boundaries.",
+        "Affection may be less visible than it feels; communicate care clearly."
+      ],
+      "mid": [
+        "Balanced lips are traditionally associated with emotional warmth guided by judgment.",
+        "Lip shape cannot reveal emotional depth; behavior is a better guide."
+      ]
+    },
+    "smile": {
+      "lift": [
+        "Slightly lifted mouth corners create a friendly, approachable impression.",
+        "A smile does not mean everything is fine; do not hide your feelings just to please others."
+      ],
+      "flat": [
+        "A level mouth line can create a composed, serious impression.",
+        "Others may mistake composure for coldness; eyes and words can communicate goodwill."
+      ]
+    },
+    "jaw": {
+      "square": [
+        "A squarer lower face is traditionally associated with persistence, responsibility, and valuing foundations.",
+        "Persistence can become stubbornness if you refuse to adjust when needed."
+      ],
+      "taper": [
+        "A tapered lower face is traditionally associated with sensitivity and attention to detail.",
+        "Long pressure may feel destabilizing; build steady routines and support."
+      ],
+      "soft": [
+        "A softly rounded lower face is traditionally associated with harmony and adaptability.",
+        "Avoid agreeing just to keep peace; retain your view when opinions differ."
+      ]
+    }
   }
 }
