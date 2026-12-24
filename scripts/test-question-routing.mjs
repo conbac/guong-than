@@ -89,10 +89,12 @@ assert.ok(combinationStart >= 0 && combinationEnd > combinationStart, 'Combinati
 const combinationSandbox = {};
 runInNewContext(html.slice(combinationStart, combinationEnd) + '\nglobalThis.selectCombinationReading = selectCombinationReading;', combinationSandbox);
 const selectCombination = combinationSandbox.selectCombinationReading;
-const wealthRule = { keys:['noseW','glabella'], when:{noseW:['wide'],glabella:['wide']}, text:'wealth synergy' };
-const wealthBank = { combinationProfiles:{ tai:[wealthRule] } };
-assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.8}, 'tai', wealthBank), 'wealth synergy', 'A matching high-confidence pair should activate');
-assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.71}, 'tai', wealthBank), '', 'Low confidence must prevent combination inference');
+const wealthPair = { keys:['noseW','glabella'], when:{noseW:['wide'],glabella:['wide']}, text:'wealth pair' };
+const wealthTriad = { keys:['noseW','noseL','mouthW'], when:{noseW:['wide'],noseL:['long'],mouthW:['wide']}, text:'wealth triad' };
+const wealthBank = { combinationProfiles:{ tai:[wealthPair,wealthTriad] } };
+assert.equal(selectCombination([{key:'noseW'},{key:'noseL'},{key:'mouthW'}], {noseW:'wide',noseL:'long',mouthW:'wide'}, {noseW:0.9,noseL:0.8,mouthW:0.85}, 'tai', wealthBank), 'wealth triad', 'A matching three-feature reading should outrank a pair');
+assert.equal(selectCombination([{key:'noseW'},{key:'noseL'},{key:'mouthW'}], {noseW:'wide',noseL:'long',mouthW:'wide'}, {noseW:0.9,noseL:0.71,mouthW:0.85}, 'tai', wealthBank), '', 'A low-confidence triad must not be inferred from partial evidence');
+assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.8}, 'tai', wealthBank), 'wealth pair', 'A valid pair remains available when the third feature is absent');
 assert.equal(selectCombination([{key:'noseW'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tai', wealthBank), '', 'A missing feature must prevent combination inference');
 assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tinh', wealthBank), '', 'A different topic must not reuse the profile');
 
