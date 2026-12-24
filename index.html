@@ -1125,17 +1125,37 @@ function pickVoice() {
 }
 function speak(text) {
   if (!soundOn || !text) return false;
+  lastSpokenText = text;
+  const locale = currentSpeechLocale();
+
+  // Android APK: ưu tiên native TextToSpeech bridge đã đăng ký trong MainActivity.
+  // Không phụ thuộc danh sách voice của WebView.
+  if (window.MIRRORA_TTS && typeof window.MIRRORA_TTS.speak === 'function') {
+    try {
+      if ('speechSynthesis' in window) speechSynthesis.cancel();
+      window.MIRRORA_TTS.speak(text, locale, 0.88, 0.80);
+      const nativeStatus = window.MIRRORA_TTS.status?.() || 'initializing';
+      if (nativeStatus !== 'ready') {
+        console.warn('MIRRORA native TTS status:', nativeStatus);
+        setHint(locale === 'en-US'
+          ? '🔈 Android voice is initializing or unavailable: ' + nativeStatus
+          : '🔈 Giọng đọc Android đang khởi tạo hoặc chưa sẵn sàng: ' + nativeStatus);
+      }
+      return true;
+    } catch (error) {
+      console.warn('Native Android TTS failed; trying browser speech:', error);
+    }
+  }
+
   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
-    setHint(tr('camera.speechUnavailable', currentSpeechLocale() === 'en-US'
+    setHint(tr('camera.speechUnavailable', locale === 'en-US'
       ? '🔈 Speech playback is not supported on this device. The reading will remain visible as text.'
       : '🔈 Thiết bị chưa hỗ trợ phát giọng đọc. Gương vẫn hiển thị lời phán bằng chữ.'));
     return false;
   }
-  lastSpokenText = text;
   try {
     speechSynthesis.cancel();
     speechSynthesis.resume();
-    const locale = currentSpeechLocale();
     const voice = pickVoice();
     if (!voice) {
       setHint(tr('camera.speechUnavailable', locale === 'en-US'
@@ -1164,7 +1184,7 @@ function speak(text) {
     return true;
   } catch (error) {
     console.warn('Unable to start speech playback:', error);
-    setHint(tr('camera.speechError', currentSpeechLocale() === 'en-US'
+    setHint(tr('camera.speechError', locale === 'en-US'
       ? '🔈 The English voice encountered a playback error. Please try reloading the page.'
       : '🔈 Giọng tiếng Việt gặp lỗi khi phát. Hãy thử tải lại trang.'));
     return false;
@@ -1196,7 +1216,7 @@ window.addEventListener('mirrora:localechange', () => {
 $('#sound').onclick = () => {
   soundOn = !soundOn;
   $('#sound').textContent = soundOn ? '🔊' : '🔇';
-  if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
+  if (!soundOn) { if ('speechSynthesis' in window) speechSynthesis.cancel(); if (window.MIRRORA_TTS) window.MIRRORA_TTS.stop(); }
   else if (soundOn && lastSpokenText) speak(lastSpokenText);
 };
 $('#replayBtn').onclick = () => { if (lastSpokenText) speak(lastSpokenText); };
