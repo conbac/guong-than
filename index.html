@@ -1086,6 +1086,10 @@ if ('speechSynthesis' in window) {
 // kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
 window.addEventListener('mirrora:localechange', () => {
   if ('speechSynthesis' in window) speechSynthesis.cancel();
+  // Stop native Android ASR too; its pending result must never cross locale boundaries.
+  if (nativeRecognitionActive && NativeSpeechRecognition) {
+    NativeSpeechRecognition.stop().catch(error => console.warn('Could not stop native speech after locale change:', error));
+  }
   if (activeRecognition) {
     try { activeRecognition.abort(); } catch (_) {}
     activeRecognition = null;
@@ -1468,6 +1472,7 @@ const isNativeAndroid = !!(window.Capacitor &&
   window.Capacitor.isNativePlatform() &&
   window.Capacitor.getPlatform() === 'android');
 let NativeSpeechRecognition = null;
+let nativeRecognitionActive = false;
 if (isNativeAndroid) {
   try {
     const speechModule = await import('@capacitor-community/speech-recognition');
@@ -1498,19 +1503,23 @@ async function startNativeSpeech() {
       permission = await plugin.requestPermissions();
     }
     if (permission.speechRecognition !== 'granted') throw new Error('Microphone permission was not granted.');
-    setHint(currentSpeechLocale() === 'en-US' ? '🎤 Listening…' : '🎤 Gương đang nghe…');
+    const requestedLocale = currentSpeechLocale();
+    setHint(requestedLocale === 'en-US' ? '🎤 Listening…' : '🎤 Gương đang nghe…');
+    nativeRecognitionActive = true;
     const result = await plugin.start({
-      language: currentSpeechLocale(),
+      language: requestedLocale,
       maxResults: 1,
       partialResults: false,
       popup: false
     });
+    // Ignore a late result if the user changed language while Android was listening.
+    if (currentSpeechLocale() !== requestedLocale) return;
     const transcript = (result.matches || []).find(value => value && value.trim());
     if (transcript) {
       qIn.value = transcript.trim();
       ask(qIn.value);
     } else {
-      setHint(currentSpeechLocale() === 'en-US'
+      setHint(requestedLocale === 'en-US'
         ? '🎤 No speech was recognized. Please try again.'
         : '🎤 Gương chưa nghe rõ. Ngươi hãy thử nói lại.');
     }
@@ -1520,6 +1529,7 @@ async function startNativeSpeech() {
       ? '🎤 Could not start speech recognition. Check microphone permission and the Android speech service.'
       : '🎤 Không thể khởi động nhận diện giọng nói. Hãy kiểm tra quyền micro và dịch vụ nhận diện giọng nói Android.');
   } finally {
+    nativeRecognitionActive = false;
     micButton.classList.remove('on');
   }
 }
