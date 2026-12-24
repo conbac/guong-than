@@ -227,6 +227,12 @@
       "nay": "For today, the {feature} cannot forecast the day's luck. In traditional symbolic reading, the visible trait is {meaning}; take it as a prompt to choose one practical priority and stay clear-headed.",
       "hau": "For later life, the {feature} is traditionally considered in relation to foundations and long-term stability: {meaning}. A meaningful reading considers the whole face; one feature cannot predict a prosperous or lonely old age.",
       "chung": "In traditional face-reading folklore, the {feature} is interpreted through the trait {meaning}. This is a cultural symbol, not scientific evidence about personality or destiny."
+    },
+    "featureIntentTemplates": {
+      "positive": "For {topic}, {feature} is traditionally read as a favorable sign: {meaning}.",
+      "negative": "For {topic}, the visible sign around {feature} is not enough on its own to label it unfavorable. Its traditional reading is: {meaning}.",
+      "compare": "The favorable side of {feature} in {topic}: {meaning}. A downside cannot be established from this feature alone; the whole face must be considered.",
+      "meaning": "In traditional face-reading, {feature} is associated with {topic}: {meaning}."
     }
   },
   "questionPrompts": {
