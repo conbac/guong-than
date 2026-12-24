@@ -61,6 +61,11 @@ assert.match(html, /i18n\.getSavedLocale\(\)/, 'The saved language must be resto
 assert.match(html, /content\/['"] \+ selectedLocale \+ ['"]\.json/, 'The selected language must load its own reading bank');
 assert.match(html, /function currentSpeechLocale\(\)/, 'Speech output must follow the selected language');
 assert.match(html, /function pickVoice\(\)/, 'Speech output must select a matching-language voice');
+assert.match(html, /let nativeRecognitionActive = false/, 'Native Android recognition activity must be tracked');
+assert.match(html, /const requestedLocale = currentSpeechLocale\(\)/, 'Native recognition must capture its requested locale');
+assert.match(html, /currentSpeechLocale\(\) !== requestedLocale/, 'Late native results must be ignored after a locale switch');
+assert.match(html, /NativeSpeechRecognition\.stop\(\)/, 'Changing locale must stop an active native Android recognition session');
+
 
 console.log('Passed bilingual QA: ' + Object.keys(viLocale).length +
   ' interface strings, matching VI/EN content schema, 14 feature groups, 7 face forms, ' +
