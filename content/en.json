@@ -232,7 +232,8 @@
       "positive": "For {topic}, the favorable side traditionally associated with {feature} is: {strengths}.",
       "negative": "For {topic}, the caution traditionally associated with {feature} is: {watchouts}. This is a symbolic limitation, not a fixed flaw in you.",
       "compare": "For {topic}, the favorable side of {feature} is: {strengths} The point to keep in balance is: {watchouts}.",
-      "meaning": "In traditional face-reading, {feature} is associated with {topic}: {meaning} Its potential strength is {strengths} and the point to watch is {watchouts}."
+      "meaning": "In traditional face-reading, {feature} is associated with {topic}: {meaning} Its potential strength is {strengths} and the point to watch is {watchouts}.",
+      "detail": "A closer reading of {feature} for {topic} has three layers: its traditional meaning is {meaning}; the strength to develop is {strengths}; the tendency to keep in balance is {watchouts}."
     }
   },
   "questionPrompts": {
