@@ -459,5 +459,153 @@
         "watchout": "Avoid agreeing just to keep peace; retain your view when opinions differ."
       }
     }
+  },
+  "combinationProfiles": {
+    "tai": [
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "glabella": [
+            "wide"
+          ]
+        },
+        "text": "These features reinforce one another: fuller nostril wings are traditionally linked with resource retention, while an open glabella suggests a broad outlook. The pairing favors both building reserves and noticing options; the caution is to stay selective rather than spread resources too thin."
+      },
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "slim"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Both features lean toward caution: slimmer nostril wings suggest careful spending, while a compact glabella is associated with focus and deliberation. This pairing favors protecting what you have over rapid expansion; excessive caution, however, can mean missing worthwhile opportunities."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ]
+        },
+        "text": "Fuller nostril wings paired with a relatively long nose create a traditional reading of resource awareness combined with deliberation. The folklore favors building a steady financial base; remember that saving and investing well are not the same thing."
+      }
+    ],
+    "nghiep": [
+      {
+        "keys": [
+          "browShape",
+          "glabella"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Upward-angled brows paired with a compact glabella create a traditional impression of decisiveness and concentration. This pairing favors persistence toward a goal; its shadow can be tension or rigidity when challenged."
+      },
+      {
+        "keys": [
+          "browShape",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "arch",
+            "flat"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Arched or straight brows paired with wider eye spacing suggest a balance of social tact and broad perspective. In traditional reading, this can suit collaborative work; flexibility still needs to lead to clear decisions."
+      }
+    ],
+    "tinh": [
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Softly lowered eye corners paired with fuller lips create a consistent impression of gentleness and warmth. In a relationship reading, this pairing can feel welcoming; the caution is to give generously without losing personal boundaries."
+      },
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "up"
+          ],
+          "lip": [
+            "thin"
+          ]
+        },
+        "text": "More lifted eye corners paired with slimmer lips create a contrast between a striking presence and restrained emotional expression. This can read as independent or hard to read; lasting closeness benefits from expressing feelings instead of expecting others to guess."
+      }
+    ],
+    "hau": [
+      {
+        "keys": [
+          "thirds",
+          "jaw"
+        ],
+        "when": {
+          "thirds": [
+            "L"
+          ],
+          "jaw": [
+            "square"
+          ]
+        },
+        "text": "A prominent lower third paired with a squarer jaw reinforces the traditional themes of foundations and endurance. This pairing is read as suited to long-term building and responsibility; avoid letting persistence turn into resistance to change."
+      }
+    ],
+    "binh": [
+      {
+        "keys": [
+          "open",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "More open eyes paired with slightly lifted mouth corners create an approachable, open expression. This can support social connection; a pleasant appearance does not mean you must always please others."
+      }
+    ]
   }
 }
