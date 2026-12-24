@@ -83,4 +83,17 @@ assert.ok(html.includes('function selectCombinationReading('), 'Combination-read
 assert.ok(html.includes('confidence[key] ?? 0) >= 0.72'), 'Combined readings must require stronger confidence than single traits');
 assert.ok(html.includes('selectCombinationReading(readings, L, confidence, topic, activeReadingContent)'), 'Both focused and general readings must consult combination profiles');
 
+const combinationStart = html.indexOf('function selectCombinationReading(');
+const combinationEnd = html.indexOf('function buildFeatureReading(', combinationStart);
+assert.ok(combinationStart >= 0 && combinationEnd > combinationStart, 'Combination selector must be independently testable');
+const combinationSandbox = {};
+runInNewContext(html.slice(combinationStart, combinationEnd) + '\\nglobalThis.selectCombinationReading = selectCombinationReading;', combinationSandbox);
+const selectCombination = combinationSandbox.selectCombinationReading;
+const wealthRule = { keys:['noseW','glabella'], when:{noseW:['wide'],glabella:['wide']}, text:'wealth synergy' };
+const wealthBank = { combinationProfiles:{ tai:[wealthRule] } };
+assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.8}, 'tai', wealthBank), 'wealth synergy', 'A matching high-confidence pair should activate');
+assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.71}, 'tai', wealthBank), '', 'Low confidence must prevent combination inference');
+assert.equal(selectCombination([{key:'noseW'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tai', wealthBank), '', 'A missing feature must prevent combination inference');
+assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tinh', wealthBank), '', 'A different topic must not reuse the profile');
+
 console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, and 10 question-intent cases.');
