@@ -15,11 +15,12 @@ assert.ok(normStart >= 0 && normEnd > normStart, 'Question normalizer must exist
 assert.ok(featureStart >= 0 && featureEnd > featureStart, 'Feature routing block must exist');
 
 const source = html.slice(normStart, featureEnd)
-  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion; globalThis.detectTopic = detectTopic;';
+  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion; globalThis.detectTopic = detectTopic; globalThis.detectQuestionIntent = detectQuestionIntent;';
 const sandbox = {};
 runInNewContext(source, sandbox);
 const detect = sandbox.detectFeatureQuestion;
 const detectTopic = sandbox.detectTopic;
+const detectIntent = sandbox.detectQuestionIntent;
 
 const cases = [
   ['Đôi mắt của ta nói lên điều gì về tình duyên?', 'eye'],
@@ -56,4 +57,21 @@ for (const [question, expectedTopic] of [
   assert.deepEqual(Array.from(result.focusKeys), [], question + ' must not invent a facial feature');
 }
 assert.equal(detectTopic('Mắt của ta nói gì về tình duyên?').focusKeys.length, 3);
-console.log('Passed ' + cases.length + ' feature routing cases and 5 topic/focus separation checks.');
+
+for (const [question, expected] of [
+  ['Mắt của ta có tốt về tình duyên không?', 'positive'],
+  ['Cánh mũi của ta có xấu về tài lộc không?', 'negative'],
+  ['Đuôi mắt có ưu nhược điểm gì?', 'compare'],
+  ['Mũi của ta được và mất thế nào?', 'compare'],
+  ['What are the strengths and weaknesses of my eyes?', 'compare'],
+  ['Is my nose a good sign for wealth?', 'positive'],
+  ['Is this feature harmful?', 'negative'],
+  ['What do my eyebrows say about my career?', 'meaning'],
+  ['Hãy luận giải đôi môi của ta.', 'meaning'],
+  ['Tell me about my chin.', 'meaning']
+]) {
+  assert.equal(detectIntent(question), expected, question + ' should detect intent ' + expected);
+}
+assert.ok(html.includes('buildFeatureReading(L, feature, f, confidence, topic, question)'), 'Feature reading must receive the original question');
+assert.ok(html.includes('featureIntentTemplates?.[intent]'), 'Feature reading must select a template for the detected question intent');
+console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, and 10 question-intent cases.');
