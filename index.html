@@ -793,6 +793,43 @@ function detectQuestionIntent(question) {
 }
 
 
+function resolveQuestionContext(question, previous = null) {
+  const raw = String(question || '').trim();
+  const normalized = norm(raw);
+  const followUp = /^(con|vay|the|the con|con ve|vay con|con nhu|and|what about|how about|then|also)\\b/.test(normalized)
+    || /\\b(con nua|con dieu gi|con diem|con phan|what else|and what|how about)\\b/.test(normalized);
+  const currentFeature = detectFeatureQuestion(raw);
+  const currentTopic = detectTopic(raw).topic;
+  if (!previous || !followUp) {
+    return {
+      question: raw,
+      topic: currentTopic,
+      featureId: currentFeature?.id || null,
+      featurePhrase: currentFeature?.title || '',
+      isFollowUp: false
+    };
+  }
+
+  const inheritedFeature = currentFeature || (previous.featureId
+    ? FEATURE_QUESTIONS.find(item => item.id === previous.featureId)
+    : null);
+  const topic = currentTopic !== 'chung' ? currentTopic : (previous.topic || 'chung');
+  const topicPhrases = {
+    tinh: 'tình duyên', nghiep: 'sự nghiệp', tai: 'tài lộc',
+    binh: 'bình an', nay: 'hôm nay', hau: 'hậu vận'
+  };
+  const featurePhrase = inheritedFeature?.title || '';
+  const contextPrefix = [featurePhrase, topicPhrases[topic] || ''].filter(Boolean).join(' về ');
+  return {
+    question: contextPrefix ? contextPrefix + ': ' + raw : raw,
+    topic,
+    featureId: inheritedFeature?.id || null,
+    featurePhrase,
+    isFollowUp: true
+  };
+}
+
+
 function selectCombinationReading(readings, L, confidence, topic, bank) {
   // Chỉ phối hợp những nét thực sự có trong lần đọc và đều đạt ngưỡng tin cậy cao.
   // Nếu nhiều hồ sơ cùng khớp, ưu tiên tổ hợp có nhiều nét hơn; không ghép máy móc.
@@ -1475,6 +1512,8 @@ function takeSnapshot() {
   return c;
 }
 
+let lastQuestionContext = null;
+
 async function ask(raw) {
   const q = (raw || '').trim();
   if (state === 'boot' || state === 'thinking' || state === 'error') return;
@@ -1484,7 +1523,8 @@ async function ask(raw) {
   }
   qIn.value = ''; qIn.blur();
   actions.classList.remove('show');
-  const det = detectTopic(q);
+  const resolvedQuestion = resolveQuestionContext(q, lastQuestionContext);
+  const det = detectTopic(resolvedQuestion.question);
   if (det.flag === 'crisis') {
     state = 'answered';
     const m = 'Ta thấy trong lời ngươi có một nỗi nặng lòng. Chuyện này quan trọng hơn mọi lời xem tướng. Hãy nói ngay với một người ngươi tin — bạn bè hay người thân. Nếu ngươi thấy mình đang không an toàn, hãy gọi 115 hoặc đến cơ sở y tế gần nhất. Ngươi không phải một mình.';
@@ -1506,7 +1546,12 @@ async function ask(raw) {
 
   const med = median(buf);
   window.__gtSamples = buf.slice(-24);
-  const reading = buildReading(classify(med), det.topic, todayStr(), med, nextSalt(), det, q);
+  const reading = buildReading(classify(med), resolvedQuestion.topic || det.topic, todayStr(), med, nextSalt(), det, resolvedQuestion.question);
+  lastQuestionContext = {
+    featureId: resolvedQuestion.featureId,
+    featurePhrase: resolvedQuestion.featurePhrase,
+    topic: resolvedQuestion.topic || det.topic
+  };
   lastReading = reading;
   activeReadingParas = reading.paras;
   readingProgress = 0;
