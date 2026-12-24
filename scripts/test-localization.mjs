@@ -1,0 +1,67 @@
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { dirname } from 'node:path';
+
+const root = resolve(dirname(fileURLToPath(import.meta.url)), '..');
+const readJson = path => JSON.parse(readFileSync(resolve(root, path), 'utf8'));
+
+function compareShape(left, right, path = '$') {
+  assert.equal(Array.isArray(left), Array.isArray(right), path + ': array/object mismatch');
+  if (Array.isArray(left)) {
+    assert.equal(left.length, right.length, path + ': translated arrays must keep matching record counts');
+    left.forEach((value, index) => compareShape(value, right[index], path + '[' + index + ']'));
+    return;
+  }
+  if (left && typeof left === 'object') {
+    assert.deepEqual(
+      Object.keys(left).sort(),
+      Object.keys(right || {}).sort(),
+      path + ': VI/EN keys must match'
+    );
+    for (const key of Object.keys(left)) compareShape(left[key], right[key], path + '.' + key);
+    return;
+  }
+  assert.equal(typeof left, typeof right, path + ': value types must match');
+  if (typeof left === 'string') {
+    assert.ok(left.trim().length > 0, path + ': translation must not be empty');
+    assert.ok(right.trim().length > 0, path + ': English/Vietnamese counterpart must not be empty');
+  }
+}
+
+const viLocale = readJson('locales/vi.json');
+const enLocale = readJson('locales/en.json');
+const viContent = readJson('content/vi.json');
+const enContent = readJson('content/en.json');
+
+assert.deepEqual(Object.keys(viLocale).sort(), Object.keys(enLocale).sort(),
+  'Vietnamese and English interface dictionaries must have identical keys');
+for (const [key, value] of Object.entries(viLocale)) {
+  assert.equal(typeof value, 'string', 'VI locale value must be text: ' + key);
+  assert.ok(value.trim(), 'VI locale value must not be empty: ' + key);
+  assert.equal(typeof enLocale[key], 'string', 'EN locale value must be text: ' + key);
+  assert.ok(enLocale[key].trim(), 'EN locale value must not be empty: ' + key);
+}
+
+assert.equal(viContent.locale, 'vi');
+assert.equal(enContent.locale, 'en');
+compareShape(viContent, enContent, 'content');
+assert.equal(Object.keys(viContent.traits).length, 14, 'Expected 14 shared facial-feature trait groups');
+assert.equal(viContent.open && Object.keys(viContent.open).length, 7, 'Expected 7 Five-Form face descriptions');
+assert.equal(viContent.combos.length, 7, 'Expected 7 combined-feature readings');
+assert.equal(Object.keys(viContent.close).length, 5, 'Expected 5 topic closing groups');
+assert.equal(viContent.lessons.length, 14, 'Expected 14 short lessons');
+assert.ok(viContent.phrases.featureTopics && enContent.phrases.featureTopics,
+  'Both reading banks must include feature-topic interpretations');
+
+const html = readFileSync(resolve(root, 'index.html'), 'utf8');
+assert.match(html, /locales\/i18n\.js/, 'The localization helper must be loaded by the app');
+assert.match(html, /i18n\.getSavedLocale\(\)/, 'The saved language must be restored at startup');
+assert.match(html, /content\/['"] \+ selectedLocale \+ ['"]\.json/, 'The selected language must load its own reading bank');
+assert.match(html, /function currentSpeechLocale\(\)/, 'Speech output must follow the selected language');
+assert.match(html, /function pickVoice\(\)/, 'Speech output must select a matching-language voice');
+
+console.log('Passed bilingual QA: ' + Object.keys(viLocale).length +
+  ' interface strings, matching VI/EN content schema, 14 feature groups, 7 face forms, ' +
+  '7 combined readings, 5 topic closings, 14 lessons, saved-language startup and locale-aware voice.');
