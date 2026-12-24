@@ -778,11 +778,11 @@ function detectQuestionIntent(question) {
     'good or bad','good and bad','benefits and drawbacks'
   ])) return 'compare';
   if (matches([
-    'có xấu không','xấu không','bất lợi không','điểm yếu','mặt xấu','có hại không',
+    'có xấu không','xấu không','xấu về','có xấu về','bất lợi không','điểm yếu','mặt xấu','có hại không',
     'bad','unfavorable','negative','weakness','harmful'
   ])) return 'negative';
   if (matches([
-    'có tốt không','tốt không','có lợi không','thuận lợi không','điểm mạnh',
+    'có tốt không','tốt không','tốt về','có tốt về','có lợi không','thuận lợi không','điểm mạnh',
     'mặt tốt','tướng tốt','good','favorable','positive','beneficial','strength'
   ])) return 'positive';
   if (matches([
