@@ -15,12 +15,14 @@ assert.ok(normStart >= 0 && normEnd > normStart, 'Question normalizer must exist
 assert.ok(featureStart >= 0 && featureEnd > featureStart, 'Feature routing block must exist');
 
 const source = html.slice(normStart, featureEnd)
-  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion; globalThis.detectTopic = detectTopic; globalThis.detectQuestionIntent = detectQuestionIntent;';
+  + '\nglobalThis.detectFeatureQuestion = detectFeatureQuestion; globalThis.detectTopic = detectTopic; globalThis.detectQuestionIntent = detectQuestionIntent; globalThis.resolveQuestionContext = resolveQuestionContext;';
 const sandbox = {};
 runInNewContext(source, sandbox);
 const detect = sandbox.detectFeatureQuestion;
 const detectTopic = sandbox.detectTopic;
 const detectIntent = sandbox.detectQuestionIntent;
+const resolveContext = sandbox.resolveQuestionContext;
+
 
 const cases = [
   ['Đôi mắt của ta nói lên điều gì về tình duyên?', 'eye'],
@@ -79,6 +81,35 @@ assert.ok(html.includes("replaceAll('{strengths}',strengths || meanings)"), 'Int
 assert.ok(html.includes("replaceAll('{watchouts}',watchouts || meanings)"), 'Intent templates must receive trait-specific cautions');
 
 
+
+// Follow-up questions inherit only the immediately relevant feature/topic when the
+// wording signals continuation; a new standalone question starts a fresh context.
+const prior = { featureId:'eye', featurePhrase:'đôi mắt', topic:'tinh' };
+const followWeakness = resolveContext('Còn điểm yếu?', prior);
+assert.equal(followWeakness.isFollowUp, true);
+assert.equal(followWeakness.topic, 'tinh');
+assert.equal(detect(followWeakness.question)?.id, 'eye');
+assert.equal(detectIntent(followWeakness.question), 'negative');
+
+const followCareer = resolveContext('Còn công việc thì sao?', prior);
+assert.equal(followCareer.topic, 'nghiep');
+assert.equal(detect(followCareer.question)?.id, 'eye',
+  'A new topic in a follow-up should retain the last facial feature');
+
+const followNewFeature = resolveContext('Còn đôi môi?', prior);
+assert.equal(followNewFeature.topic, 'tinh',
+  'A new feature in a follow-up should retain the last topic');
+assert.equal(detect(followNewFeature.question)?.id, 'lips');
+
+const freshQuestion = resolveContext('Cánh mũi của ta thế nào?', prior);
+assert.equal(freshQuestion.isFollowUp, false,
+  'A complete standalone question must not inherit stale context');
+assert.equal(detect(freshQuestion.question)?.id, 'noseWing');
+
+const englishFollowUp = resolveContext('What about the career?', prior);
+assert.equal(englishFollowUp.topic, 'nghiep');
+assert.equal(detect(englishFollowUp.question)?.id, 'eye');
+
 assert.ok(html.includes('function selectCombinationReading('), 'Combination-reading engine must exist');
 assert.ok(html.includes('confidence[key] ?? 0) >= 0.72'), 'Combined readings must require stronger confidence than single traits');
 assert.ok(html.includes('selectCombinationReading(readings, L, confidence, topic, activeReadingContent)'), 'Both focused and general readings must consult combination profiles');
@@ -98,4 +129,4 @@ assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',g
 assert.equal(selectCombination([{key:'noseW'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tai', wealthBank), '', 'A missing feature must prevent combination inference');
 assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tinh', wealthBank), '', 'A different topic must not reuse the profile');
 
-console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, and 10 question-intent cases.');
+console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, 10 question-intent cases, and 5 contextual follow-up checks.');
