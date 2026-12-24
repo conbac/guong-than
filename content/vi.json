@@ -260,204 +260,204 @@
   },
   "traitDepth": {
     "slant": {
-      "up": [
-        "Chủ động thể hiện tình cảm, tạo ấn tượng mạnh và dễ dẫn nhịp giao tiếp.",
-        "Dễ bị hiểu là sắc sảo hoặc áp đảo; trong bất đồng nên hạ nhịp trước khi phản ứng."
-      ],
-      "flat": [
-        "Tạo cảm giác điềm đạm, nhất quán; hợp cách xây dựng niềm tin bằng hành động đều đặn.",
-        "Có thể giữ cảm xúc quá kín, khiến người khác khó nhận ra mong muốn thật."
-      ],
-      "down": [
-        "Gợi vẻ mềm mỏng, biết lắng nghe và để ý cảm xúc người bên cạnh.",
-        "Dễ nhường phần mình hoặc ôm cảm xúc lâu; cần nói rõ giới hạn và nhu cầu."
-      ]
+      "up": {
+        "strength": "Chủ động thể hiện tình cảm, tạo ấn tượng mạnh và dễ dẫn nhịp giao tiếp.",
+        "watchout": "Dễ bị hiểu là sắc sảo hoặc áp đảo; trong bất đồng nên hạ nhịp trước khi phản ứng."
+      },
+      "flat": {
+        "strength": "Tạo cảm giác điềm đạm, nhất quán; hợp cách xây dựng niềm tin bằng hành động đều đặn.",
+        "watchout": "Có thể giữ cảm xúc quá kín, khiến người khác khó nhận ra mong muốn thật."
+      },
+      "down": {
+        "strength": "Gợi vẻ mềm mỏng, biết lắng nghe và để ý cảm xúc người bên cạnh.",
+        "watchout": "Dễ nhường phần mình hoặc ôm cảm xúc lâu; cần nói rõ giới hạn và nhu cầu."
+      }
     },
     "open": {
-      "big": [
-        "Ánh nhìn mở, dễ biểu lộ sự quan tâm và tạo cảm giác cởi mở khi giao tiếp.",
-        "Dễ để cảm xúc lộ nhanh hoặc bị phân tán bởi nhiều tín hiệu; cần kiểm chứng trước khi tin."
-      ],
-      "narrow": [
-        "Ánh nhìn tập trung, kín đáo; hợp quan sát kỹ và cân nhắc trước khi bộc lộ.",
-        "Có thể tạo vẻ dè dặt hoặc khó gần; nên chủ động thể hiện thiện chí khi cần hợp tác."
-      ],
-      "mid": [
-        "Độ mở vừa phải, tạo ấn tượng cân bằng giữa chú ý và tiết chế.",
-        "Không nên suy diễn tính cách chỉ từ độ mở mắt; cần xét biểu cảm và hoàn cảnh."
-      ]
+      "big": {
+        "strength": "Ánh nhìn mở, dễ biểu lộ sự quan tâm và tạo cảm giác cởi mở khi giao tiếp.",
+        "watchout": "Dễ để cảm xúc lộ nhanh hoặc bị phân tán bởi nhiều tín hiệu; cần kiểm chứng trước khi tin."
+      },
+      "narrow": {
+        "strength": "Ánh nhìn tập trung, kín đáo; hợp quan sát kỹ và cân nhắc trước khi bộc lộ.",
+        "watchout": "Có thể tạo vẻ dè dặt hoặc khó gần; nên chủ động thể hiện thiện chí khi cần hợp tác."
+      },
+      "mid": {
+        "strength": "Độ mở vừa phải, tạo ấn tượng cân bằng giữa chú ý và tiết chế.",
+        "watchout": "Không nên suy diễn tính cách chỉ từ độ mở mắt; cần xét biểu cảm và hoàn cảnh."
+      }
     },
     "spacing": {
-      "wide": [
-        "Gợi cách nhìn bao quát, dễ chấp nhận nhiều góc nhìn và không gian riêng của người khác.",
-        "Đôi khi chú ý bức tranh lớn mà bỏ sót chi tiết hoặc ranh giới cần giữ."
-      ],
-      "close": [
-        "Gợi sự tập trung vào chi tiết và xu hướng theo sát mục tiêu đã chọn.",
-        "Có thể quá chú tâm vào một hướng, khó đổi ý khi dữ kiện mới xuất hiện."
-      ],
-      "mid": [
-        "Gợi sự cân bằng giữa quan sát tổng thể và chú ý chi tiết.",
-        "Khoảng cách mắt đơn lẻ không đủ để kết luận sự ổn định hay bản lĩnh."
-      ]
+      "wide": {
+        "strength": "Gợi cách nhìn bao quát, dễ chấp nhận nhiều góc nhìn và không gian riêng của người khác.",
+        "watchout": "Đôi khi chú ý bức tranh lớn mà bỏ sót chi tiết hoặc ranh giới cần giữ."
+      },
+      "close": {
+        "strength": "Gợi sự tập trung vào chi tiết và xu hướng theo sát mục tiêu đã chọn.",
+        "watchout": "Có thể quá chú tâm vào một hướng, khó đổi ý khi dữ kiện mới xuất hiện."
+      },
+      "mid": {
+        "strength": "Gợi sự cân bằng giữa quan sát tổng thể và chú ý chi tiết.",
+        "watchout": "Khoảng cách mắt đơn lẻ không đủ để kết luận sự ổn định hay bản lĩnh."
+      }
     },
     "browGap": {
-      "high": [
-        "Khoảng mày–mắt thoáng thường được xem là nét biểu cảm cởi mở, dễ tạo cảm giác thư thái.",
-        "Có thể thiếu sự dè chừng trong một số tình huống; nên đặt giới hạn rõ khi giao việc hoặc hợp tác."
-      ],
-      "close": [
-        "Nét mày–mắt gọn tạo cảm giác tập trung, nghiêm túc và phản ứng nhanh.",
-        "Dễ tạo vẻ căng hoặc sốt ruột; cần tránh quyết định khi đang chịu áp lực."
-      ],
-      "mid": [
-        "Tỷ lệ vừa phải tạo cảm giác cân đối, không quá căng cũng không quá thoáng.",
-        "Không có ưu thế nổi trội chỉ từ tỷ lệ này; ý nghĩa phụ thuộc các nét quanh mắt và mày."
-      ]
+      "high": {
+        "strength": "Khoảng mày–mắt thoáng thường được xem là nét biểu cảm cởi mở, dễ tạo cảm giác thư thái.",
+        "watchout": "Có thể thiếu sự dè chừng trong một số tình huống; nên đặt giới hạn rõ khi giao việc hoặc hợp tác."
+      },
+      "close": {
+        "strength": "Nét mày–mắt gọn tạo cảm giác tập trung, nghiêm túc và phản ứng nhanh.",
+        "watchout": "Dễ tạo vẻ căng hoặc sốt ruột; cần tránh quyết định khi đang chịu áp lực."
+      },
+      "mid": {
+        "strength": "Tỷ lệ vừa phải tạo cảm giác cân đối, không quá căng cũng không quá thoáng.",
+        "watchout": "Không có ưu thế nổi trội chỉ từ tỷ lệ này; ý nghĩa phụ thuộc các nét quanh mắt và mày."
+      }
     },
     "browShape": {
-      "arch": [
-        "Đường mày cong mềm gợi sự khéo léo trong ứng xử và khả năng điều hòa quan hệ.",
-        "Có thể ngại va chạm hoặc vòng vo khi cần nói thẳng điều quan trọng."
-      ],
-      "rise": [
-        "Đuôi mày hướng lên tạo thần thái mạnh, quyết liệt và dễ gây ấn tượng về ý chí.",
-        "Dễ bị nhìn nhận là cứng hoặc nóng; cần phân biệt quyết đoán với áp đặt."
-      ],
-      "flat": [
-        "Dáng mày ngang tạo cảm giác điềm tĩnh, thực tế và coi trọng sự rõ ràng.",
-        "Có thể quá thiên về nguyên tắc, chậm thích nghi khi tình thế đổi khác."
-      ],
-      "down": [
-        "Đuôi mày xuôi tạo vẻ hiền hòa, mềm mỏng và ít phô trương.",
-        "Dễ bị hiểu nhầm là thiếu quyết đoán; cần thể hiện lập trường khi quyền lợi bị ảnh hưởng."
-      ]
+      "arch": {
+        "strength": "Đường mày cong mềm gợi sự khéo léo trong ứng xử và khả năng điều hòa quan hệ.",
+        "watchout": "Có thể ngại va chạm hoặc vòng vo khi cần nói thẳng điều quan trọng."
+      },
+      "rise": {
+        "strength": "Đuôi mày hướng lên tạo thần thái mạnh, quyết liệt và dễ gây ấn tượng về ý chí.",
+        "watchout": "Dễ bị nhìn nhận là cứng hoặc nóng; cần phân biệt quyết đoán với áp đặt."
+      },
+      "flat": {
+        "strength": "Dáng mày ngang tạo cảm giác điềm tĩnh, thực tế và coi trọng sự rõ ràng.",
+        "watchout": "Có thể quá thiên về nguyên tắc, chậm thích nghi khi tình thế đổi khác."
+      },
+      "down": {
+        "strength": "Đuôi mày xuôi tạo vẻ hiền hòa, mềm mỏng và ít phô trương.",
+        "watchout": "Dễ bị hiểu nhầm là thiếu quyết đoán; cần thể hiện lập trường khi quyền lợi bị ảnh hưởng."
+      }
     },
     "browLen": {
-      "long": [
-        "Mày dài thường được luận là coi trọng gắn kết, có xu hướng duy trì quan hệ lâu dài.",
-        "Dễ đặt kỳ vọng nhiều vào người thân hoặc bạn bè; nên giữ ranh giới lành mạnh."
-      ],
-      "short": [
-        "Mày gọn thường được luận là tự chủ, thiên về tự giải quyết việc của mình.",
-        "Có thể ít nhờ cậy hoặc ít duy trì liên hệ; hợp tác chủ động sẽ mở thêm nguồn lực."
-      ],
-      "mid": [
-        "Chiều dài vừa phải gợi cách kết nối có chừng mực, không quá lệ thuộc cũng không quá tách biệt.",
-        "Không thể kết luận chất lượng quan hệ thực tế từ chiều dài lông mày."
-      ]
+      "long": {
+        "strength": "Mày dài thường được luận là coi trọng gắn kết, có xu hướng duy trì quan hệ lâu dài.",
+        "watchout": "Dễ đặt kỳ vọng nhiều vào người thân hoặc bạn bè; nên giữ ranh giới lành mạnh."
+      },
+      "short": {
+        "strength": "Mày gọn thường được luận là tự chủ, thiên về tự giải quyết việc của mình.",
+        "watchout": "Có thể ít nhờ cậy hoặc ít duy trì liên hệ; hợp tác chủ động sẽ mở thêm nguồn lực."
+      },
+      "mid": {
+        "strength": "Chiều dài vừa phải gợi cách kết nối có chừng mực, không quá lệ thuộc cũng không quá tách biệt.",
+        "watchout": "Không thể kết luận chất lượng quan hệ thực tế từ chiều dài lông mày."
+      }
     },
     "glabella": {
-      "wide": [
-        "Ấn đường thoáng được xem là biểu tượng của tâm thế rộng mở và khả năng nhìn nhiều phương án.",
-        "Đôi khi phân tán hoặc nhận quá nhiều việc; cần ưu tiên điều thực sự quan trọng."
-      ],
-      "narrow": [
-        "Ấn đường gọn gợi sự tập trung, thận trọng và chú ý mục tiêu trước mắt.",
-        "Dễ căng thẳng khi bị thúc ép hoặc khó xoay chuyển; nên dành thời gian nhìn thêm lựa chọn."
-      ],
-      "mid": [
-        "Ấn đường cân đối gợi sự điều hòa giữa tập trung và linh hoạt.",
-        "Tỷ lệ này không tự nói lên vận mệnh; cần phối hợp với các nét khác."
-      ]
+      "wide": {
+        "strength": "Ấn đường thoáng được xem là biểu tượng của tâm thế rộng mở và khả năng nhìn nhiều phương án.",
+        "watchout": "Đôi khi phân tán hoặc nhận quá nhiều việc; cần ưu tiên điều thực sự quan trọng."
+      },
+      "narrow": {
+        "strength": "Ấn đường gọn gợi sự tập trung, thận trọng và chú ý mục tiêu trước mắt.",
+        "watchout": "Dễ căng thẳng khi bị thúc ép hoặc khó xoay chuyển; nên dành thời gian nhìn thêm lựa chọn."
+      },
+      "mid": {
+        "strength": "Ấn đường cân đối gợi sự điều hòa giữa tập trung và linh hoạt.",
+        "watchout": "Tỷ lệ này không tự nói lên vận mệnh; cần phối hợp với các nét khác."
+      }
     },
     "thirds": {
-      "U": [
-        "Thượng đình nổi bật được luận về thiên hướng học hỏi, tiếp thu và hoạch định ban đầu.",
-        "Ý tưởng và dự tính có thể nhiều hơn phần triển khai; cần biến hiểu biết thành kỹ năng thực hành."
-      ],
-      "M": [
-        "Trung đình nổi bật được luận về giai đoạn gây dựng năng lực, nghề nghiệp và vị thế.",
-        "Dễ đặt nặng thành tựu hoặc trách nhiệm; cần tránh để công việc lấn át mọi mặt sống."
-      ],
-      "L": [
-        "Hạ đình nổi bật được luận về sức bền, trách nhiệm và nền tảng lâu dài.",
-        "Có thể quá chú trọng sự ổn định hoặc gánh vác; nên linh hoạt trước thay đổi."
-      ],
-      "B": [
-        "Tam đình cân đối được xem là biểu tượng của nhịp phát triển hài hòa qua các giai đoạn.",
-        "Cân đối hình thể không bảo đảm mọi việc thuận lợi; kết quả vẫn do hoàn cảnh và lựa chọn."
-      ]
+      "U": {
+        "strength": "Thượng đình nổi bật được luận về thiên hướng học hỏi, tiếp thu và hoạch định ban đầu.",
+        "watchout": "Ý tưởng và dự tính có thể nhiều hơn phần triển khai; cần biến hiểu biết thành kỹ năng thực hành."
+      },
+      "M": {
+        "strength": "Trung đình nổi bật được luận về giai đoạn gây dựng năng lực, nghề nghiệp và vị thế.",
+        "watchout": "Dễ đặt nặng thành tựu hoặc trách nhiệm; cần tránh để công việc lấn át mọi mặt sống."
+      },
+      "L": {
+        "strength": "Hạ đình nổi bật được luận về sức bền, trách nhiệm và nền tảng lâu dài.",
+        "watchout": "Có thể quá chú trọng sự ổn định hoặc gánh vác; nên linh hoạt trước thay đổi."
+      },
+      "B": {
+        "strength": "Tam đình cân đối được xem là biểu tượng của nhịp phát triển hài hòa qua các giai đoạn.",
+        "watchout": "Cân đối hình thể không bảo đảm mọi việc thuận lợi; kết quả vẫn do hoàn cảnh và lựa chọn."
+      }
     },
     "noseW": {
-      "wide": [
-        "Cánh mũi đầy được luận là biểu tượng của khả năng giữ nguồn lực và chú trọng tích lũy.",
-        "Cần tránh nhầm giữ tiền với đầu tư hiệu quả; quá thận trọng cũng có thể bỏ lỡ cơ hội phù hợp."
-      ],
-      "slim": [
-        "Cánh mũi thanh gợi lối quản lý tinh gọn, cân nhắc trước khi chi tiêu.",
-        "Cần tránh dè sẻn quá mức hoặc thiếu dự phòng khi có biến động."
-      ],
-      "mid": [
-        "Cánh mũi cân đối được luận theo hướng biết điều hòa giữa thu vào và chi ra.",
-        "Không thể suy ra giàu nghèo từ hình dáng cánh mũi; thói quen tài chính mới quyết định thực tế."
-      ]
+      "wide": {
+        "strength": "Cánh mũi đầy được luận là biểu tượng của khả năng giữ nguồn lực và chú trọng tích lũy.",
+        "watchout": "Cần tránh nhầm giữ tiền với đầu tư hiệu quả; quá thận trọng cũng có thể bỏ lỡ cơ hội phù hợp."
+      },
+      "slim": {
+        "strength": "Cánh mũi thanh gợi lối quản lý tinh gọn, cân nhắc trước khi chi tiêu.",
+        "watchout": "Cần tránh dè sẻn quá mức hoặc thiếu dự phòng khi có biến động."
+      },
+      "mid": {
+        "strength": "Cánh mũi cân đối được luận theo hướng biết điều hòa giữa thu vào và chi ra.",
+        "watchout": "Không thể suy ra giàu nghèo từ hình dáng cánh mũi; thói quen tài chính mới quyết định thực tế."
+      }
     },
     "noseL": {
-      "long": [
-        "Sống mũi dài theo tỷ lệ ảnh được luận là nét thiên về cân nhắc và giữ nguyên tắc.",
-        "Có thể suy tính lâu hoặc cứng với kế hoạch cũ; cần cập nhật khi dữ kiện thay đổi."
-      ],
-      "short": [
-        "Sống mũi ngắn theo tỷ lệ ảnh được luận là nét linh hoạt, ứng biến nhanh.",
-        "Cần kiểm tra kỹ hệ quả dài hạn, tránh quyết định chỉ theo thuận tiện trước mắt."
-      ],
-      "mid": [
-        "Chiều dài vùng mũi ở mức trung gian gợi cách cân nhắc vừa phải.",
-        "Tỷ lệ trên ảnh chính diện chịu ảnh hưởng góc chụp; không nên xem là kết luận về năng lực phán đoán."
-      ]
+      "long": {
+        "strength": "Sống mũi dài theo tỷ lệ ảnh được luận là nét thiên về cân nhắc và giữ nguyên tắc.",
+        "watchout": "Có thể suy tính lâu hoặc cứng với kế hoạch cũ; cần cập nhật khi dữ kiện thay đổi."
+      },
+      "short": {
+        "strength": "Sống mũi ngắn theo tỷ lệ ảnh được luận là nét linh hoạt, ứng biến nhanh.",
+        "watchout": "Cần kiểm tra kỹ hệ quả dài hạn, tránh quyết định chỉ theo thuận tiện trước mắt."
+      },
+      "mid": {
+        "strength": "Chiều dài vùng mũi ở mức trung gian gợi cách cân nhắc vừa phải.",
+        "watchout": "Tỷ lệ trên ảnh chính diện chịu ảnh hưởng góc chụp; không nên xem là kết luận về năng lực phán đoán."
+      }
     },
     "mouthW": {
-      "wide": [
-        "Miệng rộng được luận là biểu tượng của khả năng giao tiếp, kết nối và trình bày ý tưởng.",
-        "Nói nhiều hoặc hứa nhanh có thể làm giảm độ tin cậy; nên giữ lời và chọn đúng thời điểm."
-      ],
-      "small": [
-        "Miệng gọn gợi sự kín đáo, tiết chế lời nói và cân nhắc trước khi phát biểu.",
-        "Quá kín tiếng có thể khiến cơ hội hoặc nhu cầu của mình không được nhận ra."
-      ],
-      "mid": [
-        "Miệng cân đối gợi cách giao tiếp chừng mực, biết lúc nói lúc nghe.",
-        "Không thể đánh giá khả năng giao tiếp chỉ bằng độ rộng miệng."
-      ]
+      "wide": {
+        "strength": "Miệng rộng được luận là biểu tượng của khả năng giao tiếp, kết nối và trình bày ý tưởng.",
+        "watchout": "Nói nhiều hoặc hứa nhanh có thể làm giảm độ tin cậy; nên giữ lời và chọn đúng thời điểm."
+      },
+      "small": {
+        "strength": "Miệng gọn gợi sự kín đáo, tiết chế lời nói và cân nhắc trước khi phát biểu.",
+        "watchout": "Quá kín tiếng có thể khiến cơ hội hoặc nhu cầu của mình không được nhận ra."
+      },
+      "mid": {
+        "strength": "Miệng cân đối gợi cách giao tiếp chừng mực, biết lúc nói lúc nghe.",
+        "watchout": "Không thể đánh giá khả năng giao tiếp chỉ bằng độ rộng miệng."
+      }
     },
     "lip": {
-      "full": [
-        "Môi đầy thường được luận là biểu tượng của sự ấm áp, hào sảng và biểu lộ tình cảm.",
-        "Dễ cho đi nhiều hoặc kỳ vọng sự đáp lại tương xứng; cần giữ cân bằng và ranh giới."
-      ],
-      "thin": [
-        "Môi thanh thường được luận là nét tiết chế, rõ ràng và coi trọng giới hạn.",
-        "Có thể biểu lộ tình cảm ít hơn điều mình thực sự cảm nhận; nên nói rõ sự quan tâm."
-      ],
-      "mid": [
-        "Môi hài hòa gợi sự cân bằng giữa biểu lộ cảm xúc và lý trí.",
-        "Hình dáng môi không cho biết độ sâu tình cảm; cách cư xử mới là căn cứ đáng tin."
-      ]
+      "full": {
+        "strength": "Môi đầy thường được luận là biểu tượng của sự ấm áp, hào sảng và biểu lộ tình cảm.",
+        "watchout": "Dễ cho đi nhiều hoặc kỳ vọng sự đáp lại tương xứng; cần giữ cân bằng và ranh giới."
+      },
+      "thin": {
+        "strength": "Môi thanh thường được luận là nét tiết chế, rõ ràng và coi trọng giới hạn.",
+        "watchout": "Có thể biểu lộ tình cảm ít hơn điều mình thực sự cảm nhận; nên nói rõ sự quan tâm."
+      },
+      "mid": {
+        "strength": "Môi hài hòa gợi sự cân bằng giữa biểu lộ cảm xúc và lý trí.",
+        "watchout": "Hình dáng môi không cho biết độ sâu tình cảm; cách cư xử mới là căn cứ đáng tin."
+      }
     },
     "smile": {
-      "lift": [
-        "Khóe môi hơi nâng tạo ấn tượng thân thiện, dễ bắt chuyện và khích lệ người đối diện.",
-        "Nụ cười không đồng nghĩa luôn vui vẻ; đừng vì muốn làm vừa lòng mà che giấu cảm xúc."
-      ],
-      "flat": [
-        "Khóe môi ngang tạo vẻ điềm tĩnh, nghiêm túc và ít phô bày cảm xúc.",
-        "Có thể bị hiểu là lạnh lùng dù không có ý đó; ánh mắt và lời nói giúp truyền đạt thiện chí."
-      ]
+      "lift": {
+        "strength": "Khóe môi hơi nâng tạo ấn tượng thân thiện, dễ bắt chuyện và khích lệ người đối diện.",
+        "watchout": "Nụ cười không đồng nghĩa luôn vui vẻ; đừng vì muốn làm vừa lòng mà che giấu cảm xúc."
+      },
+      "flat": {
+        "strength": "Khóe môi ngang tạo vẻ điềm tĩnh, nghiêm túc và ít phô bày cảm xúc.",
+        "watchout": "Có thể bị hiểu là lạnh lùng dù không có ý đó; ánh mắt và lời nói giúp truyền đạt thiện chí."
+      }
     },
     "jaw": {
-      "square": [
-        "Địa các vuông gợi biểu tượng của sự bền bỉ, chịu trách nhiệm và coi trọng nền tảng.",
-        "Quá cố chấp với điều đã chọn có thể khiến mình chậm đổi hướng khi cần."
-      ],
-      "taper": [
-        "Địa các thon gợi nét tinh tế, nhạy với hoàn cảnh và chú ý chi tiết.",
-        "Có thể thiếu cảm giác vững vàng khi áp lực kéo dài; cần xây hệ thống hỗ trợ và thói quen ổn định."
-      ],
-      "soft": [
-        "Địa các mềm tròn gợi sự hòa nhã, dễ thích nghi và coi trọng hòa khí.",
-        "Dễ chiều lòng người khác hoặc ngại đối đầu; cần giữ quan điểm khi có khác biệt."
-      ]
+      "square": {
+        "strength": "Địa các vuông gợi biểu tượng của sự bền bỉ, chịu trách nhiệm và coi trọng nền tảng.",
+        "watchout": "Quá cố chấp với điều đã chọn có thể khiến mình chậm đổi hướng khi cần."
+      },
+      "taper": {
+        "strength": "Địa các thon gợi nét tinh tế, nhạy với hoàn cảnh và chú ý chi tiết.",
+        "watchout": "Có thể thiếu cảm giác vững vàng khi áp lực kéo dài; cần xây hệ thống hỗ trợ và thói quen ổn định."
+      },
+      "soft": {
+        "strength": "Địa các mềm tròn gợi sự hòa nhã, dễ thích nghi và coi trọng hòa khí.",
+        "watchout": "Dễ chiều lòng người khác hoặc ngại đối đầu; cần giữ quan điểm khi có khác biệt."
+      }
     }
   }
 }
