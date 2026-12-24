@@ -8,6 +8,7 @@ on:
       - android-apk
       - android-branding
       - mirrora-international
+      - release/mirrora-1.0-rc1
     paths:
       - 'index.html'
       - 'package.json'
@@ -53,6 +54,113 @@ jobs:
 
       - name: Generate Android project
         run: npx cap add android
+
+      - name: Add Android native TextToSpeech bridge
+        run: |
+          mkdir -p android/app/src/main/java/com/conbac/thanguong
+          cat > android/app/src/main/java/com/conbac/thanguong/MirroraTtsBridge.java <<'JAVA'
+          package com.conbac.thanguong;
+
+          import android.content.Context;
+          import android.speech.tts.TextToSpeech;
+          import android.webkit.JavascriptInterface;
+          import java.util.Locale;
+
+          public class MirroraTtsBridge implements TextToSpeech.OnInitListener {
+              private final TextToSpeech engine;
+              private boolean ready = false;
+              private String initError = "";
+              private String pendingText = null;
+              private String pendingLocale = "vi-VN";
+              private float pendingRate = 0.88f;
+              private float pendingPitch = 0.80f;
+
+              public MirroraTtsBridge(Context context) {
+                  engine = new TextToSpeech(context.getApplicationContext(), this);
+              }
+
+              @Override
+              public synchronized void onInit(int status) {
+                  if (status == TextToSpeech.SUCCESS) {
+                      ready = true;
+                      if (pendingText != null) {
+                          String text = pendingText;
+                          String locale = pendingLocale;
+                          float rate = pendingRate;
+                          float pitch = pendingPitch;
+                          pendingText = null;
+                          speakNow(text, locale, rate, pitch);
+                      }
+                  } else {
+                      initError = "TextToSpeech initialization failed: " + status;
+                  }
+              }
+
+              @JavascriptInterface
+              public synchronized void speak(String text, String languageTag, float rate, float pitch) {
+                  if (text == null || text.trim().isEmpty()) return;
+                  String tag = (languageTag == null || languageTag.isEmpty()) ? "vi-VN" : languageTag;
+                  if (!ready) {
+                      pendingText = text;
+                      pendingLocale = tag;
+                      pendingRate = rate;
+                      pendingPitch = pitch;
+                      return;
+                  }
+                  speakNow(text, tag, rate, pitch);
+              }
+
+              private void speakNow(String text, String languageTag, float rate, float pitch) {
+                  Locale locale = Locale.forLanguageTag(languageTag);
+                  int languageResult = engine.setLanguage(locale);
+                  if (languageResult == TextToSpeech.LANG_MISSING_DATA ||
+                      languageResult == TextToSpeech.LANG_NOT_SUPPORTED) {
+                      initError = "Voice unavailable for " + languageTag;
+                      return;
+                  }
+                  initError = "";
+                  engine.setSpeechRate(Math.max(0.5f, Math.min(1.5f, rate)));
+                  engine.setPitch(Math.max(0.5f, Math.min(1.5f, pitch)));
+                  engine.speak(text, TextToSpeech.QUEUE_FLUSH, null, "MIRRORA_READING");
+              }
+
+              @JavascriptInterface
+              public synchronized void stop() {
+                  pendingText = null;
+                  if (engine != null) engine.stop();
+              }
+
+              @JavascriptInterface
+              public synchronized String status() {
+                  if (!initError.isEmpty()) return initError;
+                  return ready ? "ready" : "initializing";
+              }
+          }
+          JAVA
+          cat > android/app/src/main/java/com/conbac/thanguong/MainActivity.java <<'JAVA'
+          package com.conbac.thanguong;
+
+          import android.os.Bundle;
+          import com.getcapacitor.BridgeActivity;
+
+          public class MainActivity extends BridgeActivity {
+              private MirroraTtsBridge mirroraTts;
+
+              @Override
+              public void onCreate(Bundle savedInstanceState) {
+                  super.onCreate(savedInstanceState);
+                  mirroraTts = new MirroraTtsBridge(this);
+                  getBridge().getWebView().addJavascriptInterface(mirroraTts, "MIRRORA_TTS");
+              }
+
+              @Override
+              public void onDestroy() {
+                  if (mirroraTts != null) mirroraTts.stop();
+                  super.onDestroy();
+              }
+          }
+          JAVA
+          echo "Android native TextToSpeech bridge installed."
 
       - name: Add Android camera and microphone permissions
         run: |
