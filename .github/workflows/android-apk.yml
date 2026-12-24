@@ -9,6 +9,7 @@ on:
       - android-branding
       - mirrora-international
       - release/mirrora-1.0-rc1
+      - feature/mirrora-online-ai-first
     paths:
       - 'index.html'
       - 'package.json'
@@ -16,6 +17,8 @@ on:
       - 'branding/**'
       - 'content/**'
       - 'locales/**'
+      - 'ai/**'
+      - 'gateway/**'
       - '.github/workflows/android-apk.yml'
 
 permissions:
