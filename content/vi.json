@@ -459,5 +459,153 @@
         "watchout": "Dễ chiều lòng người khác hoặc ngại đối đầu; cần giữ quan điểm khi có khác biệt."
       }
     }
+  },
+  "combinationProfiles": {
+    "tai": [
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "glabella": [
+            "wide"
+          ]
+        },
+        "text": "Hai nét này cùng nâng đỡ nhau: cánh mũi đầy gợi ý thức giữ nguồn lực, ấn đường thoáng gợi cách nhìn rộng và nhận ra nhiều hướng. Theo lối luận cổ, đây là thế vừa biết tích lũy vừa biết tìm cơ hội; điểm cần giữ là chọn lọc, đừng dàn trải."
+      },
+      {
+        "keys": [
+          "noseW",
+          "glabella"
+        ],
+        "when": {
+          "noseW": [
+            "slim"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Hai nét cùng nghiêng về sự dè dặt: cánh mũi thanh gợi cách chi tiêu chặt chẽ, ấn đường gọn gợi sự tập trung và cân nhắc. Thế này thiên về giữ chắc hơn mở rộng; nếu quá thận trọng, ngươi có thể bỏ lỡ cơ hội đáng thử."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ]
+        },
+        "text": "Cánh mũi đầy và vùng mũi tương đối dài tạo thế phối hợp giữa ý thức tích lũy với cách cân nhắc trước sau. Theo nhân tướng học cổ, đây là nét thuận cho việc xây nền tài chính bền; vẫn cần phân biệt tích lũy với đầu tư hiệu quả."
+      }
+    ],
+    "nghiep": [
+      {
+        "keys": [
+          "browShape",
+          "glabella"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "narrow"
+          ]
+        },
+        "text": "Dáng mày hướng lên kết hợp ấn đường gọn tạo thế quyết đoán và tập trung. Đây là tổ hợp thiên về theo đuổi mục tiêu đến cùng; mặt trái là dễ căng hoặc cứng hướng khi gặp ý kiến trái chiều."
+      },
+      {
+        "keys": [
+          "browShape",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "arch",
+            "flat"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Dáng mày mềm hoặc ngang đi cùng khoảng cách mắt thoáng tạo thế cân bằng giữa cách ứng xử và tầm nhìn rộng. Theo lối luận cổ, đây là tổ hợp thuận cho công việc cần phối hợp; cần biến sự linh hoạt thành quyết định rõ ràng."
+      }
+    ],
+    "tinh": [
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Đuôi mắt mềm đi cùng môi đầy tạo thế đồng điệu về nét biểu cảm: một bên gợi sự dịu dàng, một bên gợi sự ấm áp. Trong luận tình duyên, đây là tổ hợp dễ tạo cảm giác gần gũi; điều cần tránh là cho đi quá nhiều mà quên ranh giới của mình."
+      },
+      {
+        "keys": [
+          "slant",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "up"
+          ],
+          "lip": [
+            "thin"
+          ]
+        },
+        "text": "Đuôi mắt sắc hơn đi cùng môi thanh tạo nét tương phản giữa sức hút mạnh và cách bộc lộ tình cảm có chừng mực. Tổ hợp này dễ tạo ấn tượng độc lập, khó đoán; muốn gắn bó bền cần nói rõ cảm xúc thay vì chờ đối phương tự hiểu."
+      }
+    ],
+    "hau": [
+      {
+        "keys": [
+          "thirds",
+          "jaw"
+        ],
+        "when": {
+          "thirds": [
+            "L"
+          ],
+          "jaw": [
+            "square"
+          ]
+        },
+        "text": "Hạ đình nổi bật đi cùng địa các vuông tạo thế tương hỗ về ý niệm nền tảng và sức bền. Theo cách luận tam đình – địa các, đây là tổ hợp thiên về tích lũy lâu dài và gánh vác trách nhiệm; nên tránh cố chấp với lối cũ."
+      }
+    ],
+    "binh": [
+      {
+        "keys": [
+          "open",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "Ánh mắt mở và khóe môi nâng nhẹ cùng tạo biểu cảm cởi mở, dễ gần. Đây là thế thuận cho giao tiếp và kết nối; tuy vậy, vẻ ngoài vui vẻ không có nghĩa lúc nào ngươi cũng phải chiều lòng người khác."
+      }
+    ]
   }
 }
