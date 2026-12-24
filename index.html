@@ -874,52 +874,65 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
    =================================================================== */
 const $ = s => document.querySelector(s);
 const i18n = window.MIRRORA_I18N;
+let localeRequestId = 0;
+function markLocaleButtons(locale) {
+  document.querySelectorAll('[data-locale]').forEach(button => {
+    const active = button.dataset.locale === locale;
+    button.classList.toggle('active', active);
+    button.setAttribute('aria-pressed', active ? 'true' : 'false');
+  });
+}
 async function applyAppLocale(locale, persist = true) {
   if (!i18n) return;
+  const requestId = ++localeRequestId;
   try {
-    await i18n.setLocale(locale, { persist, apply: false });
+    const selectedLocale = await i18n.setLocale(locale, { persist, apply: false });
+    const contentResponse = await fetch('./content/' + selectedLocale + '.json');
     let readingBank = null;
-    const contentResponse = await fetch('./content/' + i18n.getLocale() + '.json');
     if (contentResponse.ok) readingBank = await contentResponse.json();
-    else if (i18n.getLocale() === 'en') throw new Error('English content bank unavailable');
-    applyReadingLocale(i18n.getLocale(), readingBank);
+    else if (selectedLocale === 'en') throw new Error('English content bank unavailable');
+    // Ignore stale responses: a slower initial VI load must not overwrite a later EN tap.
+    if (requestId !== localeRequestId || i18n.getLocale() !== selectedLocale) return;
+    applyReadingLocale(selectedLocale, readingBank);
     i18n.apply(document);
-    document.querySelectorAll('[data-locale]').forEach(button => {
-      const active = button.dataset.locale === i18n.getLocale();
-      button.classList.toggle('active', active);
-      button.setAttribute('aria-pressed', active ? 'true' : 'false');
-    });
-    document.title = i18n.t('app.name', 'Thần Gương');
+    markLocaleButtons(selectedLocale);
+    document.title = i18n.t('app.name', 'MIRRORA');
   } catch (error) {
+    if (requestId !== localeRequestId) return;
     console.warn('Could not apply selected language:', error);
-    // Never leave an English interface paired with Vietnamese reading content if its bank fails to load.
-    if (i18n.getLocale() === 'en') {
-      await i18n.setLocale('vi', { persist: false, apply: false });
-      const fallbackResponse = await fetch('./content/vi.json');
-      const fallbackBank = fallbackResponse.ok ? await fallbackResponse.json() : null;
-      applyReadingLocale('vi', fallbackBank);
-      i18n.apply(document);
-      document.querySelectorAll('[data-locale]').forEach(button => {
-        const active = button.dataset.locale === 'vi';
-        button.classList.toggle('active', active);
-        button.setAttribute('aria-pressed', active ? 'true' : 'false');
-      });
-      document.title = i18n.t('app.name', 'Thần Gương');
+    // Keep the interface usable and fall back to Vietnamese if the English bank is unavailable.
+    if (locale === 'en') {
+      try {
+        await i18n.setLocale('vi', { persist: false, apply: false });
+        const fallbackResponse = await fetch('./content/vi.json');
+        const fallbackBank = fallbackResponse.ok ? await fallbackResponse.json() : null;
+        if (requestId !== localeRequestId) return;
+        applyReadingLocale('vi', fallbackBank);
+        i18n.apply(document);
+        markLocaleButtons('vi');
+        document.title = i18n.t('app.name', 'MIRRORA');
+      } catch (fallbackError) {
+        console.error('Vietnamese fallback failed:', fallbackError);
+      }
     } else {
+      if (requestId !== localeRequestId) return;
       applyReadingLocale('vi', null);
       i18n.apply(document);
+      markLocaleButtons('vi');
     }
   }
 }
-if (i18n) {
-  document.querySelectorAll('[data-locale]').forEach(button => {
-    button.addEventListener('click', () => applyAppLocale(button.dataset.locale));
-  });
-  await applyAppLocale(i18n.getSavedLocale(), false);
-}
-// Gắn nút khởi động sớm: không để lỗi khởi tạo ở các phần giao diện phía sau làm nút mất tác dụng.
+// Register all touch handlers BEFORE any network/file fetch. A slow WebView fetch
+// must never block the primary mirror button or the language switch.
 const startBtn = $('#start');
 if (startBtn) startBtn.addEventListener('click', start);
+if (i18n) {
+  document.querySelectorAll('[data-locale]').forEach(button => {
+    button.addEventListener('click', () => { void applyAppLocale(button.dataset.locale); });
+  });
+  // Fire-and-forget initialization: do not top-level-await a local JSON request.
+  void applyAppLocale(i18n.getSavedLocale(), false);
+}
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 const DEBUG = new URLSearchParams(location.search).has('debug');
 
