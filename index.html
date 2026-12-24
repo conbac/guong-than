@@ -768,7 +768,31 @@ function detectFeatureQuestion(question) {
   return null;
 }
 
-function buildFeatureReading(L, feature, f, confidence, topic) {
+function detectQuestionIntent(question) {
+  const text = norm(String(question || ''));
+  const matches = words => words.some(word => text.includes(norm(word)));
+  if (matches([
+    'ưu nhược điểm','ưu điểm và nhược điểm','mặt tốt và mặt xấu','tốt hay xấu',
+    'hay hay dở','hay dở','được và mất','được mất','lợi và hại','lợi hại',
+    'pros and cons','strengths and weaknesses','advantages and disadvantages',
+    'good or bad','good and bad','benefits and drawbacks'
+  ])) return 'compare';
+  if (matches([
+    'có xấu không','xấu không','bất lợi không','điểm yếu','mặt xấu','có hại không',
+    'bad','unfavorable','negative','weakness','harmful'
+  ])) return 'negative';
+  if (matches([
+    'có tốt không','tốt không','có lợi không','thuận lợi không','điểm mạnh',
+    'mặt tốt','tướng tốt','good','favorable','positive','beneficial','strength'
+  ])) return 'positive';
+  if (matches([
+    'nói lên điều gì','có ý nghĩa gì','ý nghĩa','luận giải','thế nào','ra sao',
+    'what does','what do','what is the meaning','meaning of','tell me about'
+  ])) return 'meaning';
+  return 'general';
+}
+
+function buildFeatureReading(L, feature, f, confidence, topic, question = '') {
   // Chỉ dùng các chỉ dấu landmark đã qua kiểm tra độ ổn định; không bù bằng đặc điểm của vùng khác.
   const keys = feature.keys.filter(key => key === 'shape'
     ? (confidence.shape ?? 0) >= 0.68
@@ -803,10 +827,16 @@ function buildFeatureReading(L, feature, f, confidence, topic) {
   const lead = activeReadingContent
     ? activeReadingContent.phrases.featureLead.replace('{feature}',feature.title).replace('{observations}',observations)
     : 'Ngươi hỏi về ' + feature.title + '. Ta đã quan sát được: ' + observations + '.';
+  const intent = detectQuestionIntent(question);
+  const intentTemplate = activeReadingContent?.phrases?.featureIntentTemplates?.[intent];
   const topicTemplate = activeReadingContent?.phrases?.featureTopics?.[topic]
     || activeReadingContent?.phrases?.featureTopics?.chung
-    || 'Theo lối luận tướng truyền thống, {meaning}. Đây là cách diễn giải biểu tượng, không phải kết luận chắc chắn về cuộc đời.';
-  const topicText = topicTemplate.replace('{feature}',feature.title).replace('{meaning}',meanings);
+    || 'Theo lối luận tướng truyền thống, {meaning}.';
+  const topicLabel = activeReadingContent?.topics?.[topic] || activeReadingContent?.topics?.chung || topic;
+  const topicText = (intentTemplate || topicTemplate)
+    .replaceAll('{feature}',feature.title)
+    .replaceAll('{meaning}',meanings)
+    .replaceAll('{topic}',topicLabel);
   const paras = [
     {text:lead,cls:'trait',focus:readings[0].focus || 'face'},
     {text:topicText,cls:'close',focus:readings[0].focus || 'face'}
@@ -818,7 +848,7 @@ function buildReading(L, topic, dateStr, f, salt, profile = {}, question = '') {
   const confidence = confidenceFor(L, window.__gtSamples || []);
   const detectedFeature = question ? detectFeatureQuestion(question) : null;
   const feature = detectedFeature ? { ...detectedFeature, title: activeReadingContent?.featureNames?.[detectedFeature.id] || detectedFeature.title } : null;
-  if (feature) return buildFeatureReading(L, feature, f, confidence, topic);
+  if (feature) return buildFeatureReading(L, feature, f, confidence, topic, question);
   const labels = {
     thirds:'tam đình',spacing:'khoảng cách đôi mắt',open:'ánh mắt',slant:'đuôi mắt',
     browGap:'khoảng mày mắt',browShape:'dáng lông mày',browLen:'chiều dài lông mày',
