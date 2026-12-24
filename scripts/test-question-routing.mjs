@@ -70,7 +70,10 @@ for (const [question, expected] of [
   ['Is this feature harmful?', 'negative'],
   ['What do my eyebrows say about my career?', 'meaning'],
   ['Hãy luận giải đôi môi của ta.', 'meaning'],
-  ['Tell me about my chin.', 'meaning']
+  ['Tell me about my chin.', 'meaning'],
+  ['Nói rõ hơn về đôi mắt.', 'detail'],
+  ['Phân tích sâu hơn.', 'detail'],
+  ['Give me an example in more detail.', 'detail']
 ]) {
   assert.equal(detectIntent(question), expected, question + ' should detect intent ' + expected);
 }
@@ -106,6 +109,18 @@ assert.equal(freshQuestion.isFollowUp, false,
   'A complete standalone question must not inherit stale context');
 assert.equal(detect(freshQuestion.question)?.id, 'noseWing');
 
+const deeperFollowUp = resolveContext('Nói rõ hơn.', prior);
+assert.equal(deeperFollowUp.isFollowUp, true);
+assert.equal(deeperFollowUp.topic, 'tinh');
+assert.equal(detect(deeperFollowUp.question)?.id, 'eye');
+assert.equal(detectIntent(deeperFollowUp.question), 'detail');
+
+const englishDetailFollowUp = resolveContext('Explain further.', prior);
+assert.equal(englishDetailFollowUp.isFollowUp, true);
+assert.equal(englishDetailFollowUp.topic, 'tinh');
+assert.equal(detect(englishDetailFollowUp.question)?.id, 'eye');
+assert.equal(detectIntent(englishDetailFollowUp.question), 'detail');
+
 const englishFollowUp = resolveContext('What about the career?', prior);
 assert.equal(englishFollowUp.topic, 'nghiep');
 assert.equal(detect(englishFollowUp.question)?.id, 'eye');
@@ -129,4 +144,8 @@ assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',g
 assert.equal(selectCombination([{key:'noseW'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tai', wealthBank), '', 'A missing feature must prevent combination inference');
 assert.equal(selectCombination([{key:'noseW'},{key:'glabella'}], {noseW:'wide',glabella:'wide'}, {noseW:0.9,glabella:0.9}, 'tinh', wealthBank), '', 'A different topic must not reuse the profile');
 
-console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, 10 question-intent cases, and 5 contextual follow-up checks.');
+assert.ok(html.includes("replaceAll('{meaning}',meanings)"), 'Detail readings must include the observed traditional meaning');
+assert.ok(html.includes("replaceAll('{strengths}',strengths || meanings)"), 'Detail readings must include feature strengths');
+assert.ok(html.includes("replaceAll('{watchouts}',watchouts || meanings)"), 'Detail readings must include feature cautions');
+
+console.log('Passed ' + cases.length + ' feature routing cases, 5 topic/focus separation checks, 13 question-intent cases, and 7 contextual follow-up checks.');
