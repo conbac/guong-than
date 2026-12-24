@@ -506,6 +506,25 @@
           ]
         },
         "text": "Fuller nostril wings paired with a relatively long nose create a traditional reading of resource awareness combined with deliberation. The folklore favors building a steady financial base; remember that saving and investing well are not the same thing."
+      },
+      {
+        "keys": [
+          "noseW",
+          "noseL",
+          "mouthW"
+        ],
+        "when": {
+          "noseW": [
+            "wide"
+          ],
+          "noseL": [
+            "long"
+          ],
+          "mouthW": [
+            "wide"
+          ]
+        },
+        "text": "The three features converge: fuller nostril wings suggest resource awareness, a longer nose suggests deliberation, and a wider mouth is traditionally linked with opportunity through communication. The pairing favors both saving and creating opportunities through personal skills; keep spending and commitments aligned with your means."
       }
     ],
     "nghiep": [
@@ -539,6 +558,25 @@
           ]
         },
         "text": "Arched or straight brows paired with wider eye spacing suggest a balance of social tact and broad perspective. In traditional reading, this can suit collaborative work; flexibility still needs to lead to clear decisions."
+      },
+      {
+        "keys": [
+          "browShape",
+          "glabella",
+          "spacing"
+        ],
+        "when": {
+          "browShape": [
+            "rise"
+          ],
+          "glabella": [
+            "wide"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Upward brows, an open glabella, and wider eye spacing combine traditional themes of ambition, perspective, and considering several options. This pairing suits leadership or opening new paths; its shadow is taking on too many goals, so choose a clear priority."
       }
     ],
     "tinh": [
@@ -571,6 +609,25 @@
           ]
         },
         "text": "More lifted eye corners paired with slimmer lips create a contrast between a striking presence and restrained emotional expression. This can read as independent or hard to read; lasting closeness benefits from expressing feelings instead of expecting others to guess."
+      },
+      {
+        "keys": [
+          "slant",
+          "open",
+          "lip"
+        ],
+        "when": {
+          "slant": [
+            "down"
+          ],
+          "open": [
+            "big"
+          ],
+          "lip": [
+            "full"
+          ]
+        },
+        "text": "Soft eye corners, open eyes, and fuller lips create a warm overall expression that readily conveys goodwill. In traditional relationship reading, this pairing can feel approachable and caring; keep generosity balanced so it does not become one-sided accommodation."
       }
     ],
     "hau": [
@@ -605,6 +662,46 @@
           ]
         },
         "text": "More open eyes paired with slightly lifted mouth corners create an approachable, open expression. This can support social connection; a pleasant appearance does not mean you must always please others."
+      },
+      {
+        "keys": [
+          "open",
+          "browGap",
+          "smile"
+        ],
+        "when": {
+          "open": [
+            "big"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "smile": [
+            "lift"
+          ]
+        },
+        "text": "Open eyes, a spacious brow-to-eye area, and gently lifted mouth corners create a relaxed, friendly expression. Traditionally, this pairing favors communication and harmony; make room for rest instead of feeling obliged to appear cheerful all the time."
+      }
+    ],
+    "nay": [
+      {
+        "keys": [
+          "smile",
+          "browGap",
+          "spacing"
+        ],
+        "when": {
+          "smile": [
+            "lift"
+          ],
+          "browGap": [
+            "high"
+          ],
+          "spacing": [
+            "wide"
+          ]
+        },
+        "text": "Gently lifted mouth corners, a spacious brow-to-eye area, and wider eye spacing create an open expression receptive to new ideas. For a daily reading, this pairing suits meetings and discussion; important decisions should still rely on concrete information, not excitement alone."
       }
     ]
   }
