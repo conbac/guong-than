@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - mirrora-international
+      - feature/mirrora-online-ai-first
     paths:
       - 'index.html'
       - 'package.json'
@@ -12,6 +13,8 @@ on:
       - 'locales/**'
       - 'scripts/**'
       - 'branding/**'
+      - 'ai/**'
+      - 'gateway/**'
       - '.github/workflows/web-check.yml'
 
 permissions:
