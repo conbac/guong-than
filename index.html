@@ -771,6 +771,7 @@ function detectFeatureQuestion(question) {
 function detectQuestionIntent(question) {
   const text = norm(String(question || ''));
   const matches = words => words.some(word => text.includes(norm(word)));
+  if (matches(['nói rõ hơn','nói kỹ hơn','cụ thể hơn','phân tích sâu hơn','giải thích thêm','cho ví dụ','ví dụ cụ thể','elaborate','in more detail','explain further','give an example','be more specific'])) return 'detail';
   if (matches([
     'ưu nhược điểm','ưu điểm và nhược điểm','mặt tốt và mặt xấu','tốt hay xấu',
     'hay hay dở','hay dở','được và mất','được mất','lợi và hại','lợi hại',
@@ -796,7 +797,7 @@ function detectQuestionIntent(question) {
 function resolveQuestionContext(question, previous = null) {
   const raw = String(question || '').trim();
   const normalized = norm(raw);
-  const followUp = /^(con|vay|the|the con|con ve|vay con|con nhu|and|what about|how about|then|also)\b/.test(normalized)
+  const followUp = /^(con|vay|the|the con|con ve|vay con|con nhu|noi ro hon|noi ky hon|cu the hon|phan tich sau hon|giai thich them|cho vi du|vi du cu the|elaborate|in more detail|explain further|give an example|be more specific|and|what about|how about|then|also)\b/.test(normalized)
     || /\b(con nua|con dieu gi|con diem|con phan|what else|and what|how about)\b/.test(normalized);
   const currentFeature = detectFeatureQuestion(raw);
   const currentTopic = detectTopic(raw).topic;
