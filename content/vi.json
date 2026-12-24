@@ -255,7 +255,8 @@
       "positive": "Xét về {topic}, nét {feature} có mặt thuận là: {strengths}.",
       "negative": "Xét về {topic}, điểm cần dè chừng ở nét {feature} là: {watchouts}. Đây là mặt hạn chế theo lối luận truyền thống, không phải khuyết điểm cố định của ngươi.",
       "compare": "Xét về {topic}, mặt thuận của {feature}: {strengths} Mặt cần tiết chế: {watchouts}.",
-      "meaning": "Theo nhân tướng học truyền thống, {feature} gắn với {topic}: {meaning} Điểm đáng phát huy là {strengths} Điều nên lưu ý là {watchouts}."
+      "meaning": "Theo nhân tướng học truyền thống, {feature} gắn với {topic}: {meaning} Điểm đáng phát huy là {strengths} Điều nên lưu ý là {watchouts}.",
+      "detail": "Nói sâu hơn về {topic}, nét {feature} được luận qua ba lớp: ý nghĩa chính là {meaning}; sở trường có thể phát huy là {strengths}; điểm dễ thành bất lợi là {watchouts}."
     }
   },
   "traitDepth": {
