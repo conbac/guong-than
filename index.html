@@ -1516,6 +1516,35 @@ function takeSnapshot() {
 
 let lastQuestionContext = null;
 
+// MIRRORA AI Gateway: only text-derived observations and local bank references are sent.
+// Camera frames, snapshots, and raw face images never leave the device.
+async function requestAiInterpretation({ question, facePart, faceShape, observation, language }) {
+  const controller = new AbortController();
+  const timeout = setTimeout(() => controller.abort(), 12000);
+  try {
+    const response = await fetch('https://mirrora-ai-gateway.nhactui2017.workers.dev/v1/interpret', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        question: String(question || '').slice(0, 320),
+        facePart: String(facePart || 'toàn bộ khuôn mặt').slice(0, 100),
+        faceShape: String(faceShape || '').slice(0, 160),
+        observation: String(observation || '').slice(0, 1400),
+        language: language === 'en' ? 'en' : 'vi'
+      }),
+      signal: controller.signal
+    });
+    if (!response.ok) throw new Error('AI Gateway HTTP ' + response.status);
+    const data = await response.json();
+    if (!data || data.ok !== true || typeof data.answer !== 'string' || !data.answer.trim()) {
+      throw new Error('AI Gateway returned an invalid answer');
+    }
+    return data.answer.trim().slice(0, 2400);
+  } finally {
+    clearTimeout(timeout);
+  }
+}
+
 async function ask(raw) {
   const q = (raw || '').trim();
   if (state === 'boot' || state === 'thinking' || state === 'error') return;
@@ -1548,7 +1577,53 @@ async function ask(raw) {
 
   const med = median(buf);
   window.__gtSamples = buf.slice(-24);
-  const reading = buildReading(classify(med), resolvedQuestion.topic || det.topic, todayStr(), med, nextSalt(), det, resolvedQuestion.question);
+  const labels = classify(med);
+  const reading = buildReading(labels, resolvedQuestion.topic || det.topic, todayStr(), med, nextSalt(), det, resolvedQuestion.question);
+
+  // Give the model the exact measured region and the matching local-bank wording.
+  // The local reading remains the fallback if the network or AI provider is unavailable.
+  if (!reading.lowQuality) {
+    try {
+      const feature = resolvedQuestion.featureId
+        ? FEATURE_QUESTIONS.find(item => item.id === resolvedQuestion.featureId)
+        : detectFeatureQuestion(resolvedQuestion.question);
+      const featureKeys = feature?.keys || [];
+      const measured = featureKeys.map(key => {
+        if (key === 'shape') {
+          return activeReadingContent?.observations?.shape ||
+            activeReadingContent?.open?.[labels.shape] || labels.shape;
+        }
+        return FEATURE_OBS[key]?.[labels[key]] || '';
+      }).filter(Boolean);
+      const bankReference = (reading.paras || []).map(p => p.text).filter(Boolean).join(' ');
+      const observation = [
+        measured.length ? 'Camera-derived geometric observations: ' + measured.join(' ') : '',
+        bankReference ? 'Relevant local interpretation-bank reference: ' + bankReference : ''
+      ].filter(Boolean).join('\n');
+      const aiAnswer = await requestAiInterpretation({
+        question: resolvedQuestion.question,
+        facePart: resolvedQuestion.featurePhrase || feature?.title || reading.name || 'toàn bộ khuôn mặt',
+        faceShape: labels.shape || '',
+        observation,
+        language: i18n && i18n.getLocale() === 'en' ? 'en' : 'vi'
+      });
+      const focus = feature ? (FEATURE_FOCUS[feature.keys[0]] || 'face') : 'face';
+      const aiParas = aiAnswer.split(/\n+/).map(part => part.trim().replace(/^[-•*]\s*/, '')).filter(Boolean);
+      reading.paras = (aiParas.length ? aiParas : [aiAnswer]).map((text, index) => ({
+        text,
+        cls: index === 0 ? 'trait' : 'close',
+        focus
+      }));
+      reading.closing = aiAnswer;
+      reading.cardText = aiAnswer.slice(0, 330);
+      reading.speech = aiAnswer;
+      reading.aiGenerated = true;
+    } catch (error) {
+      console.warn('MIRRORA AI Gateway unavailable; keeping local interpretation:', error);
+      setHint(tr('camera.aiFallback', '✨ Kết nối AI chưa sẵn sàng. Gương vẫn luận giải bằng ngân hàng nội dung có sẵn.'));
+    }
+  }
+
   lastQuestionContext = {
     featureId: resolvedQuestion.featureId,
     featurePhrase: resolvedQuestion.featurePhrase,
