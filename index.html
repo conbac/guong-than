@@ -1588,7 +1588,7 @@ async function ask(raw) {
         const answer = onlineResult.answer.trim();
         reading = {
           name: aiContext.featureName,
-          paras: answer.split(/\\n{2,}/).map(text => text.trim()).filter(Boolean)
+          paras: answer.split(/\n{2,}/).map(text => text.trim()).filter(Boolean)
             .slice(0, 3).map(text => ({ text, cls: 'trait' })),
           speech: answer,
           cardText: answer.slice(0, 330),
