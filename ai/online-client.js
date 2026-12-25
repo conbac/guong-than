@@ -2,7 +2,7 @@
 (function(root){
  "use strict";
  const endpoint=String((root.MIRRORA_CONFIG||{}).aiGatewayUrl||"").replace(/\/$/,"");
- function hasConsent(){
+ async function hasConsent(){
   try{
    const prior=sessionStorage.getItem("mirrora_online_ai_consent");
    if(prior==="yes")return true;
@@ -11,7 +11,9 @@
    const message=en
     ?"Use online AI for this session? MIRRORA sends your question, selected face-feature name, and measured text observations only. No face photo, camera video, microphone audio, or raw face landmarks are sent. Cancel uses the local fallback."
     :"Dùng AI trực tuyến trong phiên này? MIRRORA chỉ gửi câu hỏi, tên bộ phận được hỏi và mô tả hình học đo được. Không gửi ảnh khuôn mặt, video camera, âm thanh micro hay tọa độ nhận diện. Chọn Hủy để dùng ngân hàng nội dung dự phòng.";
-   const accepted=typeof root.confirm==="function"&&root.confirm(message);
+   const accepted=typeof root.MIRRORA_REQUEST_AI_CONSENT==="function"
+    ? await root.MIRRORA_REQUEST_AI_CONSENT(message)
+    : typeof root.confirm==="function"&&root.confirm(message);
    sessionStorage.setItem("mirrora_online_ai_consent",accepted?"yes":"no");
    return accepted;
   }catch(_){return false}
@@ -35,8 +37,8 @@
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
      question:String(input.question||"").slice(0,320)+
-      "\\nIntent: "+String(input.intent||"direct answer")+
-      ". Answer the user's actual question using independent reasoning. Do not imitate a fixed template or reuse stock paragraphs. Begin with the direct answer, then explain only relevant measured features and their traditional cultural meaning. Vary structure naturally according to the question. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
+      "\nIntent: "+String(input.intent||"direct answer")+
+      ". Give a specific answer to this exact question, not a generic face-reading overview. Start with the conclusion in the first sentence. Use at most 2 short paragraphs and about 90-130 Vietnamese words (or equivalent concise English). Discuss only the named facial feature and only the supplied measurements. For a pros/cons question, state one grounded strength and one grounded limitation. Do not repeat the question, add a generic introduction, moral lesson, practical advice, disclaimer, summary, or closing paragraph. Stop as soon as the question is answered. Vary reasoning naturally; never use a fixed template. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
      observation:(observation+
       "\\n\\nBOUNDARIES: These are the only available observations about this face. They describe geometry, not personality or destiny. Independently reason from the exact question and traditional face-reading culture. Do not use local-bank wording. Do not invent facial details, measurements, Five-Element assignments, personality traits, or predictions. If evidence is insufficient, say so explicitly.").slice(0,1400),
@@ -58,7 +60,7 @@
    const safe=ai.getSafeResponse(analysis,{});
    return safe?{answer:safe,provider:"local-safe"}:null;
   }
-  if(!hasConsent())return null;
+  if(!await hasConsent())return null;
   const evidence=Array.isArray(data.evidence)?data.evidence.slice(0,5):[];
   let answer=await request({...data,evidence,intent:analysis.intent});
   if(!answer)return null;
