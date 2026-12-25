@@ -14,6 +14,7 @@ on:
       - 'capacitor.config.json'
       - 'branding/**'
       - 'content/**'
+      - 'ai/**'
       - 'locales/**'
       - '.github/workflows/android-apk.yml'
 
