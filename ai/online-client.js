@@ -37,7 +37,7 @@
     headers:{"content-type":"application/json"},
     body:JSON.stringify({
      question:String(input.question||"").slice(0,320)+
-      "\\nIntent: "+String(input.intent||"direct answer")+
+      "\nIntent: "+String(input.intent||"direct answer")+
       ". Give a specific answer to this exact question, not a generic face-reading overview. Start with the conclusion in the first sentence. Use at most 2 short paragraphs and about 90-130 Vietnamese words (or equivalent concise English). Discuss only the named facial feature and only the supplied measurements. For a pros/cons question, state one grounded strength and one grounded limitation. Do not repeat the question, add a generic introduction, moral lesson, practical advice, disclaimer, summary, or closing paragraph. Stop as soon as the question is answered. Vary reasoning naturally; never use a fixed template. Never invent observations, personality, fate, dates, or outcomes. If measurements are insufficient, say so clearly so the app can use its local fallback.",
      facePart:String(input.featureName||input.featureId||"toàn bộ khuôn mặt").slice(0,100),
      observation:(observation+
