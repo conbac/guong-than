@@ -93,13 +93,13 @@
     const featureName = norm(data.featureName || '');
     const featureAlias = featureName.replace(/^(dang|hinh|shape of) /, '');
     if (featureName && !text.includes(featureName) && !(featureAlias && text.includes(featureAlias))) issues.push('feature_not_explicit');
-    if (answer.length > 1100) issues.push('too_long');
+    if (answer.length > 800) issues.push('too_long');
     if (answer.trim().length < 45) issues.push('too_short');
     if (/khong du (du lieu|can cu)|chua du (du lieu|co so)|insufficient (evidence|measurements)|not enough (evidence|data)/.test(text)) issues.push('insufficient_evidence_use_fallback');
     if (/\b(chac chan se|nhat dinh se|so phan da an bai|you will definitely|your fate is sealed)\b/.test(text)) {
       issues.push('overconfident_prediction');
     }
-    if (/loi khuyen thuc te|quyet dinh cuoi cung|di san nhan tuong hoc/.test(text)) {
+    if (/loi khuyen thuc te|quyet dinh cuoi cung|di san nhan tuong hoc|hay luon tin tuong vao ban than|dieu quan trong nhat la|mong rang ban se|hy vong ban se|cuoi cung hay nho|nhin chung ban nen|hay tiep tuc phat huy|hay can nhac that ky truoc khi dua ra quyet dinh/.test(text)) {
       issues.push('generic_filler');
     }
     const evidenceText = (Array.isArray(data.evidence) ? data.evidence : []).map(item =>
@@ -137,9 +137,9 @@
       'Clearly frame interpretations as traditional folklore or symbolic cultural beliefs, not scientific facts.',
       'Do not diagnose health, infer protected traits, make certain predictions, or advise high-stakes financial decisions.',
       'Adapt tone: ' + analysis.tone + '. Intent: ' + analysis.intent + '.',
-      'Reason independently for each question. Vary structure and depth naturally; do not reuse a fixed answer template or stock paragraph. Be concise, specific, and use traditional terminology only when relevant and supported.',
+      'Reason independently for each question. Start with the direct conclusion. Use at most two short paragraphs, normally 90–130 Vietnamese words or equivalent English. Be specific and use traditional terminology only when relevant and supported.',
       'Mention a strength and a realistic limitation when the question asks for good/bad or pros/cons.',
-      'Avoid generic filler, moralizing, repeated stock advice, and generic closing advice. If evidence is weak or cannot answer the exact question, explicitly state that evidence is insufficient; do not guess.',
+      'Do not repeat the question, add generic introductions, moralizing, practical advice, disclaimers, summaries, or closing paragraphs. Stop immediately after answering the question. If evidence is weak or cannot answer the exact question, explicitly state that evidence is insufficient; do not guess.',
       'Question: ' + String(data.question || ''),
       'Feature: ' + String(data.featureName || analysis.featureId || 'not specified'),
       'Topic: ' + String(analysis.topic || 'general'),
