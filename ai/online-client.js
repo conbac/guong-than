@@ -2,7 +2,7 @@
 (function(root){
  "use strict";
  const endpoint=String((root.MIRRORA_CONFIG||{}).aiGatewayUrl||"").replace(/\/$/,"");
- function hasConsent(){
+ async function hasConsent(){
   try{
    const prior=sessionStorage.getItem("mirrora_online_ai_consent");
    if(prior==="yes")return true;
@@ -11,7 +11,9 @@
    const message=en
     ?"Use online AI for this session? MIRRORA sends your question, selected face-feature name, and measured text observations only. No face photo, camera video, microphone audio, or raw face landmarks are sent. Cancel uses the local fallback."
     :"Dùng AI trực tuyến trong phiên này? MIRRORA chỉ gửi câu hỏi, tên bộ phận được hỏi và mô tả hình học đo được. Không gửi ảnh khuôn mặt, video camera, âm thanh micro hay tọa độ nhận diện. Chọn Hủy để dùng ngân hàng nội dung dự phòng.";
-   const accepted=typeof root.confirm==="function"&&root.confirm(message);
+   const accepted=typeof root.MIRRORA_REQUEST_AI_CONSENT==="function"
+    ? await root.MIRRORA_REQUEST_AI_CONSENT(message)
+    : typeof root.confirm==="function"&&root.confirm(message);
    sessionStorage.setItem("mirrora_online_ai_consent",accepted?"yes":"no");
    return accepted;
   }catch(_){return false}
@@ -58,7 +60,7 @@
    const safe=ai.getSafeResponse(analysis,{});
    return safe?{answer:safe,provider:"local-safe"}:null;
   }
-  if(!hasConsent())return null;
+  if(!await hasConsent())return null;
   const evidence=Array.isArray(data.evidence)?data.evidence.slice(0,5):[];
   let answer=await request({...data,evidence,intent:analysis.intent});
   if(!answer)return null;
