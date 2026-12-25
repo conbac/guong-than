@@ -80,6 +80,27 @@ jobs:
           print("Android media permissions configured.")
           PY
 
+      - name: Declare Android Text-to-Speech service visibility
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          if "android.intent.action.TTS_SERVICE" not in s:
+              query = """  <queries>
+                  <intent>
+                      <action android:name="android.intent.action.TTS_SERVICE" />
+                  </intent>
+              </queries>
+          """
+              marker = "    <application"
+              if marker not in s:
+                  raise SystemExit("AndroidManifest.xml has no application element")
+              s = s.replace(marker, query + marker, 1)
+              p.write_text(s)
+          print("Android Text-to-Speech service visibility configured.")
+          PY
+
       - name: Prepare Android branding assets
         run: |
           mkdir -p assets
