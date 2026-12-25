@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="vi">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#090b1b">
+  <meta name="description" content="MIRRORA — trải nghiệm soi gương tương tác và khám phá nhân tướng học dân gian qua camera.">
+  <meta property="og:title" content="MIRRORA — Gặp chính mình qua chiếc gương huyền bí">
+  <meta property="og:description" content="Một trải nghiệm soi gương tương tác, nơi ngươi khám phá những nét tướng của chính mình.">
+  <meta property="og:type" content="website">
+  <title>MIRRORA — Gặp chính mình qua chiếc gương huyền bí</title>
+  <style>
+    :root{color-scheme:dark;--bg:#090b1b;--panel:#11152b;--gold:#e9c875;--gold2:#a77b35;--text:#f7f0df;--muted:#b7b5c8;--line:rgba(233,200,117,.22)}
+    *{box-sizing:border-box}
+    html{scroll-behavior:smooth}
+    body{margin:0;background:radial-gradient(ellipse at 50% -15%,#29245b 0%,#11142b 38%,var(--bg) 72%);color:var(--text);font-family:Georgia,"Times New Roman",serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}
+    .wrap{width:min(1120px,calc(100% - 40px));margin:auto}
+    header{height:76px;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid rgba(255,255,255,.07)}
+    .brand{display:flex;align-items:center;gap:11px;font-size:20px;letter-spacing:3px;color:var(--gold);font-weight:700}
+    .brand-mark{width:38px;height:38px;border:1px solid var(--gold);border-radius:50%;display:grid;place-items:center;box-shadow:0 0 22px rgba(233,200,117,.18);font-size:21px}
+    nav{display:flex;gap:26px;color:var(--muted);font:14px Arial,sans-serif}
+    nav a:hover{color:var(--gold)}
+    .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 24px;border-radius:999px;background:linear-gradient(135deg,#f7e7b0,#d6ad58 60%,#b98736);color:#201707;font:700 15px Arial,sans-serif;box-shadow:0 8px 32px rgba(218,174,83,.2);transition:transform .2s,box-shadow .2s}
+    .btn:hover{transform:translateY(-2px);box-shadow:0 12px 38px rgba(218,174,83,.3)}
+    .btn.secondary{background:transparent;color:var(--gold);border:1px solid var(--line);box-shadow:none}
+    .hero{min-height:650px;display:grid;grid-template-columns:1.05fr .95fr;align-items:center;gap:48px;padding:76px 0 90px}
+    .eyebrow{font:12px Arial,sans-serif;letter-spacing:3px;text-transform:uppercase;color:var(--gold);margin:0 0 20px}
+    h1{font-size:clamp(42px,6vw,70px);line-height:1.08;letter-spacing:-1.5px;font-weight:500;margin:0 0 22px}
+    h1 span{color:var(--gold);font-style:italic}
+    .intro{font-size:19px;color:#d4d0df;max-width:570px;margin:0 0 32px}
+    .actions{display:flex;gap:13px;flex-wrap:wrap}
+    .micro{font:12px/1.6 Arial,sans-serif;color:#8f90a9;margin-top:22px}
+    .mirror-stage{min-height:430px;display:grid;place-items:center;position:relative}
+    .halo{position:absolute;width:min(420px,90%);aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,rgba(123,95,202,.23),rgba(233,200,117,.06) 45%,transparent 70%);filter:blur(5px)}
+    .mirror{position:relative;width:min(300px,72vw);height:390px;border-radius:48% 48% 44% 44%;padding:10px;background:linear-gradient(135deg,#fff0bd,#a8792d 25%,#f2d98d 48%,#7f5b25 72%,#e5c477);box-shadow:0 0 45px rgba(233,200,117,.22),0 0 120px rgba(102,77,181,.22)}
+    .glass{height:100%;border-radius:48% 48% 44% 44%;border:1px solid rgba(255,255,255,.24);background:radial-gradient(ellipse at 50% 32%,#423779,#17162e 62%,#080a18);display:flex;align-items:center;justify-content:center;flex-direction:column;text-align:center;padding:24px;overflow:hidden;position:relative}
+    .glass:before,.glass:after{content:"";position:absolute;border:1px solid rgba(233,200,117,.2);border-radius:50%;width:220px;height:220px}
+    .glass:after{width:280px;height:280px}
+    .reflection{font-size:76px;color:var(--gold);filter:drop-shadow(0 0 22px rgba(233,200,117,.5));z-index:1}
+    .glass strong{z-index:1;font-size:18px;letter-spacing:2px;color:#f7e8bd;margin-top:10px}
+    .glass small{z-index:1;color:#b9b1d1;font:12px Arial,sans-serif;margin-top:7px}
+    .float-note{position:absolute;right:0;bottom:44px;background:rgba(17,21,43,.9);border:1px solid var(--line);border-radius:14px;padding:12px 16px;color:#d9d2e7;font:12px/1.5 Arial,sans-serif;box-shadow:0 12px 35px rgba(0,0,0,.25)}
+    .section{padding:76px 0;border-top:1px solid rgba(255,255,255,.07)}
+    .section-head{text-align:center;max-width:700px;margin:0 auto 38px}
+    h2{font-size:clamp(30px,4vw,43px);font-weight:500;line-height:1.2;margin:0 0 14px}
+    .section-head p{color:var(--muted);margin:0;font-size:16px}
+    .cards{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(145deg,rgba(255,255,255,.055),rgba(255,255,255,.018));border:1px solid var(--line);border-radius:18px;padding:26px}
+    .card .symbol{font-size:27px;color:var(--gold);margin-bottom:14px}
+    .card h3{font-size:20px;font-weight:500;margin:0 0 9px}
+    .card p{font:14px/1.7 Arial,sans-serif;color:var(--muted);margin:0}
+    .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;counter-reset:step}
+    .step{position:relative;padding-left:58px}
+    .step:before{counter-increment:step;content:"0" counter(step);position:absolute;left:0;top:0;color:var(--gold);font-size:28px}
+    .step h3{font-weight:500;margin:0 0 8px;font-size:19px}
+    .step p{margin:0;color:var(--muted);font:14px/1.7 Arial,sans-serif}
+    .cta{padding:62px 28px;text-align:center;border:1px solid var(--line);border-radius:24px;background:radial-gradient(ellipse at 50% 0%,rgba(100,78,165,.25),rgba(17,21,43,.5) 70%)}
+    .cta p{color:var(--muted);margin:0 auto 26px;max-width:600px}
+    footer{padding:30px 0 42px;color:#85869e;font:12px/1.7 Arial,sans-serif}
+    footer .foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.07);padding-top:22px}
+    @media(max-width:760px){.wrap{width:min(100% - 30px,560px)}header{height:66px}nav{display:none}.hero{grid-template-columns:1fr;gap:12px;padding:60px 0 64px;text-align:center;min-height:0}.intro{font-size:17px;margin-left:auto;margin-right:auto}.actions{justify-content:center}.mirror-stage{min-height:390px}.mirror{height:350px;width:260px}.float-note{right:2%;bottom:18px}.cards,.steps{grid-template-columns:1fr}.section{padding:58px 0}.card{padding:22px}.step{min-height:70px}}
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{transition:none!important}}
+  </style>
+</head>
+<body>
+  <header class="wrap">
+    <a class="brand" href="./" aria-label="MIRRORA trang chủ"><span class="brand-mark">✧</span><span>MIRRORA</span></a>
+    <nav aria-label="Điều hướng"><a href="#experience">Trải nghiệm</a><a href="#how">Cách bắt đầu</a><a href="#about">Về MIRRORA</a></nav>
+    <a class="btn" href="../" aria-label="Mở ứng dụng MIRRORA">Mở ứng dụng <span aria-hidden="true">↗</span></a>
+  </header>
+
+  <main>
+    <section class="hero wrap">
+      <div>
+        <p class="eyebrow">A mirror beyond reflection</p>
+        <h1>Gặp chính mình<br>qua chiếc gương <span>huyền bí.</span></h1>
+        <p class="intro">MIRRORA đưa trải nghiệm soi gương quen thuộc thành một hành trình khám phá những nét tướng của chính ngươi — bằng camera, câu hỏi và những lời luận mang sắc thái văn hóa Á Đông.</p>
+        <div class="actions">
+          <a class="btn" href="../">Bắt đầu soi gương <span aria-hidden="true">→</span></a>
+          <a class="btn secondary" href="#experience">Khám phá trải nghiệm</a>
+        </div>
+        <p class="micro">Mở bằng trình duyệt hỗ trợ camera. Hãy cấp quyền camera khi ứng dụng yêu cầu.</p>
+      </div>
+      <div class="mirror-stage" aria-label="Hình minh họa chiếc gương MIRRORA">
+        <div class="halo"></div>
+        <div class="mirror"><div class="glass"><div class="reflection">✧</div><strong>MIRRORA</strong><small>THE MIRROR WITHIN</small></div></div>
+        <div class="float-note">Soi chiếu · Khám phá · Chiêm nghiệm</div>
+      </div>
+    </section>
+
+    <section class="section" id="experience">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">The experience</p><h2>Một chiếc gương. Nhiều điều để khám phá.</h2><p>Không chỉ nhìn thấy hình ảnh phản chiếu, ngươi còn có thể đặt câu hỏi về những nét tướng mình muốn tìm hiểu.</p></div>
+        <div class="cards">
+          <article class="card"><div class="symbol">◉</div><h3>Soi gương tương tác</h3><p>Dùng camera để nhận diện khuôn mặt và theo dõi chuyển động trong lúc trải nghiệm.</p></article>
+          <article class="card"><div class="symbol">✧</div><h3>Hỏi về từng nét tướng</h3><p>Chọn điều ngươi tò mò — như mắt, mũi hay dáng khuôn mặt — và nhận lời luận tập trung vào câu hỏi.</p></article>
+          <article class="card"><div class="symbol">❖</div><h3>Sắc thái Á Đông</h3><p>Khám phá những biểu tượng trong nhân tướng học dân gian qua cách kể chuyện huyền bí, gần gũi.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="how">
+      <div class="wrap">
+        <div class="section-head"><p class="eyebrow">How to begin</p><h2>Chỉ ba bước để bắt đầu.</h2><p>Trải nghiệm trực tiếp trên trình duyệt, không cần cài đặt thêm cho lần mở đầu tiên.</p></div>
+        <div class="steps">
+          <div class="step"><h3>Mở MIRRORA</h3><p>Chạm nút “Mở ứng dụng” để đi đến chiếc gương tương tác.</p></div>
+          <div class="step"><h3>Cho phép camera</h3><p>Đặt khuôn mặt trong khung hình và giữ ánh sáng đủ rõ để camera nhận diện tốt.</p></div>
+          <div class="step"><h3>Đặt câu hỏi</h3><p>Chọn một nét tướng hoặc tự hỏi điều ngươi muốn khám phá.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="about">
+      <div class="wrap">
+        <div class="cta">
+          <p class="eyebrow">Your reflection, your story</p>
+          <h2>Chiếc gương đã sẵn sàng.</h2>
+          <p>MIRRORA là trải nghiệm nhân tướng học dân gian mang tính giải trí và khám phá văn hóa; lời luận không phải kết luận khoa học, chẩn đoán hay dự đoán chắc chắn về tương lai.</p>
+          <a class="btn" href="../">Mở MIRRORA ngay <span aria-hidden="true">↗</span></a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="wrap"><div class="foot"><span>© <span id="year">2026</span> MIRRORA. All rights reserved.</span><span>Made for curiosity, reflection and wonder.</span></div></footer>
+  <script>document.getElementById('year').textContent = new Date().getFullYear();</script>
+</body>
+</html>
