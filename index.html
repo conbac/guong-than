@@ -151,7 +151,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
     <div style="display:flex;gap:6px">
       <button class="icon" id="spotToggle" title="Bật/tắt hiệu ứng soi khuôn mặt" aria-label="Bật/tắt hiệu ứng soi" data-i18n-title="mirror.spotlight" data-i18n-aria-label="mirror.spotlight" aria-pressed="false">🔦</button>
       <button class="icon" id="geometryToggle" title="Bật/tắt bản đồ hình học" data-i18n-title="mirror.geometry">📐</button>
-      <button class="icon" id="sound" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔇</button>
+      <button class="icon" id="sound" title="Bật/tắt giọng gương" data-i18n-title="mirror.sound">🔊</button>
     </div>
   </div>
   <div class="mirror" id="mirror">
@@ -216,7 +216,8 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 {
   "imports": {
     "@capacitor/core": "https://esm.sh/@capacitor/core@6.2.1",
-    "@capacitor-community/speech-recognition": "https://esm.sh/@capacitor-community/speech-recognition@6.0.1?external=@capacitor/core"
+    "@capacitor-community/speech-recognition": "https://esm.sh/@capacitor-community/speech-recognition@6.0.1?external=@capacitor/core",
+    "@capacitor-community/text-to-speech": "https://esm.sh/@capacitor-community/text-to-speech@6.0.0?external=@capacitor/core"
   }
 }
 </script>
@@ -1043,7 +1044,8 @@ if (DEBUG) dbg.style.display = 'block';
 
 let faceMesh = null, busy = false, errCount = 0, stream = null, running = false, lastTs = 0, loopActive = false;
 let starting = false; // Khóa chống nhấn khởi động nhiều lần khi camera/model còn đang tải.
-let buf = [], goodFrames = 0, missingFrames = 0, state = 'boot', soundOn = false;
+let NativeTextToSpeech = null;
+let buf = [], goodFrames = 0, missingFrames = 0, state = 'boot', soundOn = true;
 let typingToken = 0, skipTyping = false, lastReading = null, snapshot = null, lastHint = '', lastSpokenText = '', activeRecognition = null;
 let activeReadingParas = null, readingProgress = 0, readingCharProgress = 0, stateBeforeLost = null;
 let manualSpotOn = false; // Khai báo sớm để luồng khởi động và lời thoại luôn đọc được trạng thái nút soi.
@@ -1126,8 +1128,41 @@ function pickVoice() {
   const male = candidates.find(v => /\bmale\b|\bnam\b/i.test(v.name + ' ' + v.voiceURI) && !/female/i.test(v.name + ' ' + v.voiceURI));
   return male || candidates[0] || null;
 }
-function speak(text) {
+async function speak(text) {
   if (!soundOn || !text) return false;
+  lastSpokenText = text;
+  const locale = currentSpeechLocale();
+
+  // Android WebView uses the native Android TTS engine; browser speechSynthesis
+  // remains the playback path for the ordinary web version.
+  if (isNativeAndroid) {
+    if (!NativeTextToSpeech) {
+      setHint(tr('camera.speechUnavailable', '🔈 Chưa tải được bộ đọc văn bản Android. Gương vẫn hiển thị lời luận giải.'));
+      return false;
+    }
+    try {
+      const support = await NativeTextToSpeech.isLanguageSupported({ lang: locale });
+      if (!support || !support.supported) {
+        setHint(tr('camera.speechUnavailable', locale === 'en-US'
+          ? '🔈 No English voice is installed. Install an English speech voice in Android Settings → Text-to-speech output.'
+          : '🔈 Máy chưa có giọng đọc tiếng Việt. Hãy cài dữ liệu giọng nói tiếng Việt trong Cài đặt Android → Đầu ra chuyển văn bản thành giọng nói.'));
+        return false;
+      }
+      await NativeTextToSpeech.stop().catch(() => {});
+      await NativeTextToSpeech.speak({
+        text: String(text).slice(0, 4000), lang: locale,
+        rate: 0.88, pitch: 0.80, volume: 1, queueStrategy: 0
+      });
+      return true;
+    } catch (error) {
+      console.warn('Native Android TTS error:', error);
+      setHint(tr('camera.speechError', locale === 'en-US'
+        ? '🔈 Android voice playback failed. Check the device Text-to-speech engine and media volume.'
+        : '🔈 Android không phát được giọng đọc. Hãy kiểm tra bộ đọc văn bản và âm lượng đa phương tiện.'));
+      return false;
+    }
+  }
+
   if (!('speechSynthesis' in window) || typeof SpeechSynthesisUtterance === 'undefined') {
     setHint(tr('camera.speechUnavailable', currentSpeechLocale() === 'en-US'
       ? '🔈 Speech playback is not supported on this device. The reading will remain visible as text.'
@@ -1174,7 +1209,7 @@ function speak(text) {
   }
 }
 // Một số trình duyệt chỉ công bố danh sách voice sau khi phát sự kiện voiceschanged.
-if ('speechSynthesis' in window) {
+if (!isNativeAndroid && 'speechSynthesis' in window) {
   speechSynthesis.getVoices();
   speechSynthesis.addEventListener?.('voiceschanged', () => {
     // Retry only after the browser publishes voices for the currently selected language.
@@ -1184,7 +1219,8 @@ if ('speechSynthesis' in window) {
 // Khi đổi ngôn ngữ, dừng câu đọc thuộc ngôn ngữ cũ nhưng không đụng tới camera,
 // kết quả đang hiển thị hoặc tiến trình nhận diện khuôn mặt.
 window.addEventListener('mirrora:localechange', () => {
-  if ('speechSynthesis' in window) speechSynthesis.cancel();
+  if (isNativeAndroid && NativeTextToSpeech) NativeTextToSpeech.stop().catch(error => console.warn('Could not stop native TTS after locale change:', error));
+  if (!isNativeAndroid && 'speechSynthesis' in window) speechSynthesis.cancel();
   // Stop native Android ASR too; its pending result must never cross locale boundaries.
   if (nativeRecognitionActive && NativeSpeechRecognition) {
     NativeSpeechRecognition.stop().catch(error => console.warn('Could not stop native speech after locale change:', error));
@@ -1199,8 +1235,10 @@ window.addEventListener('mirrora:localechange', () => {
 $('#sound').onclick = () => {
   soundOn = !soundOn;
   $('#sound').textContent = soundOn ? '🔊' : '🔇';
-  if (!soundOn && 'speechSynthesis' in window) speechSynthesis.cancel();
-  else if (soundOn && lastSpokenText) speak(lastSpokenText);
+  if (!soundOn) {
+    if (isNativeAndroid && NativeTextToSpeech) NativeTextToSpeech.stop().catch(() => {});
+    else if ('speechSynthesis' in window) speechSynthesis.cancel();
+  } else if (lastSpokenText) speak(lastSpokenText);
 };
 $('#replayBtn').onclick = () => { if (lastSpokenText) speak(lastSpokenText); };
 
@@ -1645,6 +1683,14 @@ if (isNativeAndroid) {
     NativeSpeechRecognition = speechModule.SpeechRecognition;
   } catch (error) {
     console.error('Native speech plugin could not load:', error);
+  }
+}
+if (isNativeAndroid) {
+  try {
+    const ttsModule = await import('@capacitor-community/text-to-speech');
+    NativeTextToSpeech = ttsModule.TextToSpeech;
+  } catch (error) {
+    console.error('Native Android TTS plugin could not load:', error);
   }
 }
 const micButton = $('#mic');
