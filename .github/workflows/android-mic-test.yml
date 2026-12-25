@@ -1,0 +1,87 @@
+name: Android microphone test APK
+
+on:
+  push:
+    branches:
+      - mirrora-international
+    paths:
+      - "index.html"
+      - "package.json"
+      - "capacitor.config.json"
+      - "locales/**"
+      - "content/**"
+      - "branding/**"
+      - ".github/workflows/android-mic-test.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build-android:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 20
+
+      - name: Set up Java
+        uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: "17"
+
+      - name: Install dependencies
+        run: npm install
+
+      - name: Build web assets
+        run: npm run build:web
+
+      - name: Generate Android project
+        run: npx cap add android
+
+      - name: Add Android camera and microphone permissions
+        run: |
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permissions = [
+              "android.permission.CAMERA",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ]
+          lines = "".join(
+              f'    <uses-permission android:name="{name}" />\n'
+              for name in permissions
+              if f'android:name="{name}"' not in s
+          )
+          start = s.find("<manifest")
+          if start < 0:
+              raise SystemExit("AndroidManifest.xml has no manifest root tag")
+          pos = s.find(">", start) + 1
+          s = s[:pos] + "\n" + lines + s[pos:]
+          p.write_text(s)
+          print("Android media permissions configured.")
+          PY
+
+      - name: Sync Capacitor plugins and Android assets
+        run: npx cap sync android
+
+      - name: Build debug APK
+        working-directory: android
+        run: |
+          chmod +x gradlew
+          ./gradlew assembleDebug
+
+      - name: Upload test APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: mirrora-android-mic-test
+          path: android/app/build/outputs/apk/debug/app-debug.apk
+          if-no-files-found: error
+          retention-days: 14

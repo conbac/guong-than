@@ -6,10 +6,15 @@ on:
     branches:
       - main
       - android-apk
+      - android-branding
+      - mirrora-international
     paths:
       - 'index.html'
       - 'package.json'
       - 'capacitor.config.json'
+      - 'branding/**'
+      - 'content/**'
+      - 'locales/**'
       - '.github/workflows/android-apk.yml'
 
 permissions:
@@ -27,6 +32,11 @@ jobs:
         with:
           node-version: '20'
 
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.x'
+
       - name: Set up Java
         uses: actions/setup-java@v4
         with:
@@ -34,7 +44,9 @@ jobs:
           java-version: '17'
 
       - name: Install dependencies
-        run: npm install --no-audit --no-fund
+        run: |
+          npm install --no-audit --no-fund
+          python -m pip install --disable-pip-version-check pillow
 
       - name: Prepare web assets
         run: npm run build:web
@@ -42,9 +54,47 @@ jobs:
       - name: Generate Android project
         run: npx cap add android
 
-      - name: Add Android camera permission
+      - name: Add Android camera and microphone permissions
         run: |
-          sed -i '/<manifest/a\    <uses-permission android:name="android.permission.CAMERA" />' android/app/src/main/AndroidManifest.xml
+          python - <<'PY'
+          from pathlib import Path
+          p = Path("android/app/src/main/AndroidManifest.xml")
+          s = p.read_text()
+          permissions = [
+              "android.permission.CAMERA",
+              "android.permission.RECORD_AUDIO",
+              "android.permission.MODIFY_AUDIO_SETTINGS",
+          ]
+          lines = "".join(
+              f'    <uses-permission android:name="{name}" />\n'
+              for name in permissions
+              if f'android:name="{name}"' not in s
+          )
+          start = s.find("<manifest")
+          if start < 0:
+              raise SystemExit("AndroidManifest.xml has no manifest root tag")
+          pos = s.find(">", start) + 1
+          s = s[:pos] + "\n" + lines + s[pos:]
+          p.write_text(s)
+          print("Android media permissions configured.")
+          PY
+
+      - name: Prepare Android branding assets
+        run: |
+          mkdir -p assets
+          cp branding/than-guong-icon-1024.png assets/icon-only.png
+          python - <<'PY'
+          from PIL import Image
+          from PIL.ImageOps import contain
+          source = Image.open("branding/than-guong-splash-1080x1920.png").convert("RGBA")
+          canvas = Image.new("RGBA", (2732, 2732), (20, 12, 43, 255))
+          fitted = contain(source, (2732, 2732))
+          canvas.alpha_composite(fitted, ((2732 - fitted.width) // 2, (2732 - fitted.height) // 2))
+          canvas.convert("RGB").save("assets/splash.png", quality=95)
+          PY
+
+      - name: Generate Android app icons and splash screens
+        run: npx @capacitor/assets generate --android
 
       - name: Sync Capacitor
         run: npx cap sync android
@@ -58,7 +108,7 @@ jobs:
       - name: Upload APK
         uses: actions/upload-artifact@v4
         with:
-          name: than-guong-android-debug
+          name: than-guong-android-branded-debug
           path: android/app/build/outputs/apk/debug/app-debug.apk
           if-no-files-found: error
           retention-days: 30
