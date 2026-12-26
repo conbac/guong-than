@@ -8,6 +8,7 @@ on:
       - android-apk
       - android-branding
       - mirrora-international
+      - fix/android-native-tts
     paths:
       - 'index.html'
       - 'package.json'
@@ -15,6 +16,7 @@ on:
       - 'branding/**'
       - 'content/**'
       - 'ai/**'
+      - 'scripts/**'
       - 'locales/**'
       - '.github/workflows/android-apk.yml'
 
