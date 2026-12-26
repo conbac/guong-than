@@ -1080,24 +1080,29 @@ async function typeParas(paras, track) {
     if (p.focus) {
       const changed = !(spot.mode === 'focus' && spot.key === p.focus);
       setSpot('focus', p.focus);
-      if (changed && !skipTyping) { await sleep(1000); if (!(await gate(tok))) return; }
+      if (changed && !skipTyping) { await sleep(350); if (!(await gate(tok))) return; }
     }
     const t = p.text;
     if (p.dots) { el.textContent = t; el.classList.add('dots'); continue; }
-    for (let i = 0; i < t.length; i += 3) {
+    // chạy chữ theo thời gian thực (không phụ thuộc nhịp vòng lặp): máy bận nhận diện mặt cũng không làm chữ trễ
+    const CPS = 85; let shown = 0, base = 0, t0 = performance.now();
+    while (shown < t.length) {
       if (tok !== typingToken) return;
-      if (paused && !(await gate(tok))) return;
-      if (skipTyping) { el.textContent = t; break; }
-      el.textContent = t.slice(0, i + 3);
-      if (track) readProg.c = Math.min(t.length, i + 3);
-      bubble.scrollTop = bubble.scrollHeight;
-      await sleep(20);
+      if (paused) { if (!(await gate(tok))) return; base = shown; t0 = performance.now(); }
+      if (skipTyping) break;
+      const want = Math.min(t.length, base + Math.ceil((performance.now() - t0) / 1000 * CPS));
+      if (want > shown) {
+        shown = want; el.textContent = t.slice(0, shown);
+        if (track) readProg.c = shown;
+        bubble.scrollTop = bubble.scrollHeight;
+      }
+      await sleep(25);
     }
     el.textContent = t;
     if (track) readProg.c = t.length;
     bubble.scrollTop = bubble.scrollHeight;
   }
-  if (useFocus) { await sleep(1400); if (tok === typingToken) setSpot('off'); }
+  if (useFocus) { await sleep(900); if (tok === typingToken) setSpot('off'); }
 }
 function remainingSpeech() {
   if (!activeParas) return '';
@@ -1117,7 +1122,7 @@ function nextSalt() {
 }
 /* ---------- giọng nói của gương ---------- */
 const TTS = 'speechSynthesis' in window;
-const VER = 'v15';
+const VER = 'v16';
 let viVoices = [], speakToken = 0, lastSpeech = '', tipShown = false;
 function loadVoices() { if (TTS) viVoices = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang) || /vi[eệ]t/i.test(v.name)); }
 if (TTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
