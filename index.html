@@ -1290,11 +1290,20 @@ function loadScript(src) {
     document.head.appendChild(el);
   });
 }
-/* Dùng bản MediaPipe FaceMesh tự host cùng trang (thư mục fm/): không phụ thuộc CDN hay máy chủ ngoài. */
+/* Android đóng gói MediaPipe trong www/vendor/face_mesh/.
+   Web Preview/GitHub Pages có thể chưa có thư mục này nên mới dùng CDN dự phòng. */
 async function loadModel() {
-  await loadScript('face_mesh.js');
+  const localBase = './vendor/face_mesh/';
+  const cdnBase = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/';
+  let modelBase = localBase;
+  try {
+    await loadScript(localBase + 'face_mesh.js');
+  } catch (localError) {
+    modelBase = cdnBase;
+    await loadScript(cdnBase + 'face_mesh.js');
+  }
   if (!window.FaceMesh) throw new Error('thiếu FaceMesh');
-  faceMesh = new window.FaceMesh({ locateFile: f => f });
+  faceMesh = new window.FaceMesh({ locateFile: f => modelBase + f });
   faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
   faceMesh.onResults(r => handleLandmarks((r.multiFaceLandmarks && r.multiFaceLandmarks[0]) || null));
   await faceMesh.initialize();
