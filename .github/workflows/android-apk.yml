@@ -9,6 +9,7 @@ on:
       - android-branding
       - mirrora-international
       - fix/android-native-tts
+      - fix/startup-splash-text-sync
     paths:
       - 'index.html'
       - 'package.json'

@@ -33,13 +33,15 @@ button{font-family:inherit;cursor:pointer}
 /* ---------- màn mở đầu: Gương Thần uy nghi ---------- */
 #splash{padding:0;justify-content:flex-end;align-items:center;position:relative;overflow:hidden;background:#05030f;transition:opacity .8s}
 #splash.out{opacity:0}
-#splash .sp-img{position:absolute;inset:0;background:#05030f url(splash.jpg) center 45%/cover no-repeat;animation:spzoom 5.2s ease-out forwards;opacity:0;animation-name:spzoom,spin;animation-duration:5.2s,1.6s;animation-fill-mode:forwards,forwards}
+#splash .sp-img{position:absolute;inset:0;background:#05030f url(./branding/than-guong-splash-1080x1920.png) center 45%/cover no-repeat;animation:spzoom 5.2s ease-out forwards;opacity:0;animation-name:spzoom,spin;animation-duration:5.2s,1.6s;animation-fill-mode:forwards,forwards}
 @keyframes spzoom{from{transform:scale(1.0)}to{transform:scale(1.14)}}
 @keyframes spin{to{opacity:1}}
 #splash .sp-shade{position:absolute;inset:0;background:radial-gradient(80% 60% at 50% 45%,rgba(0,0,0,0) 40%,rgba(3,2,12,.78) 100%),linear-gradient(180deg,rgba(3,2,12,.15) 55%,rgba(3,2,12,.92))}
 #splash .sp-text{position:relative;text-align:center;padding:0 20px calc(env(safe-area-inset-bottom) + 56px);opacity:0;animation:sptext 1.6s 1.1s forwards}
 #splash .sp-text h1{font-size:46px}
 #splash .sp-text p{margin:6px 0 0;color:#d9cfb6;font-size:17px;letter-spacing:1px}
+#splash .sp-status{display:block;margin-top:14px;color:#f1d18a;font:500 12px/1.4 system-ui,sans-serif;letter-spacing:1.4px;opacity:.82;transition:opacity .25s}
+#splash .sp-status.ready{color:#f3e9d2;opacity:1}
 #splash .sp-skip{position:absolute;right:14px;top:calc(env(safe-area-inset-top) + 12px);z-index:2;color:#b9acd6;font-size:13px;background:none;border:0;opacity:.7}
 @keyframes sptext{to{opacity:1}}
 /* ---------- Thần Gương mờ ảo hiện trong gương ---------- */
@@ -127,7 +129,7 @@ video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:satura
 <section id="splash" class="screen active">
   <div class="sp-img"></div><div class="sp-shade"></div>
   <button class="sp-skip" id="spSkip">Bỏ qua ›</button>
-  <div class="sp-text"><h1>Gương Thần</h1><p>Ngươi muốn biết điều gì?</p></div>
+  <div class="sp-text"><h1>Gương Thần</h1><p>Ngươi muốn biết điều gì?</p><small id="splashStatus" class="sp-status">Đang khởi động MIRRORA…</small></div>
 </section>
 
 <section id="intro" class="screen">
@@ -202,6 +204,34 @@ video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:satura
 
 <noscript>Gương Thần cần bật JavaScript.</noscript>
 
+<script>
+/* Splash độc lập với module chính: luôn tự báo sẵn sàng và đóng, kể cả khi module khởi tạo lỗi. */
+(() => {
+  const splash = document.getElementById('splash');
+  const intro = document.getElementById('intro');
+  const status = document.getElementById('splashStatus');
+  if (!splash || !intro) return;
+  let finished = false;
+  function finishSplash() {
+    if (finished) return;
+    finished = true;
+    if (status) {
+      status.textContent = 'MIRRORA đã sẵn sàng';
+      status.classList.add('ready');
+    }
+    setTimeout(() => {
+      splash.classList.add('out');
+      setTimeout(() => {
+        splash.classList.remove('active');
+        intro.classList.add('active');
+      }, 700);
+    }, 650);
+  }
+  splash.addEventListener('click', finishSplash);
+  window.addEventListener('load', () => setTimeout(finishSplash, 2300), { once: true });
+  setTimeout(finishSplash, 6500);
+})();
+</script>
 <script src="./vendor/text-to-speech.js"></script>
 <script type="module">
 
@@ -1004,14 +1034,6 @@ let smoothLm = null, missing = 0, lost = false, paused = false, spotSaved = null
 let activeParas = null, readProg = { i: 0, c: 0 }, readDone = true;
 async function gate(tok) { while (paused && tok === typingToken) await sleep(150); return tok === typingToken; }
 
-let splashDone = false;
-function endSplash() {
-  if (splashDone) return; splashDone = true;
-  const sp = document.getElementById('splash'); sp.classList.add('out');
-  setTimeout(() => { if (state === 'boot' && !running) showScreen('intro'); }, 700);
-}
-setTimeout(endSplash, 4200);
-document.getElementById('splash').addEventListener('click', endSplash);
 /* Thần Gương hiện mờ ảo, rõ dần; khi camera nhận ra mặt người chơi thì tan đi */
 const spiritEl = document.getElementById('spirit');
 const spirit = { on: false, gone: false, t0: 0, a: 0 };
@@ -1086,7 +1108,7 @@ async function typeParas(paras, track) {
     const t = p.text;
     if (p.dots) { el.textContent = t; el.classList.add('dots'); continue; }
     // chạy chữ theo thời gian thực (không phụ thuộc nhịp vòng lặp): máy bận nhận diện mặt cũng không làm chữ trễ
-    const CPS = 85; let shown = 0, base = 0, t0 = performance.now();
+    const CPS = Math.max(14, Math.round(17 * (VOICE_PRESETS[voiceKey]?.rate || 0.9) / 0.9)); let shown = 0, base = 0, t0 = performance.now();
     while (shown < t.length) {
       if (tok !== typingToken) return;
       if (paused) { if (!(await gate(tok))) return; base = shown; t0 = performance.now(); }
