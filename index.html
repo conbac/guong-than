@@ -202,6 +202,7 @@ video{width:100%;height:100%;object-fit:cover;transform:scaleX(-1);filter:satura
 
 <noscript>Gương Thần cần bật JavaScript.</noscript>
 
+<script src="./vendor/text-to-speech.js"></script>
 <script type="module">
 
 /*PURE:BEGIN*/
@@ -1121,11 +1122,15 @@ function nextSalt() {
   catch (e) { return String(Date.now()); }
 }
 /* ---------- giọng nói của gương ---------- */
-const TTS = 'speechSynthesis' in window;
-const VER = 'v16';
+const BrowserTTS = 'speechSynthesis' in window;
+const NativeTTS = window.MirroraTTS && window.MirroraTTS.TextToSpeech;
+const IS_NATIVE_ANDROID = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android');
+const USE_NATIVE_TTS = IS_NATIVE_ANDROID && !!NativeTTS;
+const TTS = USE_NATIVE_TTS || BrowserTTS;
+const VER = USE_NATIVE_TTS ? 'v17-native' : 'v17-web';
 let viVoices = [], speakToken = 0, lastSpeech = '', tipShown = false;
-function loadVoices() { if (TTS) viVoices = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang) || /vi[eệ]t/i.test(v.name)); }
-if (TTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
+function loadVoices() { if (BrowserTTS && !USE_NATIVE_TTS) viVoices = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang) || /vi[eệ]t/i.test(v.name)); }
+if (BrowserTTS && !USE_NATIVE_TTS) { loadVoices(); try { speechSynthesis.addEventListener('voiceschanged', loadVoices); } catch (e) { speechSynthesis.onvoiceschanged = loadVoices; } }
 const VOICE_PRESETS = {
   warm:    { name: 'Trầm ấm',  rate: 0.9,  pitch: 0.92 },
   natural: { name: 'Tự nhiên', rate: 1.0,  pitch: 1.0 },
@@ -1134,29 +1139,30 @@ const VOICE_PRESETS = {
 let voiceKey = (() => { try { return localStorage.getItem('gt_voice') || 'warm'; } catch (e) { return 'warm'; } })();
 if (!VOICE_PRESETS[voiceKey]) voiceKey = 'warm';
 function voiceList() { return viVoices.slice().sort((a, b) => voiceScore(b) - voiceScore(a)); }
-function voiceScore(v) {                         // chấm điểm giọng: ưu tiên giọng nam, giọng cài sẵn, tránh giọng nữ
+function voiceScore(v) {
   const id = v => v.name + ' ' + v.voiceURI;
   const score = v => {
     const n = id(v); let sc = 0;
     if (/female|nữ|-vif-/i.test(n)) sc -= 5;
     if (/male|nam\b|-vi[dce]-|\bvid\b|\bvic\b/i.test(n) && !/female/i.test(n)) sc += 5;
-    if (v.localService !== false) sc += 4;                     // giọng cài sẵn trên máy: ổn định, không cần mạng
+    if (v.localService !== false) sc += 4;
     if (/neural|natural|enhanced|premium/i.test(n)) sc += 1;
     return sc;
   };
   return score(v);
 }
 function pickVoice() { return voiceList()[0]; }
-function cleanSpeech(t) {                        // bỏ ký hiệu, biểu tượng làm giọng đọc vấp, rè hoặc đọc sai
+function cleanSpeech(t) {
   return String(t).replace(/\[[^\]]*\]/g, ' ').replace(/[\p{Extended_Pictographic}\uFE0F•·]/gu, ' ')
     .replace(/[“”"«»]/g, '').replace(/\s*[—–]\s*/g, ', ').replace(/(\d+)\s*%/g, '$1 phần trăm')
     .replace(/\s*\/\s*/g, ' hoặc ').replace(/\(([^)]*)\)/g, ', $1,').replace(/\s+/g, ' ').replace(/\s+([,.!?;:])/g, '$1').replace(/,\s*,/g, ',').replace(/,\s*([:.!?;])/g, '$1').trim();
 }
-async function waitVoices(ms) {                 // Chrome Android nạp danh sách giọng chậm
+async function waitVoices(ms) {
+  if (USE_NATIVE_TTS) return;
   const t0 = Date.now();
   while (!viVoices.length && Date.now() - t0 < ms) { await sleep(150); loadVoices(); }
 }
-function chunkText(text) {                       // chia câu ngắn: tránh lỗi tự ngắt của Chrome khi đọc câu dài
+function chunkText(text) {
   const out = [];
   for (const sent of text.replace(/\s+/g, ' ').trim().split(/(?<=[.!?…])\s+/)) {
     let cur = '';
@@ -1173,13 +1179,39 @@ function toast(msg, ms) {
   el.textContent = msg; el.classList.add('show');
   clearTimeout(toast.t); toast.t = setTimeout(() => el.classList.remove('show'), ms || 6000);
 }
+async function speakNative(parts, vp, tok) {
+  try {
+    for (let i = 0; i < parts.length; i++) {
+      if (tok !== speakToken) return;
+      await NativeTTS.speak({
+        text: parts[i], lang: 'vi-VN', rate: vp.rate, pitch: vp.pitch,
+        volume: 1, queueStrategy: i === 0 ? 0 : 1
+      });
+    }
+    if (tok === speakToken) mirrorEl.classList.remove('speaking');
+  } catch (e) {
+    if (tok === speakToken) {
+      mirrorEl.classList.remove('speaking');
+      toast('TTS Android chưa đọc được tiếng Việt. Hãy kiểm tra/cài dữ liệu Tiếng Việt trong công cụ Chuyển văn bản thành giọng nói của Android. (' + String(e && e.message || e) + ')', 12000);
+    }
+  }
+}
 async function speak(text, force) {
   if (!text) return;
   lastSpeech = text;
-  if (!TTS) { if (force || soundOn) toast('Trình duyệt này không hỗ trợ giọng đọc. Hãy thử Chrome.'); return; }
+  if (!TTS) { if (force || soundOn) toast('Thiết bị chưa có bộ máy giọng đọc tương thích.'); return; }
   if (!soundOn && !force) return;
-  speechSynthesis.cancel();
   const tok = ++speakToken;
+  const parts = chunkText(cleanSpeech(text));
+  const vp = VOICE_PRESETS[voiceKey];
+  if (USE_NATIVE_TTS) {
+    try { await NativeTTS.stop(); } catch (e) {}
+    if (tok !== speakToken) return;
+    mirrorEl.classList.add('speaking');
+    await speakNative(parts, vp, tok);
+    return;
+  }
+  speechSynthesis.cancel();
   await sleep(80);
   if (!viVoices.length) await waitVoices(1500);
   if (tok !== speakToken) return;
@@ -1188,10 +1220,8 @@ async function speak(text, force) {
     tipShown = true;
     toast('Máy chưa có giọng đọc tiếng Việt. Vào Cài đặt › Quản lý chung › Chuyển văn bản thành giọng nói › Dịch vụ của Google › Cài đặt dữ liệu giọng nói › Tiếng Việt (tên mục có thể khác tùy máy).', 14000);
   }
-  const parts = chunkText(cleanSpeech(text));
-  const vp = VOICE_PRESETS[voiceKey];
   const cands = voiceList(); if (!cands.length) cands.push(null);
-  const tryVoice = (ci) => {                       // giọng đầu im hoặc lỗi → tự thử giọng kế tiếp, cuối cùng là giọng mặc định của máy
+  const tryVoice = (ci) => {
     if (tok !== speakToken) return;
     const voice = cands[ci] || null;
     speechSynthesis.cancel();
@@ -1212,27 +1242,52 @@ async function speak(text, force) {
   };
   tryVoice(0);
 }
-function stopSpeaking() { speakToken++; if (TTS) speechSynthesis.cancel(); mirrorEl.classList.remove('speaking'); }
-function primeSpeech() {                         // mở khoá âm thanh bằng một cú chạm của người dùng
-  if (!TTS) return;
-  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) { }
+function stopSpeaking() {
+  speakToken++;
+  if (USE_NATIVE_TTS) { try { NativeTTS.stop(); } catch (e) {} }
+  else if (BrowserTTS) speechSynthesis.cancel();
+  mirrorEl.classList.remove('speaking');
+}
+function primeSpeech() {
+  if (USE_NATIVE_TTS || !BrowserTTS) return;
+  try { const u = new SpeechSynthesisUtterance(' '); u.volume = 0; speechSynthesis.speak(u); } catch (e) {}
+}
+async function diagnoseTTS() {
+  if (USE_NATIVE_TTS) {
+    try {
+      const [support, voiceData] = await Promise.all([
+        NativeTTS.isLanguageSupported({ lang: 'vi-VN' }),
+        NativeTTS.getSupportedVoices()
+      ]);
+      const voices = voiceData && voiceData.voices || [];
+      const vi = voices.filter(v => /^vi/i.test(v.lang || ''));
+      if (!support.supported || !vi.length) {
+        toast('Đã kết nối TTS Android nhưng máy chưa có giọng Tiếng Việt. Hãy cài dữ liệu Tiếng Việt trong cài đặt TTS.', 12000);
+      } else {
+        toast(VER + ' · Đã kết nối giọng Tiếng Việt: ' + (vi[0].name || vi[0].lang), 8000);
+      }
+    } catch (e) {
+      toast('Plugin TTS Android đã nạp nhưng chưa khởi tạo được: ' + String(e && e.message || e), 12000);
+    }
+    return;
+  }
+  await waitVoices(1500);
+  const v = pickVoice(), all = BrowserTTS ? speechSynthesis.getVoices().length : 0;
+  toast(VER + ' · ' + (!BrowserTTS ? 'trình duyệt không có giọng đọc' : v ? 'giọng: ' + v.name + ' (' + v.lang + ')' : 'không thấy giọng tiếng Việt (máy có ' + all + ' giọng khác)'), 8000);
 }
 function setSoundUI() { $('#sound').textContent = soundOn ? '🔊' : '🔇'; }
 $('#sound').onclick = () => {
   soundOn = !soundOn;
-  try { localStorage.setItem('gt_sound', soundOn ? '1' : '0'); } catch (e) { }
+  try { localStorage.setItem('gt_sound', soundOn ? '1' : '0'); } catch (e) {}
   setSoundUI();
   if (soundOn) {
     speak('Ta là Gương Thần. Giọng của ta đã sẵn sàng.', true);
-    waitVoices(1500).then(() => {
-      const v = pickVoice(), all = TTS ? speechSynthesis.getVoices().length : 0;
-      toast(VER + ' · ' + (!TTS ? 'trình duyệt không có giọng đọc' : v ? 'giọng: ' + v.name + ' (' + v.lang + ')' : 'không thấy giọng tiếng Việt (máy có ' + all + ' giọng khác)'), 8000);
-    });
+    diagnoseTTS();
   } else stopSpeaking();
 };
-$('#voiceBtn').onclick = () => {                  // đổi kiểu giọng: Trầm ấm → Tự nhiên → Trầm sâu
+$('#voiceBtn').onclick = () => {
   const ks = Object.keys(VOICE_PRESETS); voiceKey = ks[(ks.indexOf(voiceKey) + 1) % ks.length];
-  try { localStorage.setItem('gt_voice', voiceKey); } catch (e) { }
+  try { localStorage.setItem('gt_voice', voiceKey); } catch (e) {}
   $('#voiceBtn').textContent = '🎚️ ' + VOICE_PRESETS[voiceKey].name;
   speak('Ta là Gương Thần. Hãy lắng nghe giọng của ta.', true);
 };
