@@ -1178,20 +1178,21 @@ async function speak(text) {
   // Android WebView uses the native Android TTS engine; browser speechSynthesis
   // remains the playback path for the ordinary web version.
   if (isNativeAndroid) {
-    if (!NativeTextToSpeech) {
+    const tts = await loadNativeTextToSpeech();
+    if (!tts) {
       setHint(tr('camera.speechUnavailable', '🔈 Chưa tải được bộ đọc văn bản Android. Gương vẫn hiển thị lời luận giải.'));
       return false;
     }
     try {
-      const support = await NativeTextToSpeech.isLanguageSupported({ lang: locale });
+      const support = await tts.isLanguageSupported({ lang: locale });
       if (!support || !support.supported) {
         setHint(tr('camera.speechUnavailable', locale === 'en-US'
           ? '🔈 No English voice is installed. Install an English speech voice in Android Settings → Text-to-speech output.'
           : '🔈 Máy chưa có giọng đọc tiếng Việt. Hãy cài dữ liệu giọng nói tiếng Việt trong Cài đặt Android → Đầu ra chuyển văn bản thành giọng nói.'));
         return false;
       }
-      await NativeTextToSpeech.stop().catch(() => {});
-      await NativeTextToSpeech.speak({
+      await tts.stop().catch(() => {});
+      await tts.speak({
         text: String(text).slice(0, 4000), lang: locale,
         rate: 0.88, pitch: 0.80, volume: 1, queueStrategy: 0
       });
@@ -1718,22 +1719,38 @@ const isNativeAndroid = !!(window.Capacitor &&
   window.Capacitor.isNativePlatform() &&
   window.Capacitor.getPlatform() === 'android');
 let NativeSpeechRecognition = null;
+let NativeTextToSpeech = null;
+let nativeSpeechRecognitionPromise = null;
+let nativeTextToSpeechPromise = null;
 let nativeRecognitionActive = false;
-if (isNativeAndroid) {
-  try {
-    const speechModule = await import('@capacitor-community/speech-recognition');
-    NativeSpeechRecognition = speechModule.SpeechRecognition;
-  } catch (error) {
-    console.error('Native speech plugin could not load:', error);
+
+// Không tải plugin qua mạng trong lúc khởi động WebView.
+// Chỉ nạp khi người dùng thực sự dùng micro hoặc cần phát giọng đọc.
+async function loadNativeSpeechRecognition() {
+  if (NativeSpeechRecognition) return NativeSpeechRecognition;
+  if (!nativeSpeechRecognitionPromise) {
+    nativeSpeechRecognitionPromise = import('@capacitor-community/speech-recognition')
+      .then(module => (NativeSpeechRecognition = module.SpeechRecognition))
+      .catch(error => {
+        console.error('Native speech plugin could not load:', error);
+        nativeSpeechRecognitionPromise = null;
+        return null;
+      });
   }
+  return nativeSpeechRecognitionPromise;
 }
-if (isNativeAndroid) {
-  try {
-    const ttsModule = await import('@capacitor-community/text-to-speech');
-    NativeTextToSpeech = ttsModule.TextToSpeech;
-  } catch (error) {
-    console.error('Native Android TTS plugin could not load:', error);
+async function loadNativeTextToSpeech() {
+  if (NativeTextToSpeech) return NativeTextToSpeech;
+  if (!nativeTextToSpeechPromise) {
+    nativeTextToSpeechPromise = import('@capacitor-community/text-to-speech')
+      .then(module => (NativeTextToSpeech = module.TextToSpeech))
+      .catch(error => {
+        console.error('Native Android TTS plugin could not load:', error);
+        nativeTextToSpeechPromise = null;
+        return null;
+      });
   }
+  return nativeTextToSpeechPromise;
 }
 const micButton = $('#mic');
 function micError(message) {
@@ -1741,7 +1758,7 @@ function micError(message) {
   setHint(tr('voice.recognitionError', message));
 }
 async function startNativeSpeech() {
-  const plugin = NativeSpeechRecognition;
+  const plugin = await loadNativeSpeechRecognition();
   if (!plugin) {
     micError(currentSpeechLocale() === 'en-US'
       ? '🎤 Native microphone service could not be loaded. You can type your question.'
