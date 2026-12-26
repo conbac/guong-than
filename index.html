@@ -1390,11 +1390,11 @@ function loadScript(src) {
     document.head.appendChild(el);
   });
 }
-/* Tải MediaPipe FaceMesh từ jsDelivr; locateFile trỏ cùng phiên bản để tải WASM và dữ liệu phụ trợ. */
+/* MediaPipe FaceMesh được đóng gói cùng APK; không phụ thuộc CDN khi khởi động. */
 async function loadModel() {
-  const base = 'https://cdn.jsdelivr.net/npm/@mediapipe/face_mesh@0.4.1633559619/';
+  const base = new URL('./vendor/face_mesh/', document.baseURI).href;
   await loadScript(base + 'face_mesh.js');
-  if (!window.FaceMesh) throw new Error('không khởi tạo được FaceMesh từ CDN');
+  if (!window.FaceMesh) throw new Error('không khởi tạo được FaceMesh từ tài nguyên cục bộ: ' + base);
   faceMesh = new window.FaceMesh({ locateFile: f => base + f });
   faceMesh.setOptions({ maxNumFaces: 1, refineLandmarks: true, minDetectionConfidence: 0.5, minTrackingConfidence: 0.5 });
   faceMesh.onResults(r => handleLandmarks((r.multiFaceLandmarks && r.multiFaceLandmarks[0]) || null));
