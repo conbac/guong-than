@@ -5,6 +5,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#070a1f">
+<link rel="icon" type="image/png" href="./branding/than-guong-icon-1024.png">
+<link rel="apple-touch-icon" href="./branding/than-guong-icon-1024.png">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
 <title>Thần Gương</title>
@@ -130,11 +132,11 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 <meta property="og:url" content="https://conbac.github.io/guong-than/">
 </head>
 <body>
-<div id="brandSplash" aria-hidden="true"><img src="splash-screen.png" alt=""></div>
+<div id="brandSplash" aria-hidden="true"><img src="./branding/than-guong-splash-1080x1920.png" alt="MIRRORA"></div>
 <pre id="dbg"></pre>
 
 <!-- ============ MÀN GIỚI THIỆU ============ -->
-<section id="intro" class="screen active">
+<section id="intro" class="screen">
   <div class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></div>
   <div class="logo">🪞</div>
   <h1 data-i18n="app.name">Thần Gương</h1>
@@ -144,7 +146,7 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-o
 </section>
 
 <!-- ============ MÀN GƯƠNG ============ -->
-<section id="main" class="screen">
+<section id="main" class="screen active">
   <div class="top">
     <span class="lang-switch" aria-label="Language"><button type="button" data-locale="vi">VI</button><button type="button" data-locale="en">EN</button></span>
     <b data-i18n="mirror.title">🪞 Thần Gương</b>
@@ -2148,6 +2150,13 @@ document.addEventListener('visibilitychange', () => {
   }
 });
 startRenderLoop();
+
+// MIRRORA opens directly on the mirror and skips the introduction screen.
+const autoBootMirror = () => {
+  if (!starting && !running && state === 'boot') start();
+};
+if (document.readyState === 'complete') setTimeout(autoBootMirror, 300);
+else window.addEventListener('load', () => setTimeout(autoBootMirror, 300), { once: true });
 
 </script>
 </body>
