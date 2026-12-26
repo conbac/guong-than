@@ -1126,7 +1126,7 @@ const BrowserTTS = 'speechSynthesis' in window;
 const NativeTTS = window.MirroraTTS && window.MirroraTTS.TextToSpeech;
 const IS_NATIVE_ANDROID = !!(window.Capacitor && window.Capacitor.isNativePlatform && window.Capacitor.isNativePlatform() && window.Capacitor.getPlatform && window.Capacitor.getPlatform() === 'android');
 const USE_NATIVE_TTS = IS_NATIVE_ANDROID && !!NativeTTS;
-const TTS = USE_NATIVE_TTS || BrowserTTS;
+const TTS = IS_NATIVE_ANDROID ? !!NativeTTS : BrowserTTS;
 const VER = USE_NATIVE_TTS ? 'v17-native' : 'v17-web';
 let viVoices = [], speakToken = 0, lastSpeech = '', tipShown = false;
 function loadVoices() { if (BrowserTTS && !USE_NATIVE_TTS) viVoices = speechSynthesis.getVoices().filter(v => /^vi/i.test(v.lang) || /vi[eệ]t/i.test(v.name)); }
@@ -1199,7 +1199,7 @@ async function speakNative(parts, vp, tok) {
 async function speak(text, force) {
   if (!text) return;
   lastSpeech = text;
-  if (!TTS) { if (force || soundOn) toast('Thiết bị chưa có bộ máy giọng đọc tương thích.'); return; }
+  if (!TTS) { if (force || soundOn) toast(IS_NATIVE_ANDROID ? 'Không nạp được cầu nối TTS Android. Hãy cài lại bản ứng dụng mới nhất.' : 'Thiết bị chưa có bộ máy giọng đọc tương thích.'); return; }
   if (!soundOn && !force) return;
   const tok = ++speakToken;
   const parts = chunkText(cleanSpeech(text));
@@ -1244,7 +1244,7 @@ async function speak(text, force) {
 }
 function stopSpeaking() {
   speakToken++;
-  if (USE_NATIVE_TTS) { try { NativeTTS.stop(); } catch (e) {} }
+  if (USE_NATIVE_TTS) { try { NativeTTS.stop().catch(() => {}); } catch (e) {} }
   else if (BrowserTTS) speechSynthesis.cancel();
   mirrorEl.classList.remove('speaking');
 }
